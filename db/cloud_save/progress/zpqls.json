@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-11-29T16:34:07.540Z",
+  "exportedAt": "2026-11-29T16:37:07.018Z",
   "progress": {
     "10691563": "review",
     "15928122": "done",
@@ -2625,7 +2625,7 @@
     "20715a76": "done",
     "b1f9718b": "done",
     "3c731121": "review",
-    "4e46cb15": "review",
+    "4e46cb15": "done",
     "b95037a7": "done",
     "d6af24b7": "done",
     "618de889": "review",
@@ -5267,7 +5267,8 @@
     "9fa95c2c": "2026-11-29T14:56:03.080Z",
     "c353626c": "2026-11-29T15:01:44.145Z",
     "d8b38779": "2026-11-29T15:38:30.140Z",
-    "adef6a92": "2026-11-29T15:40:23.168Z"
+    "adef6a92": "2026-11-29T15:40:23.168Z",
+    "4e46cb15": "2026-11-29T16:36:42.705Z"
   },
   "bonusXp": 0,
   "dailyGoal": 10,
@@ -6085,6 +6086,16 @@
       "reps": 1,
       "lapses": 0,
       "lastIntervalDays": 16
+    },
+    "4e46cb15": {
+      "state": "review",
+      "stability": 15.69105,
+      "difficulty": 3.2245015893713678,
+      "due": "2026-12-15T16:36:45.455Z",
+      "last_review": "2026-11-29T16:36:45.455Z",
+      "reps": 1,
+      "lapses": 0,
+      "lastIntervalDays": 16
     }
   },
   "mockHistory": [
@@ -6872,21 +6883,9 @@
       "lastAttemptTs": 1795964496986
     },
     "Inferences": {
-      "correct": 119,
-      "total": 210,
+      "correct": 121,
+      "total": 213,
       "recent": [
-        {
-          "ts": 1795523582792,
-          "correct": true
-        },
-        {
-          "ts": 1795523706195,
-          "correct": false
-        },
-        {
-          "ts": 1795523712276,
-          "correct": true
-        },
         {
           "ts": 1795523804681,
           "correct": false
@@ -6922,9 +6921,21 @@
         {
           "ts": 1795966821273,
           "correct": true
+        },
+        {
+          "ts": 1795970068073,
+          "correct": false
+        },
+        {
+          "ts": 1795970069786,
+          "correct": true
+        },
+        {
+          "ts": 1795970204252,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1795966821273
+      "lastAttemptTs": 1795970204252
     },
     "Rhetorical Synthesis": {
       "correct": 208,
@@ -9541,9 +9552,9 @@
       "categoryMs": {}
     },
     "2026-11-30": {
-      "totalMs": 170127,
+      "totalMs": 245184,
       "viewMs": {
-        "review": 170127
+        "review": 245184
       },
       "categoryMs": {}
     }
@@ -30487,6 +30498,18 @@
       {
         "ts": 1795518651855,
         "ms": 1357
+      },
+      {
+        "ts": 1795970068073,
+        "ms": 3244147
+      },
+      {
+        "ts": 1795970069787,
+        "ms": 200
+      },
+      {
+        "ts": 1795970204252,
+        "ms": 128265
       }
     ],
     "b95037a7": [
@@ -30690,5 +30713,5 @@
       }
     ]
   },
-  "clientUpdatedAt": 1795970043857
+  "clientUpdatedAt": 1795970226078
 }
