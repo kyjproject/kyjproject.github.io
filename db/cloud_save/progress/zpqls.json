@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-11-29T15:01:16.622Z",
+  "exportedAt": "2026-11-29T15:05:45.252Z",
   "progress": {
     "10691563": "review",
     "15928122": "done",
@@ -2291,7 +2291,7 @@
     "b40343d6": "done",
     "98ed45b9": "done",
     "398f2cb7": "done",
-    "c353626c": "review",
+    "c353626c": "done",
     "aeba704b": "done",
     "8e3309b5": "done",
     "e7b08326": "done",
@@ -5264,7 +5264,8 @@
     "f1fe28ab": "2026-11-28T07:41:07.960Z",
     "e07e1984": "2026-11-28T07:48:15.202Z",
     "e2aebe0a": "2026-11-28T07:49:10.518Z",
-    "9fa95c2c": "2026-11-29T14:56:03.080Z"
+    "9fa95c2c": "2026-11-29T14:56:03.080Z",
+    "c353626c": "2026-11-29T15:01:44.145Z"
   },
   "bonusXp": 0,
   "dailyGoal": 10,
@@ -6052,6 +6053,16 @@
       "reps": 1,
       "lapses": 1,
       "lastIntervalDays": 1
+    },
+    "c353626c": {
+      "state": "review",
+      "stability": 15.69105,
+      "difficulty": 3.2245015893713678,
+      "due": "2026-12-15T15:01:45.110Z",
+      "last_review": "2026-11-29T15:01:45.110Z",
+      "reps": 1,
+      "lapses": 0,
+      "lastIntervalDays": 16
     }
   },
   "mockHistory": [
@@ -6784,13 +6795,9 @@
       "lastAttemptTs": 1795450614953
     },
     "Text Structure and Purpose": {
-      "correct": 166,
-      "total": 287,
+      "correct": 167,
+      "total": 288,
       "recent": [
-        {
-          "ts": 1795851738134,
-          "correct": true
-        },
         {
           "ts": 1795851817803,
           "correct": false
@@ -6834,9 +6841,13 @@
         {
           "ts": 1795964376052,
           "correct": true
+        },
+        {
+          "ts": 1795964496986,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1795964376052
+      "lastAttemptTs": 1795964496986
     },
     "Inferences": {
       "correct": 116,
@@ -9501,9 +9512,9 @@
       "categoryMs": {}
     },
     "2026-11-29": {
-      "totalMs": 196613,
+      "totalMs": 235986,
       "viewMs": {
-        "review": 196613
+        "review": 235986
       },
       "categoryMs": {}
     }
@@ -27379,6 +27390,10 @@
       {
         "ts": 1793640301562,
         "ms": 167
+      },
+      {
+        "ts": 1795964496987,
+        "ms": 117185
       }
     ],
     "aeba704b": [
@@ -30634,5 +30649,5 @@
       }
     ]
   },
-  "clientUpdatedAt": 1795964474950
+  "clientUpdatedAt": 1795964741225
 }
