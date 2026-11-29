@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-11-29T17:31:19.676Z",
+  "exportedAt": "2026-11-29T18:04:43.172Z",
   "progress": {
     "10691563": "review",
     "15928122": "done",
@@ -6233,6 +6233,16 @@
       "reps": 1,
       "lapses": 0,
       "lastIntervalDays": 16
+    },
+    "23659e76": {
+      "state": "review",
+      "stability": 0.40255,
+      "difficulty": 7.1949,
+      "due": "2026-11-30T17:31:48.436Z",
+      "last_review": "2026-11-29T17:31:48.436Z",
+      "reps": 1,
+      "lapses": 1,
+      "lastIntervalDays": 1
     }
   },
   "mockHistory": [
@@ -6855,13 +6865,9 @@
       "lastAttemptTs": 1795849662399
     },
     "Central Ideas and Details": {
-      "correct": 152,
-      "total": 276,
+      "correct": 153,
+      "total": 277,
       "recent": [
-        {
-          "ts": 1794822405047,
-          "correct": true
-        },
         {
           "ts": 1794822554915,
           "correct": true
@@ -6905,9 +6911,13 @@
         {
           "ts": 1795973459286,
           "correct": true
+        },
+        {
+          "ts": 1795973506406,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1795973459286
+      "lastAttemptTs": 1795973506406
     },
     "Words in Context": {
       "correct": 261,
@@ -9689,9 +9699,9 @@
       "categoryMs": {}
     },
     "2026-11-30": {
-      "totalMs": 1831645,
+      "totalMs": 1852094,
       "viewMs": {
-        "review": 1831645
+        "review": 1852094
       },
       "categoryMs": {}
     }
@@ -14307,10 +14317,6 @@
     ],
     "23659e76": [
       {
-        "ts": 1792762451580,
-        "ms": 856
-      },
-      {
         "ts": 1795973449415,
         "ms": 47920
       },
@@ -14325,6 +14331,10 @@
       {
         "ts": 1795973459286,
         "ms": 168
+      },
+      {
+        "ts": 1795973506406,
+        "ms": 45772
       }
     ],
     "d2fbb566": [
@@ -30926,5 +30936,5 @@
       }
     ]
   },
-  "clientUpdatedAt": 1795973475333
+  "clientUpdatedAt": 1795974581621
 }
