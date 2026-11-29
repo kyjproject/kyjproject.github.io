@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-11-29T14:53:29.374Z",
+  "exportedAt": "2026-11-29T14:58:16.059Z",
   "progress": {
     "10691563": "review",
     "15928122": "done",
@@ -701,7 +701,7 @@
     "d52ab835": "review",
     "30c71ab8": "done",
     "3b3445ed": "review",
-    "9fa95c2c": "review",
+    "9fa95c2c": "done",
     "741da959": "done",
     "65d4bce5": "done",
     "ace7d6eb": "done",
@@ -5263,7 +5263,8 @@
     "a1b07d88": "2026-11-28T07:33:47.100Z",
     "f1fe28ab": "2026-11-28T07:41:07.960Z",
     "e07e1984": "2026-11-28T07:48:15.202Z",
-    "e2aebe0a": "2026-11-28T07:49:10.518Z"
+    "e2aebe0a": "2026-11-28T07:49:10.518Z",
+    "9fa95c2c": "2026-11-29T14:56:03.080Z"
   },
   "bonusXp": 0,
   "dailyGoal": 10,
@@ -6031,6 +6032,16 @@
       "reps": 1,
       "lapses": 0,
       "lastIntervalDays": 16
+    },
+    "9fa95c2c": {
+      "state": "review",
+      "stability": 15.69105,
+      "difficulty": 3.2245015893713678,
+      "due": "2026-12-15T14:56:04.097Z",
+      "last_review": "2026-11-29T14:56:04.097Z",
+      "reps": 1,
+      "lapses": 0,
+      "lastIntervalDays": 16
     }
   },
   "mockHistory": [
@@ -6763,13 +6774,9 @@
       "lastAttemptTs": 1795450614953
     },
     "Text Structure and Purpose": {
-      "correct": 164,
-      "total": 284,
+      "correct": 165,
+      "total": 285,
       "recent": [
-        {
-          "ts": 1795851669501,
-          "correct": true
-        },
         {
           "ts": 1795851729559,
           "correct": false
@@ -6813,9 +6820,13 @@
         {
           "ts": 1795852148187,
           "correct": true
+        },
+        {
+          "ts": 1795964160562,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1795852148187
+      "lastAttemptTs": 1795964160562
     },
     "Inferences": {
       "correct": 116,
@@ -9480,9 +9491,9 @@
       "categoryMs": {}
     },
     "2026-11-29": {
-      "totalMs": 48756,
+      "totalMs": 93751,
       "viewMs": {
-        "review": 48756
+        "review": 93751
       },
       "categoryMs": {}
     }
@@ -15356,6 +15367,10 @@
       {
         "ts": 1792928749061,
         "ms": 1004
+      },
+      {
+        "ts": 1795964160562,
+        "ms": 112009254
       }
     ],
     "741da959": [
@@ -30601,5 +30616,5 @@
       }
     ]
   },
-  "clientUpdatedAt": 1795964004101
+  "clientUpdatedAt": 1795964291920
 }
