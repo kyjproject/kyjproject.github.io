@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-11-29T18:19:42.107Z",
+  "exportedAt": "2026-11-29T18:22:42.136Z",
   "progress": {
     "10691563": "done",
     "15928122": "done",
@@ -1292,7 +1292,7 @@
     "28a57ae5": "done",
     "a56a50e6": "review",
     "4e564c4f": "review",
-    "14bec4c8": "review",
+    "14bec4c8": "done",
     "04b15c4f": "done",
     "f87d07d3": "done",
     "410d7d28": "done",
@@ -5280,7 +5280,8 @@
     "aa460243": "2026-11-29T18:11:05.537Z",
     "b3c62fd2": "2026-11-29T18:14:49.188Z",
     "b03ba38b": "2026-11-29T18:15:32.186Z",
-    "d09d33ca": "2026-11-29T18:18:29.837Z"
+    "d09d33ca": "2026-11-29T18:18:29.837Z",
+    "14bec4c8": "2026-11-29T18:22:25.732Z"
   },
   "bonusXp": 0,
   "dailyGoal": 10,
@@ -6308,6 +6309,36 @@
       "reps": 1,
       "lapses": 0,
       "lastIntervalDays": 16
+    },
+    "a56a50e6": {
+      "state": "review",
+      "stability": 0.40255,
+      "difficulty": 7.1949,
+      "due": "2026-11-30T18:20:07.220Z",
+      "last_review": "2026-11-29T18:20:07.220Z",
+      "reps": 1,
+      "lapses": 1,
+      "lastIntervalDays": 1
+    },
+    "4e564c4f": {
+      "state": "review",
+      "stability": 0.40255,
+      "difficulty": 7.1949,
+      "due": "2026-11-30T18:22:07.400Z",
+      "last_review": "2026-11-29T18:22:07.400Z",
+      "reps": 1,
+      "lapses": 1,
+      "lastIntervalDays": 1
+    },
+    "14bec4c8": {
+      "state": "review",
+      "stability": 15.69105,
+      "difficulty": 3.2245015893713678,
+      "due": "2026-12-15T18:22:27.066Z",
+      "last_review": "2026-11-29T18:22:27.066Z",
+      "reps": 1,
+      "lapses": 0,
+      "lastIntervalDays": 16
     }
   },
   "mockHistory": [
@@ -7205,49 +7236,9 @@
       "lastAttemptTs": 1794825829715
     },
     "Transitions": {
-      "correct": 182,
-      "total": 293,
+      "correct": 186,
+      "total": 303,
       "recent": [
-        {
-          "ts": 1793290156721,
-          "correct": false
-        },
-        {
-          "ts": 1793290160599,
-          "correct": true
-        },
-        {
-          "ts": 1793290282266,
-          "correct": false
-        },
-        {
-          "ts": 1793290283614,
-          "correct": true
-        },
-        {
-          "ts": 1793290306302,
-          "correct": true
-        },
-        {
-          "ts": 1793290335431,
-          "correct": true
-        },
-        {
-          "ts": 1793290404206,
-          "correct": true
-        },
-        {
-          "ts": 1793290440454,
-          "correct": false
-        },
-        {
-          "ts": 1793290442179,
-          "correct": true
-        },
-        {
-          "ts": 1793291806714,
-          "correct": false
-        },
         {
           "ts": 1793291806715,
           "correct": false
@@ -7255,9 +7246,49 @@
         {
           "ts": 1793551687010,
           "correct": true
+        },
+        {
+          "ts": 1795976399756,
+          "correct": false
+        },
+        {
+          "ts": 1795976400905,
+          "correct": false
+        },
+        {
+          "ts": 1795976402426,
+          "correct": false
+        },
+        {
+          "ts": 1795976403576,
+          "correct": true
+        },
+        {
+          "ts": 1795976436243,
+          "correct": false
+        },
+        {
+          "ts": 1795976438107,
+          "correct": false
+        },
+        {
+          "ts": 1795976439443,
+          "correct": false
+        },
+        {
+          "ts": 1795976441072,
+          "correct": true
+        },
+        {
+          "ts": 1795976525071,
+          "correct": true
+        },
+        {
+          "ts": 1795976542171,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1793551687010
+      "lastAttemptTs": 1795976542171
     },
     "Nonlinear equations in one variable and systems of equations in two variables": {
       "correct": 112,
@@ -9764,9 +9795,9 @@
       "categoryMs": {}
     },
     "2026-11-30": {
-      "totalMs": 2349655,
+      "totalMs": 2449784,
       "viewMs": {
-        "review": 2349655
+        "review": 2449784
       },
       "categoryMs": {}
     }
@@ -19868,34 +19899,46 @@
     ],
     "a56a50e6": [
       {
-        "ts": 1793245118278,
-        "ms": 641027
-      },
-      {
-        "ts": 1793245120258,
-        "ms": 370
-      },
-      {
         "ts": 1793245130921,
         "ms": 353
+      },
+      {
+        "ts": 1795976399756,
+        "ms": 27827
+      },
+      {
+        "ts": 1795976400905,
+        "ms": 184
+      },
+      {
+        "ts": 1795976402426,
+        "ms": 322
+      },
+      {
+        "ts": 1795976403576,
+        "ms": 222
       }
     ],
     "4e564c4f": [
       {
-        "ts": 1793245531865,
-        "ms": 70709
+        "ts": 1795976436243,
+        "ms": 29014
       },
       {
-        "ts": 1793245537718,
-        "ms": 636
+        "ts": 1795976438107,
+        "ms": 402
       },
       {
-        "ts": 1793245539382,
-        "ms": 500
+        "ts": 1795976439443,
+        "ms": 423
       },
       {
-        "ts": 1793245541012,
-        "ms": 331
+        "ts": 1795976441072,
+        "ms": 252
+      },
+      {
+        "ts": 1795976525072,
+        "ms": 80589
       }
     ],
     "14bec4c8": [
@@ -19910,6 +19953,10 @@
       {
         "ts": 1793245847399,
         "ms": 209
+      },
+      {
+        "ts": 1795976542171,
+        "ms": 14762
       }
     ],
     "04b15c4f": [
@@ -31025,5 +31072,5 @@
       }
     ]
   },
-  "clientUpdatedAt": 1795976380970
+  "clientUpdatedAt": 1795976558071
 }
