@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-11-29T16:53:45.447Z",
+  "exportedAt": "2026-11-29T16:56:44.934Z",
   "progress": {
     "10691563": "review",
     "15928122": "done",
@@ -5269,7 +5269,8 @@
     "d8b38779": "2026-11-29T15:38:30.140Z",
     "adef6a92": "2026-11-29T15:40:23.168Z",
     "4e46cb15": "2026-11-29T16:36:42.705Z",
-    "6829661c": "2026-11-29T16:44:26.276Z"
+    "6829661c": "2026-11-29T16:44:26.276Z",
+    "44a7fb0e": "2026-11-29T16:55:23.721Z"
   },
   "bonusXp": 0,
   "dailyGoal": 10,
@@ -6117,6 +6118,26 @@
       "reps": 1,
       "lapses": 0,
       "lastIntervalDays": 16
+    },
+    "f396849d": {
+      "state": "review",
+      "stability": 15.69105,
+      "difficulty": 3.2245015893713678,
+      "due": "2026-12-15T16:53:48.609Z",
+      "last_review": "2026-11-29T16:53:48.609Z",
+      "reps": 1,
+      "lapses": 0,
+      "lastIntervalDays": 16
+    },
+    "01d4dfd9": {
+      "state": "review",
+      "stability": 15.69105,
+      "difficulty": 3.2245015893713678,
+      "due": "2026-12-15T16:55:21.705Z",
+      "last_review": "2026-11-29T16:55:21.705Z",
+      "reps": 1,
+      "lapses": 0,
+      "lastIntervalDays": 16
     }
   },
   "mockHistory": [
@@ -6904,17 +6925,9 @@
       "lastAttemptTs": 1795964496986
     },
     "Inferences": {
-      "correct": 125,
-      "total": 222,
+      "correct": 127,
+      "total": 224,
       "recent": [
-        {
-          "ts": 1795970068073,
-          "correct": false
-        },
-        {
-          "ts": 1795970069786,
-          "correct": true
-        },
         {
           "ts": 1795970204252,
           "correct": true
@@ -6954,9 +6967,17 @@
         {
           "ts": 1795970752948,
           "correct": true
+        },
+        {
+          "ts": 1795971227013,
+          "correct": true
+        },
+        {
+          "ts": 1795971318108,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1795970752948
+      "lastAttemptTs": 1795971318108
     },
     "Rhetorical Synthesis": {
       "correct": 208,
@@ -9573,9 +9594,9 @@
       "categoryMs": {}
     },
     "2026-11-30": {
-      "totalMs": 635872,
+      "totalMs": 780949,
       "viewMs": {
-        "review": 635872
+        "review": 780949
       },
       "categoryMs": {}
     }
@@ -30587,10 +30608,6 @@
     ],
     "f396849d": [
       {
-        "ts": 1795520297838,
-        "ms": 7575
-      },
-      {
         "ts": 1795520299361,
         "ms": 297
       },
@@ -30605,6 +30622,10 @@
       {
         "ts": 1795970752948,
         "ms": 155
+      },
+      {
+        "ts": 1795971227014,
+        "ms": 467371
       }
     ],
     "01d4dfd9": [
@@ -30619,6 +30640,10 @@
       {
         "ts": 1795520588576,
         "ms": 220
+      },
+      {
+        "ts": 1795971318109,
+        "ms": 89495
       }
     ],
     "21cdd49b": [
@@ -30750,5 +30775,5 @@
       }
     ]
   },
-  "clientUpdatedAt": 1795971221390
+  "clientUpdatedAt": 1795971402560
 }
