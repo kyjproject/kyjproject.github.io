@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-11-29T16:56:44.934Z",
+  "exportedAt": "2026-11-29T16:59:45.205Z",
   "progress": {
     "10691563": "review",
     "15928122": "done",
@@ -2637,7 +2637,7 @@
     "cdbcb6d4": "done",
     "e18e4844": "done",
     "af45dc3f": "done",
-    "44a7fb0e": "review",
+    "44a7fb0e": "done",
     "1158b217": "done",
     "347e5a71": "review",
     "f4bfb306": "done",
@@ -6138,6 +6138,16 @@
       "reps": 1,
       "lapses": 0,
       "lastIntervalDays": 16
+    },
+    "44a7fb0e": {
+      "state": "review",
+      "stability": 15.69105,
+      "difficulty": 3.2245015893713678,
+      "due": "2026-12-15T16:58:55.191Z",
+      "last_review": "2026-11-29T16:58:55.191Z",
+      "reps": 1,
+      "lapses": 0,
+      "lastIntervalDays": 16
     }
   },
   "mockHistory": [
@@ -6925,13 +6935,9 @@
       "lastAttemptTs": 1795964496986
     },
     "Inferences": {
-      "correct": 127,
-      "total": 224,
+      "correct": 128,
+      "total": 225,
       "recent": [
-        {
-          "ts": 1795970204252,
-          "correct": true
-        },
         {
           "ts": 1795970515432,
           "correct": false
@@ -6975,9 +6981,13 @@
         {
           "ts": 1795971318108,
           "correct": true
+        },
+        {
+          "ts": 1795971529360,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1795971318108
+      "lastAttemptTs": 1795971529360
     },
     "Rhetorical Synthesis": {
       "correct": 208,
@@ -9594,9 +9604,9 @@
       "categoryMs": {}
     },
     "2026-11-30": {
-      "totalMs": 780949,
+      "totalMs": 921062,
       "viewMs": {
-        "review": 780949
+        "review": 921062
       },
       "categoryMs": {}
     }
@@ -30694,6 +30704,10 @@
       {
         "ts": 1795522029067,
         "ms": 31639
+      },
+      {
+        "ts": 1795971529361,
+        "ms": 207644
       }
     ],
     "1158b217": [
@@ -30775,5 +30789,5 @@
       }
     ]
   },
-  "clientUpdatedAt": 1795971402560
+  "clientUpdatedAt": 1795971582705
 }
