@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-11-30T06:14:52.317Z",
+  "exportedAt": "2026-11-30T06:18:11.041Z",
   "progress": {
     "10691563": "done",
     "15928122": "done",
@@ -5968,12 +5968,12 @@
     },
     "4e8b863b": {
       "state": "review",
-      "stability": 0.40255,
-      "difficulty": 7.1949,
-      "due": "2026-11-29T07:22:40.784Z",
-      "last_review": "2026-11-28T07:22:40.784Z",
-      "reps": 1,
-      "lapses": 1,
+      "stability": 0.3327652126073474,
+      "difficulty": 8.082797017759107,
+      "due": "2026-12-01T06:16:30.934Z",
+      "last_review": "2026-11-30T06:16:30.934Z",
+      "reps": 2,
+      "lapses": 2,
       "lastIntervalDays": 1
     },
     "6d4bb994": {
@@ -7177,33 +7177,9 @@
       "lastAttemptTs": 1796018679820
     },
     "Text Structure and Purpose": {
-      "correct": 168,
-      "total": 289,
+      "correct": 170,
+      "total": 295,
       "recent": [
-        {
-          "ts": 1795851820408,
-          "correct": false
-        },
-        {
-          "ts": 1795851822552,
-          "correct": false
-        },
-        {
-          "ts": 1795851863153,
-          "correct": true
-        },
-        {
-          "ts": 1795852007319,
-          "correct": false
-        },
-        {
-          "ts": 1795852011096,
-          "correct": true
-        },
-        {
-          "ts": 1795852093631,
-          "correct": true
-        },
         {
           "ts": 1795852148187,
           "correct": true
@@ -7227,9 +7203,33 @@
         {
           "ts": 1796019180173,
           "correct": true
+        },
+        {
+          "ts": 1796019371109,
+          "correct": false
+        },
+        {
+          "ts": 1796019381222,
+          "correct": false
+        },
+        {
+          "ts": 1796019382550,
+          "correct": false
+        },
+        {
+          "ts": 1796019383857,
+          "correct": false
+        },
+        {
+          "ts": 1796019384972,
+          "correct": true
+        },
+        {
+          "ts": 1796019389511,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1796019180174
+      "lastAttemptTs": 1796019389511
     },
     "Inferences": {
       "correct": 135,
@@ -9901,9 +9901,9 @@
       "categoryMs": {}
     },
     "2026-11-30": {
-      "totalMs": 3599413,
+      "totalMs": 3724493,
       "viewMs": {
-        "review": 3599413
+        "review": 3724493
       },
       "categoryMs": {}
     }
@@ -30377,24 +30377,24 @@
     ],
     "4e8b863b": [
       {
-        "ts": 1794752102319,
-        "ms": 100258
+        "ts": 1796019381222,
+        "ms": 9423
       },
       {
-        "ts": 1794752106450,
-        "ms": 3347
+        "ts": 1796019382550,
+        "ms": 182
       },
       {
-        "ts": 1795850479370,
-        "ms": 187164
+        "ts": 1796019383857,
+        "ms": 124
       },
       {
-        "ts": 1795850528310,
-        "ms": 47960
+        "ts": 1796019384972,
+        "ms": 322
       },
       {
-        "ts": 1795850536106,
-        "ms": 7206
+        "ts": 1796019389511,
+        "ms": 2361
       }
     ],
     "0aa32767": [
@@ -31230,5 +31230,5 @@
       }
     ]
   },
-  "clientUpdatedAt": 1796019288183
+  "clientUpdatedAt": 1796019486661
 }
