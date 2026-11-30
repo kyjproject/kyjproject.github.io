@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-11-30T06:31:12.072Z",
+  "exportedAt": "2026-11-30T06:34:07.504Z",
   "progress": {
     "10691563": "done",
     "15928122": "done",
@@ -2351,7 +2351,7 @@
     "fd7c6d0d": "done",
     "11d064fe": "done",
     "44bce45e": "done",
-    "950d740f": "review",
+    "950d740f": "done",
     "815b354f": "done",
     "e07e1984": "done",
     "720b79de": "done",
@@ -2604,8 +2604,8 @@
     "cd920288": "done",
     "9f04b826": "done",
     "f1fe28ab": "done",
-    "77b9ccd9": "review",
-    "c6ec16fb": "review",
+    "77b9ccd9": "done",
+    "c6ec16fb": "done",
     "f78b6c18": "done",
     "9555ec64": "done",
     "862673fa": "done",
@@ -5289,7 +5289,10 @@
     "3ef2af4f": "2026-11-30T06:08:10.456Z",
     "3ba11d95": "2026-11-30T06:11:42.578Z",
     "e3ef19f1": "2026-11-30T06:23:11.538Z",
-    "0a9b75f3": "2026-11-30T06:27:15.925Z"
+    "0a9b75f3": "2026-11-30T06:27:15.925Z",
+    "77b9ccd9": "2026-11-30T06:31:59.349Z",
+    "c6ec16fb": "2026-11-30T06:32:48.146Z",
+    "950d740f": "2026-11-30T06:33:25.064Z"
   },
   "bonusXp": 0,
   "dailyGoal": 10,
@@ -6020,33 +6023,33 @@
     },
     "77b9ccd9": {
       "state": "review",
-      "stability": 0.40255,
-      "difficulty": 7.1949,
-      "due": "2026-11-29T07:42:20.005Z",
-      "last_review": "2026-11-28T07:42:20.005Z",
-      "reps": 1,
+      "stability": 10.62674286150811,
+      "difficulty": 6.723555742087108,
+      "due": "2026-12-11T06:32:02.180Z",
+      "last_review": "2026-11-30T06:32:02.180Z",
+      "reps": 2,
       "lapses": 1,
-      "lastIntervalDays": 1
+      "lastIntervalDays": 11
     },
     "c6ec16fb": {
       "state": "review",
-      "stability": 0.40255,
-      "difficulty": 7.1949,
-      "due": "2026-11-29T07:45:13.241Z",
-      "last_review": "2026-11-28T07:45:13.241Z",
-      "reps": 1,
+      "stability": 10.621577667951088,
+      "difficulty": 6.723555742087108,
+      "due": "2026-12-11T06:32:49.033Z",
+      "last_review": "2026-11-30T06:32:49.033Z",
+      "reps": 2,
       "lapses": 1,
-      "lastIntervalDays": 1
+      "lastIntervalDays": 11
     },
     "950d740f": {
       "state": "review",
-      "stability": 0.40255,
-      "difficulty": 7.1949,
-      "due": "2026-11-29T07:47:04.444Z",
-      "last_review": "2026-11-28T07:47:04.444Z",
-      "reps": 1,
+      "stability": 10.618536285993725,
+      "difficulty": 6.723555742087108,
+      "due": "2026-12-11T06:33:25.846Z",
+      "last_review": "2026-11-30T06:33:25.846Z",
+      "reps": 2,
       "lapses": 1,
-      "lastIntervalDays": 1
+      "lastIntervalDays": 11
     },
     "e07e1984": {
       "state": "review",
@@ -7179,21 +7182,9 @@
       "lastAttemptTs": 1796018679820
     },
     "Text Structure and Purpose": {
-      "correct": 174,
-      "total": 300,
+      "correct": 177,
+      "total": 303,
       "recent": [
-        {
-          "ts": 1796019180173,
-          "correct": true
-        },
-        {
-          "ts": 1796019371109,
-          "correct": false
-        },
-        {
-          "ts": 1796019381222,
-          "correct": false
-        },
         {
           "ts": 1796019382550,
           "correct": false
@@ -7229,9 +7220,21 @@
         {
           "ts": 1796020191250,
           "correct": true
+        },
+        {
+          "ts": 1796020320639,
+          "correct": true
+        },
+        {
+          "ts": 1796020365869,
+          "correct": true
+        },
+        {
+          "ts": 1796020403406,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1796020191250
+      "lastAttemptTs": 1796020403406
     },
     "Inferences": {
       "correct": 135,
@@ -9903,9 +9906,10 @@
       "categoryMs": {}
     },
     "2026-11-30": {
-      "totalMs": 4225300,
+      "totalMs": 4368096,
       "viewMs": {
-        "review": 4225300
+        "review": 4343081,
+        "browse": 25015
       },
       "categoryMs": {}
     }
@@ -28339,10 +28343,6 @@
     ],
     "950d740f": [
       {
-        "ts": 1793687923147,
-        "ms": 142171
-      },
-      {
         "ts": 1793687925172,
         "ms": 317
       },
@@ -28357,6 +28357,10 @@
       {
         "ts": 1795852011096,
         "ms": 2904
+      },
+      {
+        "ts": 1796020403406,
+        "ms": 34366
       }
     ],
     "815b354f": [
@@ -30755,10 +30759,6 @@
     ],
     "77b9ccd9": [
       {
-        "ts": 1795444497263,
-        "ms": 86
-      },
-      {
         "ts": 1795851729560,
         "ms": 58500
       },
@@ -30773,13 +30773,13 @@
       {
         "ts": 1796020191250,
         "ms": 116270
+      },
+      {
+        "ts": 1796020320639,
+        "ms": 124143
       }
     ],
     "c6ec16fb": [
-      {
-        "ts": 1795444901624,
-        "ms": 341
-      },
       {
         "ts": 1795851817803,
         "ms": 77788
@@ -30795,6 +30795,10 @@
       {
         "ts": 1795851863153,
         "ms": 40048
+      },
+      {
+        "ts": 1796020365870,
+        "ms": 43681
       }
     ],
     "f78b6c18": [
@@ -31232,5 +31236,5 @@
       }
     ]
   },
-  "clientUpdatedAt": 1796020268058
+  "clientUpdatedAt": 1796020443356
 }
