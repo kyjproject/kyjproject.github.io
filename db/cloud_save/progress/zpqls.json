@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-11-30T06:02:51.723Z",
+  "exportedAt": "2026-11-30T06:05:52.033Z",
   "progress": {
     "10691563": "done",
     "15928122": "done",
@@ -1351,7 +1351,7 @@
     "b8963f12": "done",
     "de372b2c": "done",
     "e2976a3f": "done",
-    "02dd0029": "review",
+    "02dd0029": "done",
     "4e693aea": "done",
     "7e64f358": "done",
     "45f91dff": "done",
@@ -2623,7 +2623,7 @@
     "1617d00c": "done",
     "20715a76": "done",
     "b1f9718b": "done",
-    "3c731121": "review",
+    "3c731121": "done",
     "4e46cb15": "done",
     "b95037a7": "done",
     "d6af24b7": "done",
@@ -5284,7 +5284,8 @@
     "14bec4c8": "2026-11-29T18:22:25.732Z",
     "5e3e20f9": "2026-11-30T05:58:31.014Z",
     "a7212549": "2026-11-30T06:01:30.423Z",
-    "5eaafb74": "2026-11-30T06:02:07.215Z"
+    "5eaafb74": "2026-11-30T06:02:07.215Z",
+    "3c731121": "2026-11-30T06:04:42.118Z"
   },
   "bonusXp": 0,
   "dailyGoal": 10,
@@ -6422,6 +6423,26 @@
       "reps": 1,
       "lapses": 0,
       "lastIntervalDays": 16
+    },
+    "02dd0029": {
+      "state": "review",
+      "stability": 15.69105,
+      "difficulty": 3.2245015893713678,
+      "due": "2026-12-16T06:03:22.985Z",
+      "last_review": "2026-11-30T06:03:22.985Z",
+      "reps": 1,
+      "lapses": 0,
+      "lastIntervalDays": 16
+    },
+    "3c731121": {
+      "state": "review",
+      "stability": 15.69105,
+      "difficulty": 3.2245015893713678,
+      "due": "2026-12-16T06:04:44.470Z",
+      "last_review": "2026-11-30T06:04:44.470Z",
+      "reps": 1,
+      "lapses": 0,
+      "lastIntervalDays": 16
     }
   },
   "mockHistory": [
@@ -7099,13 +7120,9 @@
       "lastAttemptTs": 1795976369501
     },
     "Words in Context": {
-      "correct": 261,
-      "total": 428,
+      "correct": 262,
+      "total": 429,
       "recent": [
-        {
-          "ts": 1794823030319,
-          "correct": false
-        },
         {
           "ts": 1794823047850,
           "correct": true
@@ -7149,9 +7166,13 @@
         {
           "ts": 1795450614953,
           "correct": true
+        },
+        {
+          "ts": 1796018679820,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1795450614953
+      "lastAttemptTs": 1796018679820
     },
     "Text Structure and Purpose": {
       "correct": 167,
@@ -7319,17 +7340,9 @@
       "lastAttemptTs": 1794825829715
     },
     "Transitions": {
-      "correct": 195,
-      "total": 321,
+      "correct": 196,
+      "total": 323,
       "recent": [
-        {
-          "ts": 1795976641037,
-          "correct": true
-        },
-        {
-          "ts": 1795976713684,
-          "correct": true
-        },
         {
           "ts": 1795976739422,
           "correct": false
@@ -7369,9 +7382,17 @@
         {
           "ts": 1796018525554,
           "correct": true
+        },
+        {
+          "ts": 1796018597487,
+          "correct": false
+        },
+        {
+          "ts": 1796018598568,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1796018525554
+      "lastAttemptTs": 1796018598568
     },
     "Nonlinear equations in one variable and systems of equations in two variables": {
       "correct": 112,
@@ -9878,9 +9899,9 @@
       "categoryMs": {}
     },
     "2026-11-30": {
-      "totalMs": 2928767,
+      "totalMs": 3083869,
       "viewMs": {
-        "review": 2928767
+        "review": 3083869
       },
       "categoryMs": {}
     }
@@ -20506,6 +20527,14 @@
       {
         "ts": 1793252177277,
         "ms": 169
+      },
+      {
+        "ts": 1796018597487,
+        "ms": 69316
+      },
+      {
+        "ts": 1796018598568,
+        "ms": 134
       }
     ],
     "4e693aea": [
@@ -30934,6 +30963,10 @@
       {
         "ts": 1795450614953,
         "ms": 85
+      },
+      {
+        "ts": 1796018679820,
+        "ms": 76825
       }
     ],
     "4e46cb15": [
@@ -31195,5 +31228,5 @@
       }
     ]
   },
-  "clientUpdatedAt": 1796018571365
+  "clientUpdatedAt": 1796018747740
 }
