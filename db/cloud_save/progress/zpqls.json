@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-11-29T18:25:41.881Z",
+  "exportedAt": "2026-11-30T03:10:37.252Z",
   "progress": {
     "10691563": "done",
     "15928122": "done",
@@ -1484,7 +1484,7 @@
     "9579edb4": "done",
     "c5423706": "done",
     "5efdc098": "done",
-    "0a6b66b3": "review",
+    "0a6b66b3": "done",
     "e6af160c": "done",
     "6be089ec": "done",
     "a2941bd8": "done",
@@ -6359,6 +6359,16 @@
       "reps": 1,
       "lapses": 1,
       "lastIntervalDays": 1
+    },
+    "0a6b66b3": {
+      "state": "review",
+      "stability": 15.69105,
+      "difficulty": 3.2245015893713678,
+      "due": "2026-12-15T18:25:50.485Z",
+      "last_review": "2026-11-29T18:25:50.485Z",
+      "reps": 1,
+      "lapses": 0,
+      "lastIntervalDays": 16
     }
   },
   "mockHistory": [
@@ -7256,17 +7266,9 @@
       "lastAttemptTs": 1794825829715
     },
     "Transitions": {
-      "correct": 189,
-      "total": 312,
+      "correct": 190,
+      "total": 314,
       "recent": [
-        {
-          "ts": 1795976441072,
-          "correct": true
-        },
-        {
-          "ts": 1795976525071,
-          "correct": true
-        },
         {
           "ts": 1795976542171,
           "correct": true
@@ -7306,9 +7308,17 @@
         {
           "ts": 1795976739422,
           "correct": false
+        },
+        {
+          "ts": 1795976743856,
+          "correct": false
+        },
+        {
+          "ts": 1795976744682,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1795976739422
+      "lastAttemptTs": 1795976744682
     },
     "Nonlinear equations in one variable and systems of equations in two variables": {
       "correct": 112,
@@ -9815,9 +9825,9 @@
       "categoryMs": {}
     },
     "2026-11-30": {
-      "totalMs": 2584877,
+      "totalMs": 2594885,
       "viewMs": {
-        "review": 2584877
+        "review": 2594885
       },
       "categoryMs": {}
     }
@@ -21527,10 +21537,6 @@
     ],
     "0a6b66b3": [
       {
-        "ts": 1793289682368,
-        "ms": 54540
-      },
-      {
         "ts": 1793289683160,
         "ms": 78
       },
@@ -21541,6 +21547,14 @@
       {
         "ts": 1795976739422,
         "ms": 24324
+      },
+      {
+        "ts": 1795976743857,
+        "ms": 3101
+      },
+      {
+        "ts": 1795976744682,
+        "ms": 114
       }
     ],
     "e6af160c": [
@@ -31104,5 +31118,5 @@
       }
     ]
   },
-  "clientUpdatedAt": 1795976740419
+  "clientUpdatedAt": 1796008228351
 }
