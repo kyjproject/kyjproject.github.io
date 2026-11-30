@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-11-30T06:27:58.271Z",
+  "exportedAt": "2026-11-30T06:31:12.072Z",
   "progress": {
     "10691563": "done",
     "15928122": "done",
@@ -7179,13 +7179,9 @@
       "lastAttemptTs": 1796018679820
     },
     "Text Structure and Purpose": {
-      "correct": 173,
-      "total": 299,
+      "correct": 174,
+      "total": 300,
       "recent": [
-        {
-          "ts": 1795964496986,
-          "correct": true
-        },
         {
           "ts": 1796019180173,
           "correct": true
@@ -7229,9 +7225,13 @@
         {
           "ts": 1796020072648,
           "correct": true
+        },
+        {
+          "ts": 1796020191250,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1796020072648
+      "lastAttemptTs": 1796020191250
     },
     "Inferences": {
       "correct": 135,
@@ -9903,9 +9903,9 @@
       "categoryMs": {}
     },
     "2026-11-30": {
-      "totalMs": 4100198,
+      "totalMs": 4225300,
       "viewMs": {
-        "review": 4100198
+        "review": 4225300
       },
       "categoryMs": {}
     }
@@ -30755,10 +30755,6 @@
     ],
     "77b9ccd9": [
       {
-        "ts": 1795444495182,
-        "ms": 1405
-      },
-      {
         "ts": 1795444497263,
         "ms": 86
       },
@@ -30773,6 +30769,10 @@
       {
         "ts": 1795851738134,
         "ms": 4879
+      },
+      {
+        "ts": 1796020191250,
+        "ms": 116270
       }
     ],
     "c6ec16fb": [
@@ -31232,5 +31232,5 @@
       }
     ]
   },
-  "clientUpdatedAt": 1796020076447
+  "clientUpdatedAt": 1796020268058
 }
