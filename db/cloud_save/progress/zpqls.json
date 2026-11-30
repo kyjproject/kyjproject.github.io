@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-11-30T06:11:52.122Z",
+  "exportedAt": "2026-11-30T06:14:52.317Z",
   "progress": {
     "10691563": "done",
     "15928122": "done",
@@ -28,7 +28,7 @@
     "56845779": "done",
     "60488560": "done",
     "61598256": "done",
-    "64506024": "review",
+    "64506024": "done",
     "64595457": "done",
     "65462442": "done",
     "68298043": "done",
@@ -373,7 +373,7 @@
     "8f8798c4": "done",
     "29422d6a": "done",
     "e92b2a41": "done",
-    "6459b902": "review",
+    "6459b902": "done",
     "cd7ce86e": "done",
     "b0101665": "done",
     "969bb57f": "done",
@@ -5308,13 +5308,13 @@
     },
     "64506024": {
       "state": "review",
-      "stability": 0.40255,
-      "difficulty": 7.1949,
-      "due": "2026-11-29T07:11:26.093Z",
-      "last_review": "2026-11-28T07:11:26.093Z",
-      "reps": 1,
+      "stability": 10.656061597237473,
+      "difficulty": 6.723555742087108,
+      "due": "2026-12-11T06:13:06.746Z",
+      "last_review": "2026-11-30T06:13:06.746Z",
+      "reps": 2,
       "lapses": 1,
-      "lastIntervalDays": 1
+      "lastIntervalDays": 11
     },
     "7f8cec1c": {
       "state": "review",
@@ -5938,13 +5938,13 @@
     },
     "6459b902": {
       "state": "review",
-      "stability": 0.40255,
-      "difficulty": 7.1949,
-      "due": "2026-11-29T07:07:43.556Z",
-      "last_review": "2026-11-28T07:07:43.556Z",
-      "reps": 1,
+      "stability": 10.662629231203892,
+      "difficulty": 6.723555742087108,
+      "due": "2026-12-11T06:12:05.411Z",
+      "last_review": "2026-11-30T06:12:05.411Z",
+      "reps": 2,
       "lapses": 1,
-      "lastIntervalDays": 1
+      "lastIntervalDays": 11
     },
     "401e1856": {
       "state": "review",
@@ -7012,13 +7012,9 @@
       "lastAttemptTs": 1793551687010
     },
     "Cross-Text Connections": {
-      "correct": 28,
-      "total": 48,
+      "correct": 29,
+      "total": 49,
       "recent": [
-        {
-          "ts": 1793708114194,
-          "correct": false
-        },
         {
           "ts": 1793708115314,
           "correct": true
@@ -7062,9 +7058,13 @@
         {
           "ts": 1795849662399,
           "correct": true
+        },
+        {
+          "ts": 1796019122100,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1795849662399
+      "lastAttemptTs": 1796019122100
     },
     "Central Ideas and Details": {
       "correct": 159,
@@ -7177,13 +7177,9 @@
       "lastAttemptTs": 1796018679820
     },
     "Text Structure and Purpose": {
-      "correct": 167,
-      "total": 288,
+      "correct": 168,
+      "total": 289,
       "recent": [
-        {
-          "ts": 1795851817803,
-          "correct": false
-        },
         {
           "ts": 1795851820408,
           "correct": false
@@ -7227,9 +7223,13 @@
         {
           "ts": 1795964496986,
           "correct": true
+        },
+        {
+          "ts": 1796019180173,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1795964496986
+      "lastAttemptTs": 1796019180174
     },
     "Inferences": {
       "correct": 135,
@@ -9901,9 +9901,9 @@
       "categoryMs": {}
     },
     "2026-11-30": {
-      "totalMs": 3426664,
+      "totalMs": 3599413,
       "viewMs": {
-        "review": 3426664
+        "review": 3599413
       },
       "categoryMs": {}
     }
@@ -10113,10 +10113,6 @@
     ],
     "64506024": [
       {
-        "ts": 1795849853945,
-        "ms": 190386
-      },
-      {
         "ts": 1795849874799,
         "ms": 20040
       },
@@ -10131,6 +10127,10 @@
       {
         "ts": 1795849885025,
         "ms": 2016
+      },
+      {
+        "ts": 1796019180174,
+        "ms": 54758
       }
     ],
     "64595457": [
@@ -13355,10 +13355,6 @@
     ],
     "6459b902": [
       {
-        "ts": 1792507603732,
-        "ms": 4050
-      },
-      {
         "ts": 1792507606462,
         "ms": 1165
       },
@@ -13373,6 +13369,10 @@
       {
         "ts": 1795849662399,
         "ms": 321847
+      },
+      {
+        "ts": 1796019122100,
+        "ms": 18465
       }
     ],
     "cd7ce86e": [
@@ -31230,5 +31230,5 @@
       }
     ]
   },
-  "clientUpdatedAt": 1796019108036
+  "clientUpdatedAt": 1796019288183
 }
