@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-11-30T05:56:55.463Z",
+  "exportedAt": "2026-11-30T05:59:51.102Z",
   "progress": {
     "10691563": "done",
     "15928122": "done",
@@ -1437,7 +1437,7 @@
     "387e6320": "done",
     "69281ab2": "done",
     "b563f866": "done",
-    "5e3e20f9": "review",
+    "5e3e20f9": "done",
     "0cd1bc7a": "done",
     "38f92f17": "done",
     "a4fa26dc": "done",
@@ -5281,7 +5281,8 @@
     "b3c62fd2": "2026-11-29T18:14:49.188Z",
     "b03ba38b": "2026-11-29T18:15:32.186Z",
     "d09d33ca": "2026-11-29T18:18:29.837Z",
-    "14bec4c8": "2026-11-29T18:22:25.732Z"
+    "14bec4c8": "2026-11-29T18:22:25.732Z",
+    "5e3e20f9": "2026-11-30T05:58:31.014Z"
   },
   "bonusXp": 0,
   "dailyGoal": 10,
@@ -6369,6 +6370,16 @@
       "reps": 1,
       "lapses": 0,
       "lastIntervalDays": 16
+    },
+    "5e3e20f9": {
+      "state": "review",
+      "stability": 15.69105,
+      "difficulty": 3.2245015893713678,
+      "due": "2026-12-16T05:58:32.250Z",
+      "last_review": "2026-11-30T05:58:32.250Z",
+      "reps": 1,
+      "lapses": 0,
+      "lastIntervalDays": 16
     }
   },
   "mockHistory": [
@@ -7266,21 +7277,9 @@
       "lastAttemptTs": 1794825829715
     },
     "Transitions": {
-      "correct": 190,
-      "total": 314,
+      "correct": 191,
+      "total": 317,
       "recent": [
-        {
-          "ts": 1795976542171,
-          "correct": true
-        },
-        {
-          "ts": 1795976574185,
-          "correct": false
-        },
-        {
-          "ts": 1795976575819,
-          "correct": false
-        },
         {
           "ts": 1795976578352,
           "correct": true
@@ -7316,9 +7315,21 @@
         {
           "ts": 1795976744682,
           "correct": true
+        },
+        {
+          "ts": 1796018303601,
+          "correct": false
+        },
+        {
+          "ts": 1796018308156,
+          "correct": false
+        },
+        {
+          "ts": 1796018309104,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1795976744682
+      "lastAttemptTs": 1796018309104
     },
     "Nonlinear equations in one variable and systems of equations in two variables": {
       "correct": 112,
@@ -9825,9 +9836,9 @@
       "categoryMs": {}
     },
     "2026-11-30": {
-      "totalMs": 2604916,
+      "totalMs": 2748608,
       "viewMs": {
-        "review": 2604916
+        "review": 2748608
       },
       "categoryMs": {}
     }
@@ -21119,16 +21130,24 @@
     ],
     "5e3e20f9": [
       {
-        "ts": 1793266872962,
-        "ms": 18422
-      },
-      {
         "ts": 1793266875898,
         "ms": 406
       },
       {
         "ts": 1793266877008,
         "ms": 168
+      },
+      {
+        "ts": 1796018303601,
+        "ms": 41553106
+      },
+      {
+        "ts": 1796018308156,
+        "ms": 3840
+      },
+      {
+        "ts": 1796018309104,
+        "ms": 121
       }
     ],
     "0cd1bc7a": [
@@ -31118,5 +31137,5 @@
       }
     ]
   },
-  "clientUpdatedAt": 1796018213465
+  "clientUpdatedAt": 1796018385948
 }
