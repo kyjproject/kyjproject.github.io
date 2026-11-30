@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-11-30T09:09:21.197Z",
+  "exportedAt": "2026-11-30T09:16:23.160Z",
   "progress": {
     "10691563": "done",
     "15928122": "done",
@@ -7246,13 +7246,9 @@
       "lastAttemptTs": 1796020403406
     },
     "Inferences": {
-      "correct": 139,
-      "total": 244,
+      "correct": 140,
+      "total": 245,
       "recent": [
-        {
-          "ts": 1795972549293,
-          "correct": true
-        },
         {
           "ts": 1795973007849,
           "correct": true
@@ -7296,9 +7292,13 @@
         {
           "ts": 1796029754152,
           "correct": true
+        },
+        {
+          "ts": 1796030181080,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1796029754152
+      "lastAttemptTs": 1796030181080
     },
     "Rhetorical Synthesis": {
       "correct": 208,
@@ -31280,8 +31280,12 @@
       {
         "ts": 1796029754152,
         "ms": 84355
+      },
+      {
+        "ts": 1796030181080,
+        "ms": 421583
       }
     ]
   },
-  "clientUpdatedAt": 1796029760130
+  "clientUpdatedAt": 1796030179247
 }
