@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-11-30T06:05:52.033Z",
+  "exportedAt": "2026-11-30T06:08:51.877Z",
   "progress": {
     "10691563": "done",
     "15928122": "done",
@@ -343,7 +343,7 @@
     "da9ad052": "done",
     "d6623ffe": "done",
     "b51b6e4e": "review",
-    "3ef2af4f": "review",
+    "3ef2af4f": "done",
     "0eeef1e7": "done",
     "263c330a": "done",
     "bff52e96": "done",
@@ -5285,7 +5285,8 @@
     "5e3e20f9": "2026-11-30T05:58:31.014Z",
     "a7212549": "2026-11-30T06:01:30.423Z",
     "5eaafb74": "2026-11-30T06:02:07.215Z",
-    "3c731121": "2026-11-30T06:04:42.118Z"
+    "3c731121": "2026-11-30T06:04:42.118Z",
+    "3ef2af4f": "2026-11-30T06:08:10.456Z"
   },
   "bonusXp": 0,
   "dailyGoal": 10,
@@ -5826,13 +5827,13 @@
     },
     "3ef2af4f": {
       "state": "review",
-      "stability": 0.40255,
-      "difficulty": 7.1949,
-      "due": "2026-11-05T14:32:47.583Z",
-      "last_review": "2026-11-04T14:32:47.583Z",
-      "reps": 1,
+      "stability": 31.2679836658691,
+      "difficulty": 6.723555742087108,
+      "due": "2026-12-31T06:08:12.106Z",
+      "last_review": "2026-11-30T06:08:12.106Z",
+      "reps": 2,
       "lapses": 1,
-      "lastIntervalDays": 1
+      "lastIntervalDays": 31
     },
     "263c330a": {
       "state": "review",
@@ -6845,13 +6846,9 @@
       "lastAttemptTs": 1794825634557
     },
     "Command of Evidence (Textual)": {
-      "correct": 127,
-      "total": 214,
+      "correct": 128,
+      "total": 215,
       "recent": [
-        {
-          "ts": 1795362963135,
-          "correct": true
-        },
         {
           "ts": 1795363083857,
           "correct": true
@@ -6895,9 +6892,13 @@
         {
           "ts": 1795813967917,
           "correct": true
+        },
+        {
+          "ts": 1796018888967,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1795813967917
+      "lastAttemptTs": 1796018888967
     },
     "Boundaries": {
       "correct": 231,
@@ -9899,9 +9900,9 @@
       "categoryMs": {}
     },
     "2026-11-30": {
-      "totalMs": 3083869,
+      "totalMs": 3250286,
       "viewMs": {
-        "review": 3083869
+        "review": 3250286
       },
       "categoryMs": {}
     }
@@ -13077,10 +13078,6 @@
     ],
     "3ef2af4f": [
       {
-        "ts": 1792322034833,
-        "ms": 651
-      },
-      {
         "ts": 1793802668695,
         "ms": 22506
       },
@@ -13095,6 +13092,10 @@
       {
         "ts": 1793802764535,
         "ms": 54938
+      },
+      {
+        "ts": 1796018888968,
+        "ms": 204492
       }
     ],
     "0eeef1e7": [
@@ -31228,5 +31229,5 @@
       }
     ]
   },
-  "clientUpdatedAt": 1796018747740
+  "clientUpdatedAt": 1796018927889
 }
