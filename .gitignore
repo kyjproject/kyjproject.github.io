@@ -8,3 +8,6 @@ __pycache__/
 # (dashboard_seen.json) for tools/dashboard.html.
 db/staging/dashboard_config.json
 db/staging/dashboard_seen.json
+
+# College Board PDF downloads (large, local only)
+question_banks/**/*.pdf

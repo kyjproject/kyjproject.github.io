@@ -7,6 +7,8 @@ questions with long rationales that spill onto a second physical page,
 with the Domain/Skill footer landing mid-rationale rather than at the end.
 """
 import fitz
+
+import provenance
 import re
 import json
 import os
@@ -573,6 +575,7 @@ def parse_pdf(pdf_path, category):
 
 
 def main():
+    source = provenance.pop_source_arg(sys.argv)
     if len(sys.argv) != 3:
         print("usage: parse_category.py <pdf_path> <category_name>")
         sys.exit(1)
@@ -604,6 +607,7 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     slug = category.lower().replace(" ", "_")
     out_path = os.path.join(out_dir, f"{slug}.json")
+    provenance.stamp(records, source, provenance.file_date(pdf_path))
     with open(out_path, "w") as f:
         json.dump(records, f, indent=2, ensure_ascii=False)
     print(f"  wrote {out_path}")

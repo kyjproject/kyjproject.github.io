@@ -1134,6 +1134,27 @@
     font-size: 12px;
     padding: 0;
   }
+  .batch-tag {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--accent-ink);
+    border: 1px solid currentColor;
+    border-radius: 5px;
+    padding: 1.5px 6px;
+    white-space: nowrap;
+  }
+  .question-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid var(--rule);
+    font-size: 11.5px;
+    color: var(--ink-faint);
+  }
+  .question-meta-ids { display: flex; flex-wrap: wrap; gap: 4px 10px; flex-basis: 100%; }
   .cat-tag {
     font-size: 10.5px;
     color: var(--ink-faint);
@@ -3504,6 +3525,10 @@
              Tags feature was superseded by Notes (see the Notes tab). The
              underlying tag storage/matching code is still in the JS below,
              just no longer wired to any visible control. -->
+        <div class="filter-group" id="setFilterGroup" hidden>
+          <h3>Question set</h3>
+          <div id="setFilters"></div>
+        </div>
         <!-- "Want Skill too? Turn it on in Lab" — filled/shown by
              renderBrowseFilterHint whenever any facet above is hidden. -->
         <div class="filter-hint" id="browseFilterHint" hidden></div>
@@ -3556,6 +3581,10 @@
         <div class="filter-group" id="ratedTierFilterGroupMath" hidden>
           <h3>🎮 Rated Difficulty</h3>
           <div id="ratedTierFiltersMath"></div>
+        </div>
+        <div class="filter-group" id="setFilterGroupMath" hidden>
+          <h3>Question set</h3>
+          <div id="setFiltersMath"></div>
         </div>
         <!-- "Want Skill too? Turn it on in Lab" — filled/shown by
              renderMathSkillHintHtml whenever any facet above is hidden. -->
@@ -3646,7 +3675,7 @@
           <button type="button" class="btn" id="heroBrowseBtn">Jump into Browse &#8594;</button>
         </div>
         <div class="home-stat-row">
-          <div class="home-stat"><div class="n">2,980</div><div class="lbl">questions, zero parse failures</div></div>
+          <div class="home-stat"><div class="n">3,327</div><div class="lbl">questions, zero parse failures</div></div>
           <div class="home-stat"><div class="n">34K+</div><div class="lbl">cropped equation &amp; chart images</div></div>
           <div class="home-stat"><div class="n">FSRS</div><div class="lbl">the same spaced-repetition model Anki uses</div></div>
           <div class="home-stat"><div class="n">4</div><div class="lbl">study modes: Browse, Practice, Test, Mock Exam</div></div>
@@ -3804,6 +3833,23 @@
       q.shortId = `${label} #${counters[label]}`;
     });
   })();
+
+  // Question sets: the original bank, plus any later batch (db/batches/ — each
+  // record carries `batch` and `batch_label`). Shown as a tag on the question,
+  // filterable in Browse, and searchable. Batches are appended after the
+  // original questions, so they continue each category's short-ID numbering.
+  const ORIGINAL_SET_LABEL = 'Original bank';
+  const SOURCE_LABELS = {
+    student_question_bank: 'Student Question Bank',
+    educator_question_bank: 'Educator Question Bank',
+    manual: 'Written by hand',
+    other_website: 'Other website',
+  };
+  function questionSet(q) { return q.batch_label || ORIGINAL_SET_LABEL; }
+  function allQuestionSets(pool) { return [...new Set(pool.map(questionSet))]; }
+  function allQuestionIds(q) {
+    return [q.id, q.student_bank_id, q.educator_bank_id, q.cb_internal_id].filter(Boolean);
+  }
 
   // Site-wide config: the deployed Google Apps Script URL backing the
   // "Save to GitHub" login/cloud-save feature (see scripts/apps-script/Code.gs
@@ -5695,6 +5741,7 @@
 
   const state = {
     query: '',
+    sets: new Set(), // question-set labels checked in Browse
     categories: new Set(),
     skills: new Set(),
     difficulties: new Set(),
@@ -5968,10 +6015,11 @@
   const ALL_STATUSES = ['review', 'done', 'incomplete'];
 
   function matchesQuery(q) {
+    if (state.sets.size && !state.sets.has(questionSet(q))) return false;
     if (!state.query) return true;
     const needle = state.query.toLowerCase().trim();
-    if (q.id.toLowerCase() === needle) return true; // exact ID match, regardless of what else is in the text
-    const hay = (q.id + ' ' + q.stem + ' ' + Object.values(q.choices).join(' ') + ' ' + q.rationale_full
+    if (allQuestionIds(q).some(id => id.toLowerCase() === needle)) return true; // exact ID match, regardless of what else is in the text
+    const hay = (allQuestionIds(q).join(' ') + ' ' + (q.batch_label || '') + ' ' + q.stem + ' ' + Object.values(q.choices).join(' ') + ' ' + q.rationale_full
       + ' ' + getTags(q.id).join(' ') + ' ' + getNotes(q.id).map(n => n.text).join(' ')).toLowerCase();
     return hay.includes(needle);
   }
@@ -6105,7 +6153,34 @@
     if (!browseFilterEnabled('communityRating')) state.ratedTiers.clear();
   }
 
+  // "Question set" facet, used by both Browse tabs; hidden while a pool holds
+  // only one set. Counts respect every other filter but not this one.
+  function renderSetFacet(suffix, pool, filterState, computeList, rerender) {
+    const group = document.getElementById('setFilterGroup' + suffix);
+    if (!group) return;
+    const sets = allQuestionSets(pool);
+    group.hidden = sets.length < 2;
+    if (group.hidden) { filterState.sets.clear(); return; }
+    const selected = filterState.sets;
+    filterState.sets = new Set();
+    const others = computeList();
+    filterState.sets = selected;
+    const el = document.getElementById('setFilters' + suffix);
+    el.innerHTML = sets.map(name => `<label class="filter-opt">
+        <input type="checkbox" data-val="${escapeHtml(name)}" ${selected.has(name) ? 'checked' : ''} />
+        <span>${escapeHtml(name)}</span>
+        <span class="count">${others.filter(q => questionSet(q) === name).length}</span>
+      </label>`).join('');
+    el.querySelectorAll('input').forEach(inp => {
+      inp.addEventListener('change', () => {
+        if (inp.checked) selected.add(inp.dataset.val); else selected.delete(inp.dataset.val);
+        rerender();
+      });
+    });
+  }
+
   function renderFilters() {
+    renderSetFacet('', QUESTIONS, state, () => currentFiltered(QUESTIONS), () => { renderFilters(); renderBrowse(); });
     const categoryGroup = document.getElementById('categoryFilterGroup');
     const skillGroup = document.getElementById('skillFilterGroup');
     const difficultyGroup = document.getElementById('difficultyFilterGroup');
@@ -6392,6 +6467,7 @@
             ${ratedDifficultyHtml(q)}
             ${statusBadge}
             <span class="cat-tag">${escapeHtml(q.category)}</span>
+            ${batchTagHtml(q)}
             <span class="qid" data-copy-id="${escapeHtml(q.shortId)}" title="Click to copy ${escapeHtml(q.shortId)}">${escapeHtml(q.shortId)}</span>
             <button class="id-chip" data-copy-id="${escapeHtml(q.id)}" title="Click to copy ID">${escapeHtml(q.id)}</button>
           </div>
@@ -6439,6 +6515,29 @@
     });
   }
 
+  function batchTagHtml(q) {
+    return q.batch_label ? `<span class="batch-tag">${escapeHtml(q.batch_label)}</span>` : '';
+  }
+
+  // Provenance line under a question: its set, where and when it was acquired,
+  // and its ID in each College Board bank (click to copy).
+  function questionMetaHtml(q) {
+    const chip = (label, value) => value
+      ? `<span>${label} <button type="button" class="id-chip" data-copy-id="${escapeHtml(value)}" title="Click to copy">${escapeHtml(value)}</button></span>` : '';
+    const facts = [
+      'Set: ' + questionSet(q),
+      q.source ? 'Source: ' + (SOURCE_LABELS[q.source] || q.source) : '',
+      q.date_acquired ? 'Added: ' + q.date_acquired : '',
+    ].filter(Boolean).map(t => `<span>${escapeHtml(t)}</span>`).join('');
+    return `<div class="question-meta">${facts}
+        <div class="question-meta-ids">
+          ${chip('Student bank ID', q.student_bank_id)}
+          ${chip('Educator bank ID', q.educator_bank_id)}
+          ${chip('College Board ID', q.cb_internal_id)}
+        </div>
+      </div>`;
+  }
+
   function qDetailHtml(q, opts) {
     opts = opts || {};
     // Only rendered when `opts.shortcuts` is set (the modal and the
@@ -6474,6 +6573,7 @@
           ${statusButtonsHtml(q, { shortcuts: opts.shortcuts })}
           ${notesSectionHtml(q, opts)}
           ${reportSectionHtml(q)}
+          ${questionMetaHtml(q)}
         </div>`;
     }
     // choiceLettersFor applies the Lab "randomize order"/"thin choices"
@@ -6518,6 +6618,7 @@
         ${statusButtonsHtml(q, { shortcuts: opts.shortcuts })}
         ${notesSectionHtml(q, opts)}
         ${reportSectionHtml(q)}
+        ${questionMetaHtml(q)}
       </div>`;
   }
 
@@ -6821,6 +6922,7 @@
   }
 
   function jumpToQuestion(qid) {
+    state.sets.clear();
     state.categories.clear();
     state.skills.clear();
     state.difficulties.clear();
@@ -6987,7 +7089,7 @@
     const words = needle.split(/\s+/).filter(Boolean);
     const results = [];
     for (const q of ALL_QUESTIONS) {
-      const hay = (q.shortId + ' ' + q.id + ' ' + q.category + ' ' + q.skill + ' ' + q.difficulty_label + ' ' + q.stem).toLowerCase();
+      const hay = (q.shortId + ' ' + allQuestionIds(q).join(' ') + ' ' + (q.batch_label || '') + ' ' + q.category + ' ' + q.skill + ' ' + q.difficulty_label + ' ' + q.stem).toLowerCase();
       if (words.every(w => hay.includes(w))) {
         results.push(q);
         if (results.length >= 8) break;
@@ -7291,6 +7393,7 @@
             ${ratedDifficultyHtml(q)}
             ${statusBadge}
             <span class="cat-tag">${escapeHtml(q.category)}</span>
+            ${batchTagHtml(q)}
             <span class="qid" data-copy-id="${escapeHtml(q.shortId)}" title="Click to copy ${escapeHtml(q.shortId)} (U)">${escapeHtml(q.shortId)}<kbd class="kbd-hint">U</kbd></span>
             <button class="id-chip" data-copy-id="${escapeHtml(q.id)}" title="Click to copy ID (I)">${escapeHtml(q.id)}<kbd class="kbd-hint">I</kbd></button>
             ${reportTriggerHtml(q)}
@@ -7426,6 +7529,7 @@
     renderBrowse();
   });
   document.getElementById('clearFilters').addEventListener('click', () => {
+    state.sets.clear();
     state.categories.clear();
     state.skills.clear();
     state.difficulties.clear();
@@ -8210,6 +8314,12 @@
   // Guide tab used to carry its own hand-written copy of this; now it just
   // links here instead, so there's a single place to add a new entry.
   const CHANGELOG = [
+    { version: 'v2.11', date: 'Dec 1', title: 'November 2026 question set: 347 new Reading &amp; Writing questions and four fixed English mocks', lede: 'The Reading &amp; Writing bank grows from 1,686 to 2,033 questions. The new ones are tagged "November 2026 set", can be filtered on their own, and make up four fixed English mock exams that share no questions.', items: [
+      { name: '347 new Reading &amp; Writing questions', desc: 'Added across all categories, including 23 with charts or tables. They continue each category\'s numbering, so existing quick IDs such as Transitions #23 have not moved.' },
+      { name: 'Question set tag and filter', desc: 'New questions carry a "November 2026 set" tag, and Browse has a Question set filter to show only the new ones or only the original bank.' },
+      { name: 'Four fixed English mocks (Mock Exam → Blueprints → Official)', desc: 'Each has a set Module 1 plus an easier and a harder Module 2. Take a full mock, where your Module 1 score picks the Module 2, or any one of the three modules on its own. No question appears twice across the four.' },
+      { name: 'Source and IDs on every question', desc: 'Each question now shows its set, source and date added, plus its College Board and question bank IDs where known. Search accepts any of them.' },
+    ] },
     { version: 'v2.10', date: 'Sep 23', title: 'A Leaderboard, a stale-data bug fix that reaches further than it looks, and continued Math conversion', lede: 'Profile gets a new Leaderboard subtab ranking everyone syncing progress through KYJ-Cloud by current streak, opt-out available in Lab. Building it surfaced (and fixed) a bug that reached beyond the leaderboard itself: server-side reads of KYJ-Cloud data were checking the wrong branch first, which is the same reason a local admin dashboard could look stale until its cloud files were pulled by hand. Plus: a one-click rebuild button on the local dashboard, faster keyboard review of reports/questions, and more math questions converted to real LaTeX.', items: [
       { name: 'Leaderboard (Profile → Leaderboard)', desc: 'Ranks every KYJ-Cloud account by current streak, with badges for top spots. A new "Hide me from the leaderboard" toggle in Lab leaves your name, streak, and completion count off it entirely without touching any of your own stats elsewhere. Backed by a small per-user summary file kept in step with every save, so the leaderboard stays fast even as more accounts sign up.' },
       { name: 'Fix: KYJ-Cloud reads could serve stale or missing data', desc: 'The Apps Script backend was reading progress (and now leaderboard summaries) from the main branch first, but real saves land on the dedicated cloud-data branch instead — so anyone whose main-branch snapshot hadn\'t been refreshed in a while could show up with old or absent data. Reads now check cloud-data first and fall back to main only for accounts that predate the split. Self-heals on that account\'s next save either way.' },
@@ -11284,6 +11394,30 @@
       advancedDifficulty: true, weightConfig: { main: { preset: 'custom', custom: { Easy: 0, Medium: 0, Hard: 100 } } } },
   ];
 
+  // Fixed mock exams: set questions instead of a random draw. Each question in
+  // a batch records its place (q.mock = {form, slot, order}), written by
+  // scripts/build_fixed_mocks.mjs, so these exams disappear with their batch.
+  // No question appears in two modules or two exams.
+  const FIXED_MOCK_SLOTS = ['m1', 'm2easier', 'm2harder'];
+  const FIXED_MOCKS = (() => {
+    const byKey = new Map();
+    QUESTIONS.filter(q => q.mock).forEach(q => {
+      const key = q.batch + '-' + q.mock.form;
+      if (!byKey.has(key)) byKey.set(key, { batch: q.batch, label: q.batch_label, form: q.mock.form, slots: { m1: [], m2easier: [], m2harder: [] } });
+      byKey.get(key).slots[q.mock.slot].push(q);
+    });
+    return [...byKey.values()]
+      .filter(m => FIXED_MOCK_SLOTS.every(s => m.slots[s].length))
+      .sort((a, b) => a.batch.localeCompare(b.batch) || a.form - b.form)
+      .map(m => ({
+        id: `fixed-mock-${m.batch}-${m.form}`, view: 'mock', official: true,
+        name: `${m.label} — English Mock ${m.form}`,
+        desc: `Fixed questions · full mock (${m.slots.m1.length} + adaptive ${m.slots.m2easier.length}) or any one module alone · no repeats between mocks`,
+        fixed: Object.fromEntries(FIXED_MOCK_SLOTS.map(s => [s, m.slots[s].sort((a, b) => a.mock.order - b.mock.order).map(q => q.id)])),
+      }));
+  })();
+  OFFICIAL_BLUEPRINTS.push(...FIXED_MOCKS);
+
   function loadBlueprints() {
     try {
       const raw = localStorage.getItem(BLUEPRINTS_KEY);
@@ -11419,6 +11553,7 @@
     return {
       id: 'bp_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
       name, view: 'mock',
+      fixed: mockState.fixed ? mockState.fixed.slots : null,
       createdAt: new Date().toISOString(),
       customModules: [...mockState.customModules],
       module2Pool: mockState.module2Pool,
@@ -11436,6 +11571,8 @@
   }
 
   function applyMockBlueprint(bp) {
+    mockState.fixed = null;
+    if (bp.fixed) { applyFixedMock(bp); return; }
     // Older saves (from before Mock had a picker) never recorded
     // customModules — fall back to whichever modules the loaded blueprint
     // rows actually have counts for, so an old save still lands somewhere
@@ -11461,6 +11598,40 @@
     mockState.showSkillMixMath = !!bp.showSkillMixMath;
     if (typeof bp.useBluebook === 'boolean') mockState.useBluebook = bp.useBluebook;
     if (bp.qtimer) mockState.qtimer = { ...mockState.qtimer, ...bp.qtimer };
+  }
+
+  // A fixed exam sets only what it needs to: both English modules (adaptive),
+  // official settings, and the per-skill counts shown on the config screen.
+  function applyFixedMock(bp) {
+    mockState.fixed = { id: bp.id, name: bp.name, slots: bp.fixed };
+    // `only` ('m1' | 'm2easier' | 'm2harder') takes that one module by itself.
+    mockState.customModules = new Set(bp.only === 'm1' ? ['rwM1'] : bp.only ? ['rwM2'] : ['rwM1', 'rwM2']);
+    if (bp.only && bp.only !== 'm1') mockState.module2Pool = bp.only === 'm2easier' ? 'easier' : 'harder';
+    mockState.statuses = new Set();
+    mockState.passThreshold = MOCK_PASS_THRESHOLD;
+    mockState.distributionMode = 'official';
+    mockState.difficultyMode = 'official';
+    mockState.configTab = 'rw';
+    syncFixedMockCounts();
+  }
+  // The config screen's per-skill counts follow the exam's questions, and the
+  // chosen Module 2 pool when Module 2 is taken by itself.
+  function syncFixedMockCounts() {
+    if (!mockState.fixed) return;
+    const count = (slot, row) => fixedMockQuestions(slot).filter(q => q.skill === row.skill).length;
+    const m2 = !mockState.customModules.has('rwM1') && mockState.module2Pool === 'easier' ? 'm2easier' : 'm2harder';
+    mockState.blueprint = MOCK_BLUEPRINT.map(r => ({ category: r.category, skill: r.skill, m1: count('m1', r), m2: count(m2, r) }));
+  }
+  function fixedMockQuestions(slot) {
+    return mockState.fixed.slots[slot].map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+  }
+  function fixedMockNoticeHtml() {
+    if (!mockState.fixed) return '';
+    const m1 = mockState.customModules.has('rwM1'), m2 = mockState.customModules.has('rwM2');
+    const only = m2 && !m1 ? ` (Module 2 only, ${mockState.module2Pool === 'easier' ? 'easier' : 'harder'})`
+      : m1 && !m2 ? ' (Module 1 only)' : '';
+    return `<div class="mock-routing-note">📌 <strong>${escapeHtml(mockState.fixed.name)}${only}</strong> — English modules use this exam's set questions, so question mix, difficulty and status settings don't change them.
+      <button type="button" class="btn" id="clearFixedMockBtn" style="font-size:11px; padding:2px 8px; margin-left:6px;">Use random questions</button></div>`;
   }
 
   function blueprintSummary(bp) {
@@ -11526,8 +11697,9 @@
             <div class="bp-picker-item-name">${escapeHtml(bp.name)}${bp.author ? ` <span class="bp-picker-item-author">by ${escapeHtml(bp.author)}</span>` : ''}${bp.code && opts.source === 'mine' ? ` <span class="bp-picker-item-author">· shared as ${escapeHtml(bp.code)}</span>` : ''}${badges}</div>
             <div class="bp-picker-item-meta">${escapeHtml(meta)}</div>
           </div>
-          <div class="bp-picker-item-actions">
-            <button type="button" class="btn" style="font-size:11px; padding:4px 9px;" data-bp-apply="${escapeHtml(opts.applyId != null ? opts.applyId : bp.id)}" data-bp-source="${opts.source}">Use</button>
+          <div class="bp-picker-item-actions"${bp.fixed && opts.source === 'official' ? ' style="flex-wrap:wrap; justify-content:flex-end; max-width:55%;"' : ''}>
+            <button type="button" class="btn" style="font-size:11px; padding:4px 9px;" data-bp-apply="${escapeHtml(opts.applyId != null ? opts.applyId : bp.id)}" data-bp-source="${opts.source}">${bp.fixed && opts.source === 'official' ? 'Full mock' : 'Use'}</button>
+            ${bp.fixed && opts.source === 'official' ? [['m1', 'M1', 'Module 1'], ['m2easier', 'M2 easier', 'easier Module 2'], ['m2harder', 'M2 harder', 'harder Module 2']].map(([slot, label, what]) => `<button type="button" class="btn" style="font-size:11px; padding:4px 9px;" data-bp-apply="${escapeHtml(bp.id)}" data-bp-source="official" data-bp-only="${slot}" title="Take only this exam's ${what}">${label}</button>`).join('') : ''}
             ${isCommunity ? `<button type="button" class="btn" style="font-size:11px; padding:4px 9px;" data-bp-like="${escapeHtml(bp.code)}" ${alreadyLiked ? 'disabled' : ''} title="${alreadyLiked ? 'Already liked' : 'Like this blueprint'}">${alreadyLiked ? '❤️ Liked' : '🤍 Like'}</button>` : ''}
             ${opts.source === 'mine' && !bp.code ? `<button type="button" class="btn" style="font-size:11px; padding:4px 9px;" data-bp-share="${escapeHtml(bp.id)}" title="Get a code others can import">🔗 Share</button>` : ''}
             ${unshareCode ? `<button type="button" class="btn" style="font-size:11px; padding:4px 9px;" data-bp-unshare="${escapeHtml(unshareCode)}" data-bp-unshare-local="${escapeHtml(opts.source === 'mine' ? bp.id : '')}" title="Retract this — the code stops working for everyone">🚫 Unshare</button>` : ''}
@@ -11621,7 +11793,7 @@
         const source = btn.dataset.bpSource;
         if (source === 'official') {
           const bp = OFFICIAL_BLUEPRINTS.find(b => b.id === btn.dataset.bpApply);
-          if (bp) { applyBlueprint(view, bp); ui.open = false; rerender(); }
+          if (bp) { applyBlueprint(view, { ...bp, only: btn.dataset.bpOnly }); ui.open = false; rerender(); }
         } else if (source === 'mine') {
           const bp = loadBlueprints().find(b => b.id === btn.dataset.bpApply);
           if (bp) { applyBlueprint(view, bp); ui.open = false; rerender(); }
@@ -13366,6 +13538,7 @@
   // (buildPrintQuestionSets).
   function buildQueueItemQuestions(item, slot, excludeIds) {
     const isMath = item.subject === 'math';
+    if (!isMath && mockState.fixed) return fixedMockQuestions(slot);
     const blueprint = isMath ? mockState.mathBlueprint : mockState.blueprint;
     const pool = isMath ? MATH_QUESTIONS.filter(q => q.is_mc) : undefined;
     const countField = item.module === 1 ? 'm1' : 'm2';
@@ -14242,6 +14415,7 @@
 
   const mockState = {
     phase: 'intro', // intro | module1 | break | module2 | results | historyResults
+    fixed: null, // {id, name, slots} while a fixed mock exam is chosen — see FIXED_MOCKS
     shortfallNote: null, // set whenever a module build's status scope didn't have enough matching questions to fill the requested count — see describeBuildShortfall
     module1Questions: [],
     module2Questions: [],
@@ -15600,6 +15774,7 @@
   }
 
   function mockConfigHtml() {
+    syncFixedMockCounts();
     const subjects = mockSelectedSubjects();
     if (subjects.length && !subjects.includes(mockState.configTab)) mockState.configTab = subjects[0];
     const activeSubject = subjects.length ? (subjects.length > 1 ? mockState.configTab : subjects[0]) : null;
@@ -15619,7 +15794,7 @@
       ${mockDifficultySectionForSubject(activeSubject)}` : '';
 
     const startLabel = mockState.printMode ? '⬇️ Download PDF' : `Start${selectedCount ? ` (${selectedCount} module${selectedCount === 1 ? '' : 's'})` : ''}`;
-    const mockShortfalls = subjects.flatMap(computeMockShortfallsForSubject);
+    const mockShortfalls = subjects.filter(s => !(s === 'rw' && mockState.fixed)).flatMap(computeMockShortfallsForSubject);
 
     return `
       <div class="config-card">
@@ -15631,6 +15806,7 @@
           </div>
         </div>
         ${bpPickerHtml('mock')}
+        ${fixedMockNoticeHtml()}
         ${shortfallWarningHtml(mockShortfalls, 'mock')}
         <div class="config-row">
           <label>🧩 Modules</label>
@@ -16397,6 +16573,7 @@
     const shell = document.getElementById('mockShell');
     if (mockState.phase === 'intro') {
       wireBlueprintPicker(shell, 'mock', renderMock);
+      document.getElementById('clearFixedMockBtn')?.addEventListener('click', () => { mockState.fixed = null; renderMock(); });
       wireShortfallToggle(shell, renderMock);
       const startBtn = document.getElementById('startMockBtn');
       if (startBtn) startBtn.addEventListener('click', () => {
@@ -16598,6 +16775,7 @@
             ${ratedDifficultyHtml(q)}
             ${statusBadge}
             <span class="cat-tag">${escapeHtml(q.category)}</span>
+            ${batchTagHtml(q)}
             <span class="inline-q-panel-title" data-copy-id="${escapeHtml(q.shortId)}" title="Click to copy ${escapeHtml(q.shortId)} (U)">${escapeHtml(q.shortId)}<kbd class="kbd-hint">U</kbd></span>
             <button class="id-chip" data-copy-id="${escapeHtml(q.id)}" title="Click to copy ID (I)">${escapeHtml(q.id)}<kbd class="kbd-hint">I</kbd></button>
             ${reportTriggerHtml(q)}
@@ -19070,6 +19248,7 @@
         <div class="review-item clickable" data-open-note-qid="${q.id}">
           <div class="row1">
             <span class="cat-tag">${escapeHtml(q.category)}</span>
+            ${batchTagHtml(q)}
             <span class="qskill" style="margin:0;">${escapeHtml(q.shortId)}</span>
           </div>
           <div class="stem">${escapeStemFlat(q.stem)}</div>
@@ -19155,16 +19334,17 @@
   // Math-specific flag left) — the only things still missing are
   // Practice/Test/Mock Exam themselves and the print-a-worksheet feature,
   // both of which are keyed to those modes.
-  const mathState = { query: '', categories: new Set(), skills: new Set(), difficulties: new Set(), statuses: new Set(), ratedTiers: new Set(), sort: 'default', browseSelection: new Set() };
+  const mathState = { query: '', sets: new Set(), categories: new Set(), skills: new Set(), difficulties: new Set(), statuses: new Set(), ratedTiers: new Set(), sort: 'default', browseSelection: new Set() };
   const MATH_PAGE_SIZE = 60;
   let mathShown = MATH_PAGE_SIZE;
   let mathRenderedList = [];
 
   function mathMatchesQuery(q) {
+    if (mathState.sets.size && !mathState.sets.has(questionSet(q))) return false;
     if (!mathState.query) return true;
     const needle = mathState.query.toLowerCase().trim();
-    if (q.id.toLowerCase() === needle) return true;
-    const hay = (q.id + ' ' + q.stem + ' ' + Object.values(q.choices || {}).join(' ') + ' ' + (q.rationale_full || '')).toLowerCase();
+    if (allQuestionIds(q).some(id => id.toLowerCase() === needle)) return true;
+    const hay = (allQuestionIds(q).join(' ') + ' ' + (q.batch_label || '') + ' ' + q.stem + ' ' + Object.values(q.choices || {}).join(' ') + ' ' + (q.rationale_full || '')).toLowerCase();
     return hay.includes(needle);
   }
 
@@ -19261,6 +19441,7 @@
   }
 
   function renderMathFilters() {
+    renderSetFacet('Math', MATH_QUESTIONS, mathState, computeMathList, () => { renderMathFilters(); renderMathBrowse(); });
     const categoryGroup = document.getElementById('categoryFilterGroupMath');
     const skillGroup = document.getElementById('skillFilterGroupMath');
     const difficultyGroup = document.getElementById('difficultyFilterGroupMath');
@@ -19315,6 +19496,7 @@
             ${ratedDifficultyHtml(q)}
             ${statusBadge}
             <span class="cat-tag">${escapeHtml(q.category)}</span>
+            ${batchTagHtml(q)}
             <span class="qid" data-copy-id="${escapeHtml(q.shortId)}" title="Click to copy ${escapeHtml(q.shortId)}">${escapeHtml(q.shortId)}</span>
             <button class="id-chip" data-copy-id="${escapeHtml(q.id)}" title="Click to copy ID">${escapeHtml(q.id)}</button>
           </div>
@@ -19489,6 +19671,7 @@
     renderMathBrowse();
   });
   document.getElementById('clearFiltersMath').addEventListener('click', () => {
+    mathState.sets.clear();
     mathState.categories.clear();
     mathState.skills.clear();
     mathState.difficulties.clear();

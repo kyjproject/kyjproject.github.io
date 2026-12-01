@@ -22,6 +22,8 @@ import sys
 
 import fitz
 
+import provenance
+
 sys.path.insert(0, os.path.dirname(__file__))
 from parse_category import (  # noqa: E402
     parse_pdf, normalize, annotate_underlines, fix_full_prompts, _is_underline_stroke,
@@ -302,6 +304,7 @@ def strip_chart_label_noise(stem, page, prompt, max_words=6, max_lines=25):
 
 
 def main():
+    source = provenance.pop_source_arg(sys.argv)
     os.makedirs(IMAGES_DIR, exist_ok=True)
     doc = fitz.open(PDF_PATH)
 
@@ -393,6 +396,7 @@ def main():
 
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
     import json
+    provenance.stamp(records, source, provenance.file_date(PDF_PATH))
     with open(OUT_PATH, "w") as f:
         json.dump(records, f, indent=2, ensure_ascii=False)
     print(f"  wrote {OUT_PATH}")

@@ -23,6 +23,10 @@ import json
 import os
 from collections import Counter
 
+import provenance
+
+import question_files  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STAGING_PATH = os.path.join(ROOT, "db", "staging", "proposed_questions.json")
 CATEGORIES_DIR = os.path.join(ROOT, "db", "categories")
@@ -97,7 +101,7 @@ def load_json(path, default):
 
 def existing_ids():
     ids = set()
-    for path in glob.glob(os.path.join(CATEGORIES_DIR, "*.json")):
+    for path in question_files.paths(include_disabled=True):
         for r in load_json(path, []):
             ids.add(r["id"])
     return ids
@@ -228,6 +232,7 @@ def append_to_category(record):
     path = os.path.join(CATEGORIES_DIR, filename)
     records = load_json(path, [])
     clean = {k: v for k, v in record.items() if not k.startswith("staged_")}
+    provenance.stamp([clean], "manual", (clean.get("proposed_at") or "")[:10] or None)
     records.append(clean)
     with open(path, "w") as f:
         json.dump(records, f, indent=2, ensure_ascii=False)

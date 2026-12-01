@@ -46,6 +46,8 @@ from urllib.parse import urlparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import review_staged_questions as rsq  # noqa: E402  (needs sys.path tweak above)
 
+import question_files  # noqa: E402
+
 # Same read-modify-write race guard as reports_server.py — every write below
 # is load-mutate-save on a whole JSON file.
 WRITE_LOCK = threading.Lock()
@@ -133,7 +135,7 @@ def now_iso():
 
 
 def all_category_paths():
-    return sorted(glob.glob(os.path.join(CATEGORIES_DIR, "*.json")))
+    return question_files.paths()
 
 
 def load_all_questions():
@@ -424,7 +426,7 @@ class Handler(BaseHTTPRequestHandler):
                 return
             old_path, idx, _old = found
             target_file = CATEGORY_FILE.get(record.get("category"))
-            target_path = os.path.join(CATEGORIES_DIR, target_file) if target_file else old_path
+            target_path = os.path.join(os.path.dirname(old_path), target_file) if target_file else old_path
 
             old_records = load_json(old_path, [])
             if target_path == old_path:

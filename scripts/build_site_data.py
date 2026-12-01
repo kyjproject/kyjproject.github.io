@@ -3,6 +3,8 @@ import json
 import glob
 import os
 
+import question_files  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CATEGORIES_DIR = os.path.join(ROOT, "db", "categories")
 ALL_JSON_PATH = os.path.join(ROOT, "db", "all_questions.json")
@@ -11,7 +13,7 @@ SITE_DATA_PATH = os.path.join(ROOT, "site", "data.js")
 
 def main():
     all_records = []
-    for path in sorted(glob.glob(os.path.join(CATEGORIES_DIR, "*.json"))):
+    for path in question_files.paths():
         with open(path) as f:
             all_records.extend(json.load(f))
 

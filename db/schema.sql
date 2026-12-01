@@ -24,6 +24,12 @@ CREATE TABLE IF NOT EXISTS questions (
     correct_answer    TEXT NOT NULL,         -- letter, e.g. "B"
     rationale_full    TEXT,
     has_image         INTEGER NOT NULL DEFAULT 0,
+    source            TEXT,                  -- where it came from, see scripts/provenance.py
+    date_acquired     TEXT,                  -- YYYY-MM-DD it was obtained
+    batch             TEXT,                  -- NULL for the legacy database, else db/batches/<id>
+    student_bank_id   TEXT,                  -- ID in the Student Question Bank
+    educator_bank_id  TEXT,                  -- ID in the Educator Question Bank
+    cb_internal_id    TEXT,                  -- College Board identifier shared by both banks
     created_at        TEXT DEFAULT CURRENT_TIMESTAMP
 );
 

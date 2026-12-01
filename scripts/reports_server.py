@@ -36,6 +36,8 @@ import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
 
+import question_files  # noqa: E402
+
 # ThreadingHTTPServer handles each request on its own thread, and every write
 # below is a read-modify-write of a whole JSON file (load, mutate, save). Two
 # POSTs landing close together (e.g. approving two different questions within
@@ -99,7 +101,7 @@ def save_json(path, data):
 
 
 def all_category_paths():
-    return sorted(glob.glob(os.path.join(CATEGORIES_DIR, "*.json")))
+    return question_files.paths()
 
 
 def load_all_questions():
@@ -251,7 +253,7 @@ class Handler(BaseHTTPRequestHandler):
                 return
             old_path, idx, _old = found
             target_file = CATEGORY_FILE.get(record.get("category"))
-            target_path = os.path.join(CATEGORIES_DIR, target_file) if target_file else old_path
+            target_path = os.path.join(os.path.dirname(old_path), target_file) if target_file else old_path
 
             old_records = load_json(old_path, [])
             if target_path == old_path:

@@ -58,6 +58,8 @@ import sys
 
 import fitz
 
+import provenance
+
 sys.path.insert(0, os.path.dirname(__file__))
 from parse_category import normalize, collapse_ws  # noqa: E402
 
@@ -752,6 +754,7 @@ def extract_question_images(doc, rec, img_dir, img_rel_prefix, counter):
 
 
 def main():
+    source = provenance.pop_source_arg(sys.argv)
     if len(sys.argv) != 3:
         print("usage: parse_math_category.py <pdf_path> <category_name>")
         sys.exit(1)
@@ -827,6 +830,7 @@ def main():
 
     out_path = os.path.join(REPO_ROOT, "db", "categories", f"{slug}.json")
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    provenance.stamp(records, source, provenance.file_date(pdf_path))
     with open(out_path, "w") as f:
         json.dump(records, f, indent=2, ensure_ascii=False)
     print(f"  wrote {out_path}")
