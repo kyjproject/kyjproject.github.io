@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-12-02T12:19:01.121Z",
+  "exportedAt": "2026-12-02T12:22:00.119Z",
   "progress": {
     "10691563": "done",
     "15928122": "done",
@@ -2651,7 +2651,8 @@
     "252b1ef7": "done",
     "db136611": "done",
     "1e58ef05": "review",
-    "5db9e88a": "done"
+    "5db9e88a": "done",
+    "9171f2b5": "review"
   },
   "tags": {},
   "notes": {},
@@ -7246,25 +7247,9 @@
       "lastAttemptTs": 1796020403406
     },
     "Inferences": {
-      "correct": 140,
-      "total": 245,
+      "correct": 141,
+      "total": 249,
       "recent": [
-        {
-          "ts": 1795973007849,
-          "correct": true
-        },
-        {
-          "ts": 1795973058657,
-          "correct": false
-        },
-        {
-          "ts": 1795973060713,
-          "correct": true
-        },
-        {
-          "ts": 1795973236983,
-          "correct": true
-        },
         {
           "ts": 1796021304074,
           "correct": true
@@ -7296,9 +7281,25 @@
         {
           "ts": 1796030181080,
           "correct": true
+        },
+        {
+          "ts": 1796214058214,
+          "correct": false
+        },
+        {
+          "ts": 1796214059616,
+          "correct": false
+        },
+        {
+          "ts": 1796214069390,
+          "correct": false
+        },
+        {
+          "ts": 1796214070319,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1796030181080
+      "lastAttemptTs": 1796214070319
     },
     "Rhetorical Synthesis": {
       "correct": 208,
@@ -9919,6 +9920,13 @@
       "viewMs": {
         "review": 4343081,
         "browse": 408376
+      },
+      "categoryMs": {}
+    },
+    "2026-12-02": {
+      "totalMs": 140086,
+      "viewMs": {
+        "browse": 140086
       },
       "categoryMs": {}
     }
@@ -31285,7 +31293,25 @@
         "ts": 1796030181080,
         "ms": 421583
       }
+    ],
+    "9171f2b5": [
+      {
+        "ts": 1796214058214,
+        "ms": 183874806
+      },
+      {
+        "ts": 1796214059616,
+        "ms": 502
+      },
+      {
+        "ts": 1796214069390,
+        "ms": 9026
+      },
+      {
+        "ts": 1796214070319,
+        "ms": 187
+      }
     ]
   },
-  "clientUpdatedAt": 1796213936351
+  "clientUpdatedAt": 1796214115148
 }
