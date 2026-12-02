@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-12-02T12:37:15.003Z",
+  "exportedAt": "2026-12-02T12:40:14.368Z",
   "progress": {
     "10691563": "done",
     "15928122": "done",
@@ -2655,7 +2655,8 @@
     "9171f2b5": "review",
     "e0bd7449": "review",
     "b7af5e1f": "done",
-    "f0715d3f": "review"
+    "f0715d3f": "review",
+    "11795d4d": "done"
   },
   "tags": {},
   "notes": {},
@@ -5306,7 +5307,8 @@
     "252b1ef7": "2026-11-30T06:49:33.652Z",
     "db136611": "2026-11-30T06:50:25.283Z",
     "5db9e88a": "2026-11-30T09:09:18.565Z",
-    "b7af5e1f": "2026-12-02T12:33:19.127Z"
+    "b7af5e1f": "2026-12-02T12:33:19.127Z",
+    "11795d4d": "2026-12-02T12:38:30.423Z"
   },
   "bonusXp": 0,
   "dailyGoal": 10,
@@ -7251,17 +7253,9 @@
       "lastAttemptTs": 1796020403406
     },
     "Inferences": {
-      "correct": 144,
-      "total": 257,
+      "correct": 145,
+      "total": 259,
       "recent": [
-        {
-          "ts": 1796214058214,
-          "correct": false
-        },
-        {
-          "ts": 1796214059616,
-          "correct": false
-        },
         {
           "ts": 1796214069390,
           "correct": false
@@ -7301,9 +7295,17 @@
         {
           "ts": 1796214932230,
           "correct": true
+        },
+        {
+          "ts": 1796215092178,
+          "correct": false
+        },
+        {
+          "ts": 1796215106483,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1796214932230
+      "lastAttemptTs": 1796215106483
     },
     "Rhetorical Synthesis": {
       "correct": 208,
@@ -9928,9 +9930,9 @@
       "categoryMs": {}
     },
     "2026-12-02": {
-      "totalMs": 627089,
+      "totalMs": 772182,
       "viewMs": {
-        "browse": 627089
+        "browse": 772182
       },
       "categoryMs": {}
     }
@@ -31353,7 +31355,17 @@
         "ts": 1796214932230,
         "ms": 755
       }
+    ],
+    "11795d4d": [
+      {
+        "ts": 1796215092178,
+        "ms": 80371
+      },
+      {
+        "ts": 1796215106483,
+        "ms": 13524
+      }
     ]
   },
-  "clientUpdatedAt": 1796215031953
+  "clientUpdatedAt": 1796215213006
 }
