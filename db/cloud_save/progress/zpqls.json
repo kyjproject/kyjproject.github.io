@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-12-02T12:24:59.507Z",
+  "exportedAt": "2026-12-02T12:28:00.033Z",
   "progress": {
     "10691563": "done",
     "15928122": "done",
@@ -2652,7 +2652,8 @@
     "db136611": "done",
     "1e58ef05": "review",
     "5db9e88a": "done",
-    "9171f2b5": "review"
+    "9171f2b5": "review",
+    "e0bd7449": "review"
   },
   "tags": {},
   "notes": {},
@@ -7247,21 +7248,9 @@
       "lastAttemptTs": 1796020403406
     },
     "Inferences": {
-      "correct": 141,
-      "total": 249,
+      "correct": 142,
+      "total": 252,
       "recent": [
-        {
-          "ts": 1796021304074,
-          "correct": true
-        },
-        {
-          "ts": 1796021371872,
-          "correct": true
-        },
-        {
-          "ts": 1796021423026,
-          "correct": true
-        },
         {
           "ts": 1796029658406,
           "correct": false
@@ -7297,9 +7286,21 @@
         {
           "ts": 1796214070319,
           "correct": true
+        },
+        {
+          "ts": 1796214435296,
+          "correct": false
+        },
+        {
+          "ts": 1796214450409,
+          "correct": false
+        },
+        {
+          "ts": 1796214457632,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1796214070319
+      "lastAttemptTs": 1796214457632
     },
     "Rhetorical Synthesis": {
       "correct": 208,
@@ -9924,9 +9925,9 @@
       "categoryMs": {}
     },
     "2026-12-02": {
-      "totalMs": 145089,
+      "totalMs": 290658,
       "viewMs": {
-        "browse": 145089
+        "browse": 290658
       },
       "categoryMs": {}
     }
@@ -31311,7 +31312,21 @@
         "ts": 1796214070319,
         "ms": 187
       }
+    ],
+    "e0bd7449": [
+      {
+        "ts": 1796214435297,
+        "ms": 358149
+      },
+      {
+        "ts": 1796214450409,
+        "ms": 14401
+      },
+      {
+        "ts": 1796214457632,
+        "ms": 5796
+      }
     ]
   },
-  "clientUpdatedAt": 1796214296661
+  "clientUpdatedAt": 1796214478300
 }
