@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-12-03T21:04:04.273Z",
+  "exportedAt": "2026-12-03T21:10:04.506Z",
   "progress": {
     "10691563": "done",
     "11681940": "done",
@@ -5409,12 +5409,12 @@
   ],
   "timeStats": {
     "2026-12-04": {
-      "totalMs": 1129257,
+      "totalMs": 1489537,
       "viewMs": {
         "home": 29985,
         "leaderboard": 5007,
         "review": 65054,
-        "mock": 118516,
+        "mock": 478796,
         "test": 110078,
         "practice": 10004,
         "browse": 755583,
@@ -5422,8 +5422,12 @@
         "analysis": 15014
       },
       "categoryMs": {
-        "Grammar": 50039,
-        "Inferences": 20015
+        "Grammar": 70055,
+        "Inferences": 20015,
+        "Vocab": 85066,
+        "Functions": 5004,
+        "Notes": 95073,
+        "Transitions": 145113
       }
     },
     "2026-09-15": {
@@ -8079,5 +8083,5 @@
       }
     ]
   },
-  "clientUpdatedAt": 1796331844031
+  "clientUpdatedAt": 1796332204310
 }
