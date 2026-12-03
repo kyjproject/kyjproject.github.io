@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-12-03T12:22:26.405Z",
+  "exportedAt": "2026-12-03T12:25:25.908Z",
   "progress": {
     "10691563": "done",
     "18008817": "done",
@@ -848,7 +848,7 @@
     "4af8349f": "review",
     "b7d077d9": "review",
     "edccdf54": "review",
-    "1882a7bb": "review",
+    "1882a7bb": "done",
     "081d64ec": "done",
     "b81af41d": "review",
     "5778c864": "done",
@@ -1829,7 +1829,8 @@
     "8a1d2287": "2026-12-03T12:12:47.853Z",
     "b1db5536": "2026-12-03T12:14:51.601Z",
     "081d64ec": "2026-12-03T12:16:16.921Z",
-    "b0fb43d1": "2026-12-03T12:21:06.485Z"
+    "b0fb43d1": "2026-12-03T12:21:06.485Z",
+    "1882a7bb": "2026-12-03T12:25:09.200Z"
   },
   "bonusXp": 0,
   "dailyGoal": 10,
@@ -4028,13 +4029,9 @@
       "lastAttemptTs": 1796297952408
     },
     "Inferences": {
-      "correct": 43,
-      "total": 54,
+      "correct": 44,
+      "total": 55,
       "recent": [
-        {
-          "ts": 1789987186160,
-          "correct": false
-        },
         {
           "ts": 1793694645945,
           "correct": true
@@ -4078,9 +4075,13 @@
         {
           "ts": 1796277976689,
           "correct": false
+        },
+        {
+          "ts": 1796300586023,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1796277976689
+      "lastAttemptTs": 1796300586023
     },
     "Boundaries": {
       "correct": 45,
@@ -6427,13 +6428,13 @@
       "categoryMs": {}
     },
     "2026-12-03": {
-      "totalMs": 8603387,
+      "totalMs": 8783390,
       "viewMs": {
         "mock": 5890113,
         "test": 4892,
         "review": 432619,
         "analysis": 10130,
-        "practice": 2260633,
+        "practice": 2440636,
         "profile": 5000
       },
       "categoryMs": {
@@ -6441,7 +6442,7 @@
         "Notes": 932128,
         "Transitions": 259997,
         "Grammar": 555001,
-        "Inferences": 980003,
+        "Inferences": 1160006,
         "Textual Evidence": 894983,
         "Quantitative Evidence": 644999,
         "Main Idea": 845000,
@@ -8008,7 +8009,13 @@
         "ts": 1796300464741,
         "ms": 280574
       }
+    ],
+    "1882a7bb": [
+      {
+        "ts": 1796300586023,
+        "ms": 5853960
+      }
     ]
   },
-  "clientUpdatedAt": 1796300542636
+  "clientUpdatedAt": 1796300722639
 }
