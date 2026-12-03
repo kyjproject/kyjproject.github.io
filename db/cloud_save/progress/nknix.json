@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-12-03T21:34:04.367Z",
+  "exportedAt": "2026-12-03T21:37:04.183Z",
   "progress": {
     "10691563": "done",
     "11681940": "done",
@@ -307,7 +307,7 @@
     "172f5e8c": "done",
     "bda394f3": "done",
     "8f2d7e11": "done",
-    "f99639a1": "done",
+    "f99639a1": "review",
     "ff6dbb27": "done",
     "4c6cff04": "done",
     "2ee50bdd": "done",
@@ -789,7 +789,8 @@
     "3fc92687": "done",
     "4dbbf00a": "review",
     "f176ef9e": "review",
-    "925e4e31": "review"
+    "925e4e31": "review",
+    "2fbd7456": "review"
   },
   "tags": {},
   "notes": {},
@@ -5412,12 +5413,12 @@
   ],
   "timeStats": {
     "2026-12-04": {
-      "totalMs": 2920650,
+      "totalMs": 3100790,
       "viewMs": {
         "home": 29985,
         "leaderboard": 5007,
         "review": 65054,
-        "mock": 1909909,
+        "mock": 2090049,
         "test": 110078,
         "practice": 10004,
         "browse": 755583,
@@ -5425,12 +5426,12 @@
         "analysis": 15014
       },
       "categoryMs": {
-        "Grammar": 165132,
+        "Grammar": 200160,
         "Inferences": 175133,
         "Vocab": 215168,
         "Functions": 95074,
         "Notes": 240189,
-        "Transitions": 155121,
+        "Transitions": 300233,
         "Cross-Text": 215166,
         "Main Idea": 250194,
         "Quantitative Evidence": 95074,
@@ -8090,5 +8091,5 @@
       }
     ]
   },
-  "clientUpdatedAt": 1796333640429
+  "clientUpdatedAt": 1796333820568
 }
