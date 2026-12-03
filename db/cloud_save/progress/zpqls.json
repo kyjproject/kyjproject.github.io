@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-12-03T14:26:39.906Z",
+  "exportedAt": "2026-12-03T14:29:45.498Z",
   "progress": {
     "10691563": "done",
     "15928122": "done",
@@ -2715,7 +2715,8 @@
     "f2bb4fbe": "done",
     "1a3ffc60": "done",
     "2220669b": "done",
-    "2c8087e0": "done"
+    "2c8087e0": "done",
+    "3261b8cf": "review"
   },
   "tags": {},
   "notes": {},
@@ -7096,25 +7097,9 @@
       "lastAttemptTs": 1796307555793
     },
     "Form, Structure, and Sense": {
-      "correct": 256,
-      "total": 375,
+      "correct": 257,
+      "total": 379,
       "recent": [
-        {
-          "ts": 1796304944611,
-          "correct": false
-        },
-        {
-          "ts": 1796304945598,
-          "correct": false
-        },
-        {
-          "ts": 1796304946421,
-          "correct": false
-        },
-        {
-          "ts": 1796304947703,
-          "correct": true
-        },
         {
           "ts": 1796304973531,
           "correct": false
@@ -7146,9 +7131,25 @@
         {
           "ts": 1796306912392,
           "correct": true
+        },
+        {
+          "ts": 1796308049118,
+          "correct": false
+        },
+        {
+          "ts": 1796308061292,
+          "correct": false
+        },
+        {
+          "ts": 1796308065083,
+          "correct": false
+        },
+        {
+          "ts": 1796308066779,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1796306912392
+      "lastAttemptTs": 1796308066779
     },
     "Cross-Text Connections": {
       "correct": 29,
@@ -10055,9 +10056,9 @@
       "categoryMs": {}
     },
     "2026-12-03": {
-      "totalMs": 2978681,
+      "totalMs": 3003694,
       "viewMs": {
-        "browse": 2948657,
+        "browse": 2973670,
         "profile": 10008,
         "leaderboard": 20016
       },
@@ -31930,7 +31931,25 @@
         "ts": 1796307555793,
         "ms": 638319
       }
+    ],
+    "3261b8cf": [
+      {
+        "ts": 1796308049118,
+        "ms": 490307
+      },
+      {
+        "ts": 1796308061292,
+        "ms": 11279
+      },
+      {
+        "ts": 1796308065083,
+        "ms": 2243
+      },
+      {
+        "ts": 1796308066780,
+        "ms": 232
+      }
     ]
   },
-  "clientUpdatedAt": 1796307995982
+  "clientUpdatedAt": 1796308162754
 }
