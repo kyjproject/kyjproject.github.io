@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-12-03T12:07:25.897Z",
+  "exportedAt": "2026-12-03T12:10:26.487Z",
   "progress": {
     "10691563": "done",
     "18008817": "done",
@@ -664,7 +664,7 @@
     "b939a904": "done",
     "8fed560d": "done",
     "2d8f1f6a": "done",
-    "cd1a97d2": "review",
+    "cd1a97d2": "done",
     "3a3281a9": "done",
     "268c349d": "review",
     "67a1f442": "done",
@@ -4189,13 +4189,9 @@
       "lastAttemptTs": 1796277976690
     },
     "Transitions": {
-      "correct": 214,
-      "total": 243,
+      "correct": 215,
+      "total": 244,
       "recent": [
-        {
-          "ts": 1793694645948,
-          "correct": false
-        },
         {
           "ts": 1793694645949,
           "correct": true
@@ -4239,9 +4235,13 @@
         {
           "ts": 1796277976690,
           "correct": true
+        },
+        {
+          "ts": 1796299778957,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1796277976690
+      "lastAttemptTs": 1796299778957
     },
     "Rhetorical Synthesis": {
       "correct": 161,
@@ -6423,22 +6423,22 @@
       "categoryMs": {}
     },
     "2026-12-03": {
-      "totalMs": 7858370,
+      "totalMs": 7978376,
       "viewMs": {
         "mock": 5890113,
         "test": 4892,
         "review": 432619,
         "analysis": 10130,
-        "practice": 1515616,
+        "practice": 1635622,
         "profile": 5000
       },
       "categoryMs": {
         "Vocab": 874992,
-        "Notes": 902127,
-        "Transitions": 209997,
+        "Notes": 932128,
+        "Transitions": 259997,
         "Grammar": 555001,
         "Inferences": 905003,
-        "Textual Evidence": 709984,
+        "Textual Evidence": 749989,
         "Quantitative Evidence": 524999,
         "Main Idea": 845000,
         "Functions": 494998,
@@ -7980,7 +7980,13 @@
         "ts": 1796298895019,
         "ms": 2004
       }
+    ],
+    "cd1a97d2": [
+      {
+        "ts": 1796299778958,
+        "ms": 4591686
+      }
     ]
   },
-  "clientUpdatedAt": 1796299642634
+  "clientUpdatedAt": 1796299822633
 }
