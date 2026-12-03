@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-12-03T14:47:53.814Z",
+  "exportedAt": "2026-12-03T14:50:53.928Z",
   "progress": {
     "10691563": "done",
     "15928122": "done",
@@ -2719,7 +2719,11 @@
     "3261b8cf": "review",
     "3fc92687": "done",
     "455ed5b6": "done",
-    "48ae5da9": "done"
+    "48ae5da9": "done",
+    "4e485902": "done",
+    "50f4dc6c": "done",
+    "517a07b2": "done",
+    "65c44de9": "done"
   },
   "tags": {},
   "notes": {},
@@ -5433,7 +5437,11 @@
     "2c8087e0": "2026-12-03T14:19:17.445Z",
     "3fc92687": "2026-12-03T14:35:12.299Z",
     "455ed5b6": "2026-12-03T14:41:31.646Z",
-    "48ae5da9": "2026-12-03T14:47:24.630Z"
+    "48ae5da9": "2026-12-03T14:47:24.630Z",
+    "4e485902": "2026-12-03T14:48:10.764Z",
+    "50f4dc6c": "2026-12-03T14:50:05.750Z",
+    "517a07b2": "2026-12-03T14:50:13.267Z",
+    "65c44de9": "2026-12-03T14:50:26.353Z"
   },
   "bonusXp": 0,
   "dailyGoal": 10,
@@ -7048,29 +7056,9 @@
       "lastAttemptTs": 1796019100191
     },
     "Boundaries": {
-      "correct": 258,
-      "total": 356,
+      "correct": 261,
+      "total": 361,
       "recent": [
-        {
-          "ts": 1796304925028,
-          "correct": true
-        },
-        {
-          "ts": 1796305001175,
-          "correct": true
-        },
-        {
-          "ts": 1796306036462,
-          "correct": true
-        },
-        {
-          "ts": 1796306840175,
-          "correct": true
-        },
-        {
-          "ts": 1796307555793,
-          "correct": true
-        },
         {
           "ts": 1796308507491,
           "correct": false
@@ -7098,18 +7086,34 @@
         {
           "ts": 1796309242539,
           "correct": true
-        }
-      ],
-      "lastAttemptTs": 1796309242539
-    },
-    "Form, Structure, and Sense": {
-      "correct": 257,
-      "total": 382,
-      "recent": [
+        },
         {
-          "ts": 1796305606079,
+          "ts": 1796309398657,
+          "correct": false
+        },
+        {
+          "ts": 1796309399886,
+          "correct": false
+        },
+        {
+          "ts": 1796309404550,
           "correct": true
         },
+        {
+          "ts": 1796309412110,
+          "correct": true
+        },
+        {
+          "ts": 1796309424771,
+          "correct": true
+        }
+      ],
+      "lastAttemptTs": 1796309424771
+    },
+    "Form, Structure, and Sense": {
+      "correct": 258,
+      "total": 383,
+      "recent": [
         {
           "ts": 1796306047136,
           "correct": false
@@ -7153,9 +7157,13 @@
         {
           "ts": 1796309271456,
           "correct": false
+        },
+        {
+          "ts": 1796309280557,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1796309271456
+      "lastAttemptTs": 1796309280557
     },
     "Cross-Text Connections": {
       "correct": 29,
@@ -10062,9 +10070,9 @@
       "categoryMs": {}
     },
     "2026-12-03": {
-      "totalMs": 3288604,
+      "totalMs": 3430351,
       "viewMs": {
-        "browse": 3258580,
+        "browse": 3400327,
         "profile": 10008,
         "leaderboard": 20016
       },
@@ -32002,8 +32010,38 @@
       {
         "ts": 1796309271456,
         "ms": 4005
+      },
+      {
+        "ts": 1796309280557,
+        "ms": 8275
+      }
+    ],
+    "50f4dc6c": [
+      {
+        "ts": 1796309398657,
+        "ms": 106909
+      },
+      {
+        "ts": 1796309399886,
+        "ms": 196
+      },
+      {
+        "ts": 1796309404550,
+        "ms": 3683
+      }
+    ],
+    "517a07b2": [
+      {
+        "ts": 1796309412110,
+        "ms": 5494
+      }
+    ],
+    "65c44de9": [
+      {
+        "ts": 1796309424771,
+        "ms": 10822
       }
     ]
   },
-  "clientUpdatedAt": 1796309271125
+  "clientUpdatedAt": 1796309447258
 }
