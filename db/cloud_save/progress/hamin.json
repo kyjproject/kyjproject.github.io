@@ -1,9 +1,9 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-12-03T11:52:26.269Z",
+  "exportedAt": "2026-12-03T11:55:26.287Z",
   "progress": {
-    "10691563": "review",
+    "10691563": "done",
     "18008817": "done",
     "25384355": "done",
     "35256536": "done",
@@ -942,6 +942,7 @@
     }
   },
   "completionLog": {
+    "10691563": "2026-12-03T11:52:43.240Z",
     "18008817": "2026-09-12T07:35:10.041Z",
     "25384355": "2026-09-09T08:58:17.375Z",
     "35256536": "2026-09-12T07:35:31.441Z",
@@ -3847,13 +3848,9 @@
       "lastAttemptTs": 1796277976687
     },
     "Central Ideas and Details": {
-      "correct": 70,
-      "total": 79,
+      "correct": 71,
+      "total": 80,
       "recent": [
-        {
-          "ts": 1793694645943,
-          "correct": false
-        },
         {
           "ts": 1793694645954,
           "correct": true
@@ -3897,9 +3894,13 @@
         {
           "ts": 1796277976687,
           "correct": true
+        },
+        {
+          "ts": 1796298757708,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1796277976687
+      "lastAttemptTs": 1796298757708
     },
     "Command of Evidence (Quantitative)": {
       "correct": 42,
@@ -4232,17 +4233,9 @@
       "lastAttemptTs": 1796277976690
     },
     "Rhetorical Synthesis": {
-      "correct": 160,
-      "total": 177,
+      "correct": 161,
+      "total": 179,
       "recent": [
-        {
-          "ts": 1793694645950,
-          "correct": true
-        },
-        {
-          "ts": 1793694645960,
-          "correct": true
-        },
         {
           "ts": 1793694645961,
           "correct": true
@@ -4282,9 +4275,17 @@
         {
           "ts": 1796277976691,
           "correct": false
+        },
+        {
+          "ts": 1796298891584,
+          "correct": false
+        },
+        {
+          "ts": 1796298895019,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1796277976691
+      "lastAttemptTs": 1796298895019
     },
     "Linear functions": {
       "correct": 19,
@@ -6411,29 +6412,35 @@
       "categoryMs": {}
     },
     "2026-12-03": {
-      "totalMs": 7191246,
+      "totalMs": 7371245,
       "viewMs": {
         "mock": 5890113,
         "test": 4892,
         "review": 427749,
         "analysis": 5000,
-        "practice": 863492
+        "practice": 1043491
       },
       "categoryMs": {
         "Vocab": 874992,
-        "Notes": 270002,
+        "Notes": 430002,
         "Transitions": 209997,
         "Grammar": 555001,
         "Inferences": 905003,
         "Textual Evidence": 709984,
         "Quantitative Evidence": 524999,
-        "Main Idea": 825001,
+        "Main Idea": 845000,
         "Functions": 494998,
         "Cross-Text": 538504
       }
     }
   },
   "answerTimeLog": {
+    "10691563": [
+      {
+        "ts": 1796298757710,
+        "ms": 102225
+      }
+    ],
     "50821477": [
       {
         "ts": 1790153711529,
@@ -7951,7 +7958,17 @@
         "ts": 1796298069293,
         "ms": 1358
       }
+    ],
+    "9f9050f6": [
+      {
+        "ts": 1796298891584,
+        "ms": 126258
+      },
+      {
+        "ts": 1796298895019,
+        "ms": 2004
+      }
     ]
   },
-  "clientUpdatedAt": 1796298742634
+  "clientUpdatedAt": 1796298922634
 }
