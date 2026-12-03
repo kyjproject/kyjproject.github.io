@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-12-03T11:40:25.997Z",
+  "exportedAt": "2026-12-03T11:43:26.434Z",
   "progress": {
     "10691563": "review",
     "18008817": "done",
@@ -3680,21 +3680,9 @@
   "rwOverrides": {},
   "skillStats": {
     "Cross-Text Connections": {
-      "correct": 20,
-      "total": 25,
+      "correct": 21,
+      "total": 28,
       "recent": [
-        {
-          "ts": 1789379161392,
-          "correct": false
-        },
-        {
-          "ts": 1789394428576,
-          "correct": true
-        },
-        {
-          "ts": 1789394428583,
-          "correct": true
-        },
         {
           "ts": 1789913625302,
           "correct": true
@@ -3730,9 +3718,21 @@
         {
           "ts": 1796277976687,
           "correct": true
+        },
+        {
+          "ts": 1796298063816,
+          "correct": false
+        },
+        {
+          "ts": 1796298066674,
+          "correct": false
+        },
+        {
+          "ts": 1796298069293,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1796277976687
+      "lastAttemptTs": 1796298069293
     },
     "Words in Context": {
       "correct": 83,
@@ -6409,13 +6409,13 @@
       "categoryMs": {}
     },
     "2026-12-03": {
-      "totalMs": 6497748,
+      "totalMs": 6677743,
       "viewMs": {
         "mock": 5890113,
         "test": 4892,
         "review": 427749,
         "analysis": 5000,
-        "practice": 169994
+        "practice": 349989
       },
       "categoryMs": {
         "Vocab": 874992,
@@ -6427,7 +6427,7 @@
         "Quantitative Evidence": 524999,
         "Main Idea": 500002,
         "Functions": 494998,
-        "Cross-Text": 170005
+        "Cross-Text": 350000
       }
     }
   },
@@ -7935,7 +7935,21 @@
         "ts": 1796297952409,
         "ms": 107052
       }
+    ],
+    "268c349d": [
+      {
+        "ts": 1796298063816,
+        "ms": 107533
+      },
+      {
+        "ts": 1796298066674,
+        "ms": 1191
+      },
+      {
+        "ts": 1796298069293,
+        "ms": 1358
+      }
     ]
   },
-  "clientUpdatedAt": 1796298022634
+  "clientUpdatedAt": 1796298202634
 }
