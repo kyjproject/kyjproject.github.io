@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-12-03T12:19:25.901Z",
+  "exportedAt": "2026-12-03T12:22:26.405Z",
   "progress": {
     "10691563": "done",
     "18008817": "done",
@@ -844,7 +844,7 @@
     "8a1d2287": "done",
     "b1db5536": "done",
     "01188a74": "review",
-    "b0fb43d1": "review",
+    "b0fb43d1": "done",
     "4af8349f": "review",
     "b7d077d9": "review",
     "edccdf54": "review",
@@ -1828,7 +1828,8 @@
     "9f9050f6": "2026-12-03T11:57:18.609Z",
     "8a1d2287": "2026-12-03T12:12:47.853Z",
     "b1db5536": "2026-12-03T12:14:51.601Z",
-    "081d64ec": "2026-12-03T12:16:16.921Z"
+    "081d64ec": "2026-12-03T12:16:16.921Z",
+    "b0fb43d1": "2026-12-03T12:21:06.485Z"
   },
   "bonusXp": 0,
   "dailyGoal": 10,
@@ -3807,13 +3808,9 @@
       "lastAttemptTs": 1796277976687
     },
     "Text Structure and Purpose": {
-      "correct": 50,
-      "total": 56,
+      "correct": 51,
+      "total": 57,
       "recent": [
-        {
-          "ts": 1789987186148,
-          "correct": true
-        },
         {
           "ts": 1789987186158,
           "correct": false
@@ -3857,9 +3854,13 @@
         {
           "ts": 1796300181581,
           "correct": true
+        },
+        {
+          "ts": 1796300464741,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1796300181581
+      "lastAttemptTs": 1796300464741
     },
     "Central Ideas and Details": {
       "correct": 71,
@@ -6426,13 +6427,13 @@
       "categoryMs": {}
     },
     "2026-12-03": {
-      "totalMs": 8493375,
+      "totalMs": 8603387,
       "viewMs": {
         "mock": 5890113,
         "test": 4892,
         "review": 432619,
         "analysis": 10130,
-        "practice": 2150621,
+        "practice": 2260633,
         "profile": 5000
       },
       "categoryMs": {
@@ -6440,11 +6441,11 @@
         "Notes": 932128,
         "Transitions": 259997,
         "Grammar": 555001,
-        "Inferences": 905003,
+        "Inferences": 980003,
         "Textual Evidence": 894983,
         "Quantitative Evidence": 644999,
         "Main Idea": 845000,
-        "Functions": 745003,
+        "Functions": 780015,
         "Cross-Text": 538504
       }
     }
@@ -8001,7 +8002,13 @@
         "ts": 1796300181582,
         "ms": 5419793
       }
+    ],
+    "b0fb43d1": [
+      {
+        "ts": 1796300464741,
+        "ms": 280574
+      }
     ]
   },
-  "clientUpdatedAt": 1796300362633
+  "clientUpdatedAt": 1796300542636
 }
