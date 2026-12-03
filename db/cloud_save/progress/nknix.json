@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-12-03T20:53:15.801Z",
+  "exportedAt": "2026-12-03T20:56:15.961Z",
   "progress": {
     "10691563": "done",
     "11681940": "done",
@@ -778,7 +778,11 @@
     "10aa67b8": "done",
     "11253b6c": "done",
     "12c479db": "done",
-    "1802ca5b": "done"
+    "1802ca5b": "done",
+    "19899dee": "done",
+    "1b9392cb": "done",
+    "2a556cb6": "done",
+    "1a3ffc60": "done"
   },
   "tags": {},
   "notes": {},
@@ -1595,7 +1599,11 @@
     "10aa67b8": "2026-12-03T20:50:11.677Z",
     "11253b6c": "2026-12-03T20:50:46.424Z",
     "12c479db": "2026-12-03T20:51:58.402Z",
-    "1802ca5b": "2026-12-03T20:52:56.616Z"
+    "1802ca5b": "2026-12-03T20:52:56.616Z",
+    "19899dee": "2026-12-03T20:53:40.429Z",
+    "1b9392cb": "2026-12-03T20:54:47.058Z",
+    "2a556cb6": "2026-12-03T20:55:07.107Z",
+    "1a3ffc60": "2026-12-03T20:55:52.604Z"
   },
   "bonusXp": 0,
   "dailyGoal": 10,
@@ -3405,37 +3413,9 @@
   "rwOverrides": {},
   "skillStats": {
     "Words in Context": {
-      "correct": 122,
-      "total": 179,
+      "correct": 126,
+      "total": 186,
       "recent": [
-        {
-          "ts": 1790944466620,
-          "correct": true
-        },
-        {
-          "ts": 1790944480903,
-          "correct": true
-        },
-        {
-          "ts": 1790944516301,
-          "correct": true
-        },
-        {
-          "ts": 1790944542950,
-          "correct": false
-        },
-        {
-          "ts": 1790944545966,
-          "correct": true
-        },
-        {
-          "ts": 1790944558532,
-          "correct": true
-        },
-        {
-          "ts": 1796330994444,
-          "correct": false
-        },
         {
           "ts": 1796330995777,
           "correct": true
@@ -3455,9 +3435,37 @@
         {
           "ts": 1796331169000,
           "correct": true
+        },
+        {
+          "ts": 1796331218829,
+          "correct": true
+        },
+        {
+          "ts": 1796331253394,
+          "correct": true
+        },
+        {
+          "ts": 1796331270209,
+          "correct": false
+        },
+        {
+          "ts": 1796331276508,
+          "correct": false
+        },
+        {
+          "ts": 1796331283658,
+          "correct": true
+        },
+        {
+          "ts": 1796331292341,
+          "correct": false
+        },
+        {
+          "ts": 1796331296507,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1796331169000
+      "lastAttemptTs": 1796331296507
     },
     "Text Structure and Purpose": {
       "correct": 41,
@@ -3790,13 +3798,9 @@
       "lastAttemptTs": 1790868313010
     },
     "Boundaries": {
-      "correct": 50,
-      "total": 68,
+      "correct": 51,
+      "total": 69,
       "recent": [
-        {
-          "ts": 1790479708757,
-          "correct": true
-        },
         {
           "ts": 1790485268301,
           "correct": true
@@ -3840,9 +3844,13 @@
         {
           "ts": 1790868313011,
           "correct": true
+        },
+        {
+          "ts": 1796331351255,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1790868313011
+      "lastAttemptTs": 1796331351255
     },
     "Form, Structure, and Sense": {
       "correct": 52,
@@ -5392,7 +5400,7 @@
   ],
   "timeStats": {
     "2026-12-04": {
-      "totalMs": 508238,
+      "totalMs": 688377,
       "viewMs": {
         "home": 29985,
         "leaderboard": 5007,
@@ -5400,7 +5408,7 @@
         "mock": 32900,
         "test": 5005,
         "practice": 5004,
-        "browse": 425330
+        "browse": 605469
       },
       "categoryMs": {}
     },
@@ -7963,7 +7971,47 @@
         "ts": 1796331169000,
         "ms": 53581
       }
+    ],
+    "19899dee": [
+      {
+        "ts": 1796331218829,
+        "ms": 37431
+      }
+    ],
+    "1b9392cb": [
+      {
+        "ts": 1796331253394,
+        "ms": 32332
+      },
+      {
+        "ts": 1796331270209,
+        "ms": 1233
+      },
+      {
+        "ts": 1796331276508,
+        "ms": 3115
+      },
+      {
+        "ts": 1796331283658,
+        "ms": 999
+      }
+    ],
+    "2a556cb6": [
+      {
+        "ts": 1796331292341,
+        "ms": 4601
+      },
+      {
+        "ts": 1796331296507,
+        "ms": 2149
+      }
+    ],
+    "1a3ffc60": [
+      {
+        "ts": 1796331351255,
+        "ms": 22232
+      }
     ]
   },
-  "clientUpdatedAt": 1796331193065
+  "clientUpdatedAt": 1796331373204
 }
