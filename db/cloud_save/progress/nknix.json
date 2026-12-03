@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-11-16T12:29:05.241Z",
+  "exportedAt": "2026-12-03T20:47:12.453Z",
   "progress": {
     "10691563": "done",
     "31926070": "done",
@@ -3671,12 +3671,8 @@
     },
     "Command of Evidence (Textual)": {
       "correct": 37,
-      "total": 47,
+      "total": 48,
       "recent": [
-        {
-          "ts": 1790600964982,
-          "correct": true
-        },
         {
           "ts": 1790600964983,
           "correct": true
@@ -3720,9 +3716,13 @@
         {
           "ts": 1790868313009,
           "correct": true
+        },
+        {
+          "ts": 1796330813007,
+          "correct": false
         }
       ],
-      "lastAttemptTs": 1790868313009
+      "lastAttemptTs": 1796330813007
     },
     "Inferences": {
       "correct": 38,
@@ -5381,6 +5381,19 @@
     }
   ],
   "timeStats": {
+    "2026-12-04": {
+      "totalMs": 145078,
+      "viewMs": {
+        "home": 24981,
+        "leaderboard": 5007,
+        "review": 5007,
+        "mock": 5000,
+        "test": 5005,
+        "practice": 5004,
+        "browse": 95074
+      },
+      "categoryMs": {}
+    },
     "2026-09-15": {
       "totalMs": 7564733,
       "viewMs": {
@@ -7888,7 +7901,13 @@
         "ts": 1790946330235,
         "ms": 23210
       }
+    ],
+    "0a5e8e10": [
+      {
+        "ts": 1796330813007,
+        "ms": 64610
+      }
     ]
   },
-  "clientUpdatedAt": 1794832141771
+  "clientUpdatedAt": 1796330829907
 }
