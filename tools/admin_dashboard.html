@@ -442,7 +442,7 @@ function mockRowHtml(a) {
     };
     const meta = `Custom · ${subjPart('R&W', rw, MOCK_MODULE_LEN)} · ${subjPart('Math', math, MATH_MODULE_LEN)}`;
     const assumedAny = rw.assumed || math.assumed;
-    return `<div class="mock-row"><div class="score">${assumedAny ? '~' : ''}${a.result.total}</div><div class="meta">${meta}</div><div class="date">${date}</div></div>`;
+    return `<div class="mock-row"><div class="score">${assumedAny ? '~' : ''}${a.result.total}</div><div class="meta">${meta}${a.pauses && a.pauses.length ? ` · ⏸ paused ×${a.pauses.length}` : ''}</div><div class="date">${date}</div></div>`;
   }
   return `<div class="mock-row"><div class="meta">Empty attempt</div><div class="date">${date}</div></div>`;
 }

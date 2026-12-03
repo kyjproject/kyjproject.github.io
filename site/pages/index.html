@@ -5829,6 +5829,7 @@
     timeLeft: 0,
     timerId: null,
     expired: false, // current question's timer has run out (flexible mode only lingers here)
+    pauses: [], // [{at, resumedAt, where}] — saved onto the attempt, see pauseTest
     marked: new Set(), // per-attempt "mark for review" flags (Bluebook-style) — reset each new test; toggling one also sets the global 🚩 review status via toggleMarkedForReview, so it persists past this attempt
     shortfallNote: null, // set at Start Test if the status scope didn't have enough matching questions to fill the requested count — see describeBuildShortfall
     navOpen: false, // question navigator overlay visibility (regular chrome; the kiosk has its own separate one)
@@ -8315,6 +8316,11 @@
   // Guide tab used to carry its own hand-written copy of this; now it just
   // links here instead, so there's a single place to add a new entry.
   const CHANGELOG = [
+    { version: 'v2.12', date: 'Dec 3', title: 'Pause and resume for Mock Exam and Test', lede: 'If you have to step away partway through a mock exam or test, you can now pause it and finish later. A paused attempt is marked as such, so please pause only when you really have to.', items: [
+      { name: 'Pause and resume', desc: 'A Pause button sits next to Exit in Mock Exam and Test, including the Bluebook-style interface and the break between mock modules. Resume from the setup screen with your answers, review marks, place and remaining time intact. You can keep several paused at once. They are saved in this browser only and do not sync to other devices.' },
+      { name: 'Paused attempts are marked', desc: 'Results show that the attempt was not taken in one sitting, with where each pause happened and how long it lasted, and history rows show how many times it was paused.' },
+      { name: 'Exit no longer stops the clock', desc: 'The Exit confirmation is now part of the page, so the timer keeps running while it is open.' },
+    ] },
     { version: 'v2.11', date: 'Dec 1', title: 'November 2026 question set: 347 new Reading &amp; Writing questions and four fixed English mocks', lede: 'The Reading &amp; Writing bank grows from 1,686 to 2,033 questions. The new ones are tagged "November 2026 set", can be filtered on their own, and make up four fixed English mock exams that share no questions.', items: [
       { name: '347 new Reading &amp; Writing questions', desc: 'Added across all categories, including 23 with charts or tables. They continue each category\'s numbering, so existing quick IDs such as Transitions #23 have not moved.' },
       { name: 'Question set tag and filter', desc: 'New questions carry a "November 2026 set" tag, and Browse has a Question set filter to show only the new ones or only the original bank.' },
@@ -11349,7 +11355,7 @@
 
   function renderTest() {
     const shell = document.getElementById('testShell');
-    if (testState.phase === 'config') shell.innerHTML = testConfigHtml();
+    if (testState.phase === 'config') shell.innerHTML = pausedTestCardHtml() + testConfigHtml();
     else if (testState.phase === 'quiz') shell.innerHTML = testQuizHtml();
     else if (testState.phase === 'historyResults') {
       const attempt = testState.history.find(a => a.id === testState.viewingAttemptId);
@@ -12277,6 +12283,7 @@
         <span style="display:flex; align-items:center; gap:10px;">
           <span>${Object.keys(testState.answers).length} answered</span>
           <button type="button" class="btn qnav-open-btn" data-qnav-open>Jump to question</button>
+          <button type="button" class="mock-exit-link" id="testPauseBtn">⏸ Pause</button>
           <button type="button" class="mock-exit-link" id="testExitBtn">Exit test</button>
         </span>
       </div>
@@ -12345,6 +12352,7 @@
 
     return `
       <div class="results-summary">
+        ${mockPauseNoteHtml(data.pauses)}
         <div class="score">${correct}/${total}</div>
         <div class="score-sub">${pct}% correct</div>
         <div style="max-width:280px; margin:18px auto 0; text-align:left;">${skillRows}</div>
@@ -12382,16 +12390,22 @@
   // next "Start test" click resets them anyway (see wireTest's startBtn
   // handler), so there's nothing to clean up here beyond the timer.
   function exitTestAttempt() {
-    if (!confirm('Exit this test? Your progress will be lost.')) return;
-    qtimerClear(testState);
-    testState.phase = 'config';
-    renderTest();
+    if (document.querySelector('.bb-confirm-overlay')) return;
+    const { questions } = testState;
+    bbConfirm('Exit this test? Your progress will be lost.', () => {
+      if (testState.phase !== 'quiz' || testState.questions !== questions) return;
+      qtimerClear(testState);
+      testState.phase = 'config';
+      renderTest();
+    });
   }
 
   function wireTest() {
     const shell = document.getElementById('testShell');
     if (testState.phase === 'config') {
       wireBlueprintPicker(shell, 'test', renderTest);
+      shell.querySelectorAll('[data-resume-test]').forEach(el => el.addEventListener('click', () => resumeTest(el.dataset.resumeTest)));
+      shell.querySelectorAll('[data-discard-test]').forEach(el => el.addEventListener('click', () => discardPausedTest(el.dataset.discardTest)));
       wireShortfallToggle(shell, renderTest);
       wireScopeChips(shell, testState, renderTest);
       wireTimedModeConfig(shell, testState, 'test', renderTest);
@@ -12461,6 +12475,7 @@
         testState.answers = {};
         testState.marked = new Set();
         testState.navOpen = false;
+        testState.pauses = [];
         testState.phase = 'quiz';
         if (testState.useBluebook && testState.subject !== 'math') {
           renderTest();
@@ -12509,6 +12524,7 @@
       if (submitBtn) submitBtn.addEventListener('click', () => { qtimerClear(testState); saveTestAttempt(); testState.phase = 'results'; renderTest(); });
       const exitBtn = document.getElementById('testExitBtn');
       if (exitBtn) exitBtn.addEventListener('click', exitTestAttempt);
+      document.getElementById('testPauseBtn')?.addEventListener('click', requestTestPause);
       const markBtn = shell.querySelector('[data-mark-toggle]');
       if (markBtn) markBtn.addEventListener('click', () => {
         toggleMarkedForReview(testState.marked, q.id);
@@ -12929,6 +12945,7 @@
     bbState.exitMessage = opts.exitMessage || "Exit? Your progress will be lost.";
     bbState.onExit = opts.onExit;
     bbState.onSubmit = opts.onSubmit;
+    bbState.onPause = opts.onPause || null;
     bbState.onBegin = opts.onBegin || null;
     bbState.shortfallNote = opts.shortfallNote || null;
     bbState.active = true;
@@ -12947,6 +12964,122 @@
   // (bbState's own bbStartTimer/bbClearTimer) since Test has no module
   // clock of its own to borrow — mirrors what the old standalone Bluebook
   // tab's "Module timer" config offered.
+  // ---------- Test pause / resume (same rules as Mock's, see pauseMockExam) ----------
+  const TEST_PAUSED_KEY = 'sat_qbank_test_paused_v1';
+  const TEST_PAUSE_FIELDS = ['subject', 'answers', 'index', 'shortfallNote', 'timed', 'timerSeconds', 'timerStrict', 'timeLeft', 'expired', 'useBluebook', 'bbTimerMinutes'];
+
+  function loadPausedTests() {
+    try {
+      const list = JSON.parse(localStorage.getItem(TEST_PAUSED_KEY));
+      return Array.isArray(list) ? list : [];
+    } catch (e) {
+      return [];
+    }
+  }
+  function savePausedTests(list) {
+    localStorage.setItem(TEST_PAUSED_KEY, JSON.stringify(list));
+  }
+  function removePausedTest(id) {
+    try { savePausedTests(loadPausedTests().filter(p => p.id !== id)); } catch (e) { /* best-effort */ }
+  }
+
+  function requestTestPause() {
+    const { questions } = testState;
+    confirmPause('test', () => testState.phase === 'quiz' && testState.questions === questions, pauseTest);
+  }
+
+  function pauseTest() {
+    const inKiosk = bbState.active;
+    const index = inKiosk ? bbState.index : testState.index;
+    const at = new Date().toISOString();
+    const where = `question ${index + 1} of ${testState.questions.length}`;
+    const saved = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      pausedAt: at,
+      where,
+      run: Object.fromEntries(TEST_PAUSE_FIELDS.map(f => [f, testState[f]])),
+      pauses: [...(testState.pauses || []), { at, where: `Question ${index + 1}` }],
+      questionIds: testState.questions.map(q => q.id),
+      marked: [...testState.marked],
+      kiosk: inKiosk ? { ...bbSnapshot(), timeLeft: bbState.timeLeft, timeUp: bbState.timeUp } : null,
+    };
+    try {
+      savePausedTests([saved, ...loadPausedTests()]);
+    } catch (e) {
+      alert("Couldn't save this test (browser storage is full or blocked), so it was not paused.");
+      return;
+    }
+    qtimerClear(testState);
+    if (inKiosk) bbDeactivate();
+    testState.navOpen = false;
+    testState.phase = 'config';
+    renderTest();
+    window.scrollTo(0, 0);
+  }
+
+  function resumeTest(id) {
+    const saved = loadPausedTests().find(p => p.id === id);
+    if (!saved) { renderTest(); return; } // already resumed or discarded in another tab
+    const questions = saved.questionIds.map(qid => ALL_QUESTIONS.find(q => q.id === qid));
+    if (questions.some(q => !q)) {
+      alert("Some questions in this paused test are no longer in the question bank, so it can't be resumed.");
+      return;
+    }
+    qtimerClear(testState);
+    Object.assign(testState, saved.run);
+    testState.questions = questions;
+    testState.marked = new Set(saved.marked);
+    testState.pauses = saved.pauses;
+    testState.pauses[testState.pauses.length - 1].resumedAt = new Date().toISOString();
+    testState.navOpen = false;
+    testState.phase = 'quiz';
+    removePausedTest(id);
+    const k = saved.kiosk;
+    if (k) {
+      renderTest();
+      launchTestBluebook();
+      if (k.phase === 'directions') return;
+      bbRestore(k);
+      bbState.timeLeft = k.timeLeft;
+      bbState.timeUp = k.timeUp;
+      if (!k.timeUp) bbStartTimer();
+      renderBluebook();
+      return;
+    }
+    if (!saved.run.expired) {
+      // qtimerStart always begins a full question clock; put back what was left.
+      qtimerStart(testState, 'testTimer', testTimerExpire);
+      if (testState.timed) testState.timeLeft = saved.run.timeLeft;
+    }
+    renderTest();
+  }
+
+  function discardPausedTest(id) {
+    if (!confirm('Discard this paused test? Your progress on it will be lost.')) return;
+    removePausedTest(id);
+    renderTest();
+  }
+
+  function pausedTestCardHtml() {
+    const list = loadPausedTests();
+    if (!list.length) return '';
+    const rows = list.map(saved => `
+      <div class="mock-history-row" style="cursor:default;">
+        <div class="mh-main">
+          <div class="mh-title">${saved.run.subject === 'math' ? 'Math' : 'English'} test &middot; ${saved.questionIds.length} questions</div>
+          <div class="mh-date">Paused at ${escapeHtml(saved.where)} &middot; ${escapeHtml(formatAttemptDate(saved.pausedAt))}</div>
+        </div>
+        <button type="button" class="btn btn-accent" data-resume-test="${saved.id}">Resume</button>
+        <button type="button" class="btn" data-discard-test="${saved.id}">Discard</button>
+      </div>`).join('');
+    return `
+      <div class="config-card" style="margin-bottom:16px;">
+        <div class="cat-progress-row" style="margin-bottom:4px;"><span class="name">⏸ Paused tests (${list.length})</span></div>
+        <p style="font-size:11.5px; color:var(--ink-faint); margin:0 0 8px;">Their results will be marked as paused. Saved in this browser only.</p>
+        ${rows}
+      </div>`;
+  }
+
   function launchTestBluebook() {
     bbLaunch({
       questions: testState.questions,
@@ -12966,6 +13099,7 @@
       // to clear if it were somehow still running.
       onExit: () => { qtimerClear(testState); testState.phase = 'config'; renderTest(); },
       onSubmit: () => { saveTestAttempt(); testState.phase = 'results'; renderTest(); },
+      onPause: requestTestPause,
     });
   }
 
@@ -12988,6 +13122,7 @@
       exitMessage: "Exit this mock exam? Your progress will be lost.",
       onExit: () => { mockClearTimer(); qtimerClear(mockState.qtimer); mockState.phase = 'intro'; renderMock(); },
       onSubmit: () => submitCurrentQueueItem(),
+      onPause: requestMockPause,
       onBegin: () => { mockStartTimer(submitCurrentQueueItem); qtimerStart(mockState.qtimer, 'mockQTimer', mockQuestionTimerExpire); },
     });
   }
@@ -13010,7 +13145,10 @@
         <div class="bb-header-top">
           <div class="bb-brand">Bluebook</div>
           <div class="bb-header-title">${bbState.moduleLabel} &middot; ${total} question${total === 1 ? '' : 's'}</div>
-          <button type="button" class="bb-exit-link" id="bbExitBtn">Exit</button>
+          <div style="display:flex; gap:8px;">
+            ${bbState.onPause ? '<button type="button" class="bb-exit-link" id="bbPauseBtn">⏸ Pause</button>' : ''}
+            <button type="button" class="bb-exit-link" id="bbExitBtn">Exit</button>
+          </div>
         </div>
         ${bbState.phase === 'quiz' ? `
         <div class="bb-toolbar">
@@ -13235,6 +13373,7 @@
         if (onExit) onExit();
       });
     });
+    document.getElementById('bbPauseBtn')?.addEventListener('click', () => bbState.onPause());
     const dirBtn = document.getElementById('bbShowDirectionsBtn');
     if (dirBtn) dirBtn.addEventListener('click', bbShowDirectionsOverlay);
     const hideBtn = document.getElementById('bbTimerHideBtn');
@@ -14325,6 +14464,7 @@
       id: attempt.id,
       questions: (attempt.questionIds || []).map(byId).filter(Boolean),
       answers: attempt.answers || {},
+      pauses: attempt.pauses || [],
     };
   }
 
@@ -14340,6 +14480,7 @@
       questionIds: testState.questions.map(q => q.id),
       answers: { ...testState.answers },
     };
+    if (testState.pauses.length) attempt.pauses = testState.pauses.map(p => ({ ...p }));
     testState.history = [attempt, ...testState.history].slice(0, TEST_HISTORY_LIMIT);
     testState.lastAttemptId = attempt.id;
     saveTestHistory();
@@ -14376,7 +14517,7 @@
         <div class="mock-history-row" data-view-test-attempt="${a.id}">
           <div class="mh-main">
             <div class="mh-title">${escapeHtml(title)}</div>
-            <div class="mh-date">${escapeHtml(formatAttemptDate(a.completedAt))}</div>
+            <div class="mh-date">${escapeHtml(formatAttemptDate(a.completedAt))}${a.pauses && a.pauses.length ? ` &middot; <strong title="Not taken in one sitting">⏸ Paused ×${a.pauses.length}</strong>` : ''}</div>
           </div>
           <div class="mh-score-block">
             <div class="mh-converted">${s.correct}/${s.total}</div>
@@ -14472,6 +14613,7 @@
     // ---- per-attempt (reset in startCustomMockAttempt, not persisted to history) ----
     marked: new Set(), // "mark for review" flags (Bluebook-style) — shared across both modules like answers; toggling one also sets the global 🚩 review status via toggleMarkedForReview, so it persists past this attempt
     navOpen: false, // question navigator overlay visibility (regular chrome; the kiosk has its own separate one)
+    pauses: [], // [{at, resumedAt, where}] — saved onto the attempt, see pauseMockExam
   };
 
   function formatMockTime(seconds) {
@@ -14736,6 +14878,7 @@
     qtimerClear(mockState.qtimer);
     mockState.queue = MOCK_CUSTOM_MODULE_OPTIONS.filter(o => mockState.customModules.has(o.key));
     if (!mockState.queue.length) return;
+    mockState.pauses = [];
     mockState.queueResults = [];
     mockState.queuePos = 0;
     mockState.routedHarderForSubject = {};
@@ -14814,12 +14957,199 @@
     renderMock();
   }
 
-  function exitMockExam() {
-    if (!confirm('Exit this mock exam? Your progress on it will be lost.')) return;
+  // ---------- Pause / resume ----------
+  // Pausing saves the whole run to this browser and leaves the exam screen, so
+  // no question stays visible while the clock is stopped. It survives a reload
+  // or closing the tab. Every pause is recorded on the finished attempt
+  // (attempt.pauses), so a split sitting never looks like a one-go score.
+  const MOCK_PAUSED_KEY = 'sat_qbank_mock_paused_v1';
+  // Settings a not-yet-built module still reads (see buildQueueItemQuestions).
+  const MOCK_PAUSE_CONFIG_FIELDS = ['fixed', 'blueprint', 'mathBlueprint', 'weightConfig', 'module2Pool', 'module2PoolMath', 'passThreshold', 'useBluebook'];
+  const MOCK_PAUSE_RUN_FIELDS = ['queue', 'queueResults', 'queuePos', 'routedHarderForSubject', 'answers', 'index', 'timeLeft', 'shortfallNote', 'pauses'];
+
+  // Any number of mocks can be paused at once, newest first.
+  function loadPausedMocks() {
+    try {
+      const list = JSON.parse(localStorage.getItem(MOCK_PAUSED_KEY));
+      return Array.isArray(list) ? list : [];
+    } catch (e) {
+      return [];
+    }
+  }
+  function savePausedMocks(list) {
+    localStorage.setItem(MOCK_PAUSED_KEY, JSON.stringify(list));
+  }
+  function removePausedMock(id) {
+    try { savePausedMocks(loadPausedMocks().filter(p => p.id !== id)); } catch (e) { /* best-effort */ }
+  }
+
+  function bbSnapshot() {
+    return {
+      phase: bbState.phase,
+      index: bbState.index,
+      crossOuts: Object.fromEntries(Object.entries(bbState.crossOuts).map(([id, set]) => [id, [...set]])),
+      stemHtmlCache: bbState.stemHtmlCache, // keeps highlights
+      eliminatorOn: bbState.eliminatorOn,
+      fontStep: bbState.fontStep,
+    };
+  }
+  function bbRestore(k) {
+    Object.assign(bbState, {
+      phase: k.phase, index: k.index, eliminatorOn: k.eliminatorOn, fontStep: k.fontStep, stemHtmlCache: k.stemHtmlCache,
+      crossOuts: Object.fromEntries(Object.entries(k.crossOuts).map(([id, list]) => [id, new Set(list)])),
+    });
+  }
+
+  // An in-page dialog rather than confirm(): a native one freezes the page's
+  // timers, which would stop the clock without ever recording a pause. So the
+  // clock runs until "Yes", and `stillThere` drops a "Yes" that arrives after
+  // time already moved the run on.
+  function confirmPause(noun, stillThere, pause) {
+    if (document.querySelector('.bb-confirm-overlay')) return;
+    bbConfirm(`Pause this ${noun}? Its result will be permanently marked as paused, showing it wasn't taken in one sitting. We recommend pausing only when you really have to, so your practice stays serious. The clock keeps running until you confirm.`,
+      () => { if (stillThere()) pause(); });
+  }
+  function requestMockPause() {
+    const { phase, module1Questions, queuePos } = mockState;
+    confirmPause('mock exam', () => mockState.phase === phase && mockState.module1Questions === module1Questions && mockState.queuePos === queuePos, pauseMockExam);
+  }
+
+  function pauseMockExam() {
+    const inKiosk = bbState.active;
+    const onBreak = mockState.phase === 'break';
+    const item = mockState.queue[mockState.queuePos];
+    const index = inKiosk ? bbState.index : mockState.index;
+    const where = `${MOCK_CUSTOM_MODULE_LABELS[item.subject]} Module ${item.module}`;
+    const pick = fields => Object.fromEntries(fields.map(f => [f, mockState[f]]));
+    const run = pick(MOCK_PAUSE_RUN_FIELDS);
+    run.pauses = [...mockState.pauses, {
+      at: new Date().toISOString(),
+      where: onBreak ? `before ${where}` : `${where}, question ${index + 1}`,
+    }];
+    const saved = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      where: run.pauses[run.pauses.length - 1].where,
+      pausedAt: run.pauses[run.pauses.length - 1].at,
+      onBreak,
+      run,
+      config: pick(MOCK_PAUSE_CONFIG_FIELDS),
+      customModules: [...mockState.customModules],
+      statuses: [...mockState.statuses],
+      marked: [...mockState.marked],
+      questionIds: mockState.module1Questions.map(q => q.id),
+      qtimer: { timed: mockState.qtimer.timed, timerSeconds: mockState.qtimer.timerSeconds, timerStrict: mockState.qtimer.timerStrict, timeLeft: mockState.qtimer.timeLeft, expired: mockState.qtimer.expired },
+      kiosk: inKiosk ? bbSnapshot() : null,
+    };
+    try {
+      savePausedMocks([saved, ...loadPausedMocks()]);
+    } catch (e) {
+      alert("Couldn't save this mock exam (browser storage is full or blocked), so it was not paused.");
+      return;
+    }
     mockClearTimer();
     qtimerClear(mockState.qtimer);
+    if (inKiosk) bbDeactivate();
+    mockState.navOpen = false;
     mockState.phase = 'intro';
     renderMock();
+    window.scrollTo(0, 0);
+  }
+
+  function resumeMockExam(id) {
+    const saved = loadPausedMocks().find(p => p.id === id);
+    if (!saved) { renderMock(); return; } // already resumed or discarded in another tab
+    const questions = saved.questionIds.map(id => ALL_QUESTIONS.find(q => q.id === id));
+    if (questions.some(q => !q)) {
+      alert("Some questions in this paused mock are no longer in the question bank, so it can't be resumed.");
+      return;
+    }
+    mockClearTimer();
+    qtimerClear(mockState.qtimer);
+    Object.assign(mockState, saved.config, saved.run);
+    mockState.customModules = new Set(saved.customModules);
+    mockState.statuses = new Set(saved.statuses);
+    mockState.marked = new Set(saved.marked);
+    mockState.module1Questions = questions;
+    Object.assign(mockState.qtimer, saved.qtimer);
+    mockState.pauses[mockState.pauses.length - 1].resumedAt = new Date().toISOString();
+    mockState.navOpen = false;
+    mockState.phase = saved.onBreak ? 'break' : 'customItem';
+    removePausedMock(saved.id);
+    renderMock();
+    if (saved.onBreak) return;
+
+    const startClocks = () => {
+      mockStartTimer(submitCurrentQueueItem);
+      // qtimerStart always begins a full question clock; put back what was left.
+      const { timeLeft, expired } = saved.qtimer;
+      if (expired) { mockState.qtimer.expired = true; return; }
+      qtimerStart(mockState.qtimer, 'mockQTimer', mockQuestionTimerExpire);
+      if (mockState.qtimer.timed) mockState.qtimer.timeLeft = timeLeft;
+    };
+    if (!mockState.useBluebook) {
+      startClocks();
+      renderMock();
+      return;
+    }
+    bbLaunchForQueueItem();
+    const k = saved.kiosk;
+    if (!k || k.phase === 'directions') return; // "Begin module" starts the clock as usual
+    bbRestore(k);
+    startClocks();
+    renderBluebook();
+  }
+
+  function discardPausedMock(id) {
+    if (!confirm('Discard this paused mock exam? Your progress on it will be lost.')) return;
+    removePausedMock(id);
+    renderMock();
+  }
+
+  function pausedMockCardHtml() {
+    const list = loadPausedMocks();
+    if (!list.length) return '';
+    const rows = list.map(saved => {
+      const modules = saved.run.queue.map(item => `${MOCK_CUSTOM_MODULE_LABELS[item.subject]} M${item.module}`).join(', ');
+      return `
+        <div class="mock-history-row" style="cursor:default;">
+          <div class="mh-main">
+            <div class="mh-title">${escapeHtml(saved.config.fixed ? saved.config.fixed.name : modules)}</div>
+            <div class="mh-date">Paused at ${escapeHtml(saved.where)}${saved.onBreak ? '' : ` &middot; ${formatMockTime(saved.run.timeLeft)} left in the module`} &middot; ${escapeHtml(formatAttemptDate(saved.pausedAt))}</div>
+          </div>
+          <button type="button" class="btn btn-accent" data-resume-mock="${saved.id}">Resume</button>
+          <button type="button" class="btn" data-discard-mock="${saved.id}">Discard</button>
+        </div>`;
+    }).join('');
+    return `
+      <div class="config-card" style="margin-bottom:16px;">
+        <div class="cat-progress-row" style="margin-bottom:4px;"><span class="name">⏸ Paused mock exams (${list.length})</span></div>
+        <p style="font-size:11.5px; color:var(--ink-faint); margin:0 0 8px;">Their results will be marked as paused. Saved in this browser only.</p>
+        ${rows}
+      </div>`;
+  }
+
+  function mockPauseNoteHtml(pauses) {
+    if (!pauses || !pauses.length) return '';
+    const rows = pauses.map(p => {
+      const mins = Math.round((new Date(p.resumedAt) - new Date(p.at)) / 60000);
+      const away = !Number.isFinite(mins) ? '' : mins < 1 ? ' (under a minute away)' : mins < 120 ? ` (${mins} min away)` : ` (${Math.round(mins / 60)} hours away)`;
+      return `<div>${escapeHtml(p.where)}${away}</div>`;
+    }).join('');
+    return `<div class="mock-routing-note"><strong>⏸ Not taken in one sitting</strong> — paused ${pauses.length} time${pauses.length === 1 ? '' : 's'}:${rows}</div>`;
+  }
+
+  // In-page dialog for the same reason as confirmPause: a native confirm()
+  // would freeze the clock for as long as it stayed open.
+  function exitMockExam() {
+    if (document.querySelector('.bb-confirm-overlay')) return;
+    const { module1Questions } = mockState;
+    bbConfirm('Exit this mock exam? Your progress on it will be lost. The clock keeps running until you confirm.', () => {
+      if (mockState.phase !== 'customItem' || mockState.module1Questions !== module1Questions) return;
+      mockClearTimer();
+      qtimerClear(mockState.qtimer);
+      mockState.phase = 'intro';
+      renderMock();
+    });
   }
 
   function formatAttemptDate(iso) {
@@ -14931,7 +15261,7 @@
         <div class="mock-history-row" data-view-attempt="${a.id}">
           <div class="mh-main">
             <div class="mh-title">${escapeHtml(title)}</div>
-            <div class="mh-date">${escapeHtml(formatAttemptDate(a.completedAt))}</div>
+            <div class="mh-date">${escapeHtml(formatAttemptDate(a.completedAt))}${a.pauses && a.pauses.length ? ` &middot; <strong title="Not taken in one sitting">⏸ Paused ×${a.pauses.length}</strong>` : ''}</div>
           </div>
           <div class="mh-score-block">${scoreBlock}</div>
           <button class="icon-close-btn" data-delete-attempt="${a.id}" title="Delete this record" aria-label="Delete this record">&#10005;</button>
@@ -15886,7 +16216,10 @@
         <span class="mock-timer" id="mockTimer">${formatTimerDisplay(mockState.timeLeft)}</span>
         ${qt.timed ? `<span class="mock-timer ${!timerDisplayHidden && qt.expired ? 'low-time' : ''}" id="mockQTimer" title="Per-question timer">${formatTimerDisplay(qt.timeLeft)}</span>` : ''}
         ${timerHideToggleHtml()}
-        <button class="mock-exit-link" id="mockExitBtn">Exit mock exam</button>
+        <span style="display:inline-flex; gap:12px; align-items:center;">
+          <button type="button" class="mock-exit-link" id="mockPauseBtn">⏸ Pause</button>
+          <button type="button" class="mock-exit-link" id="mockExitBtn">Exit mock exam</button>
+        </span>
       </div>
       ${qt.timed && qt.expired && !qt.timerStrict ? `<p style="font-size:12px; color:var(--ink-faint); margin:-8px 0 12px;">Question timer's up — keep going at your own pace.</p>` : ''}
       ${mockState.index === 0 ? shortfallNoticeHtml(mockState.shortfallNote) : ''}
@@ -15938,6 +16271,7 @@
         <h2>${MOCK_CUSTOM_MODULE_LABELS[done.subject]} Module ${done.module} complete</h2>
         <p class="lede">${answeredCount} of ${mockState.module1Questions.length} questions answered. Take a breather — ${nextLabel} is ${nextLen} questions, ${nextMin} minutes.${routingText}</p>
         <button class="btn btn-accent" id="startModule2Btn">Start ${nextLabel} (${nextMin}:00)</button>
+        <button type="button" class="btn" id="mockPauseBtn">⏸ Pause</button>
       </div>`;
   }
 
@@ -16178,6 +16512,7 @@
       // guess.
       routedHarderForSubject: { ...mockState.routedHarderForSubject },
     };
+    if (mockState.pauses.length) attempt.pauses = mockState.pauses.map(p => ({ ...p }));
     mockState.history = [attempt, ...mockState.history].slice(0, MOCK_HISTORY_LIMIT);
     mockState.lastAttemptId = attempt.id;
     saveMockHistory();
@@ -16216,6 +16551,7 @@
       })),
       answers: attempt.answers || {},
       routedHarderForSubject: attempt.routedHarderForSubject || {},
+      pauses: attempt.pauses || [],
     };
   }
   // Same {sections, answers} shape as resolveCustomMockAttempt, but for the
@@ -16225,6 +16561,7 @@
   function liveCustomResultsData() {
     return {
       routedHarderForSubject: mockState.routedHarderForSubject,
+      pauses: mockState.pauses,
       sections: mockState.queueResults.map(r => ({ ...r, questions: r.ids.map(id => ALL_QUESTIONS.find(q => q.id === id)).filter(Boolean) })),
       answers: mockState.answers,
     };
@@ -16401,6 +16738,7 @@
 
     return `
       <div class="results-summary">
+        ${mockPauseNoteHtml(data.pauses)}
         ${scoreCards}
         <div class="score">${correct}/${total}</div>
         <div class="score-sub">${pct}% correct overall</div>
@@ -16547,7 +16885,7 @@
 
   function renderMock() {
     const shell = document.getElementById('mockShell');
-    if (mockState.phase === 'intro') shell.innerHTML = mockConfigHtml();
+    if (mockState.phase === 'intro') shell.innerHTML = pausedMockCardHtml() + mockConfigHtml();
     else if (mockState.phase === 'break') shell.innerHTML = mockBreakHtml();
     else if (mockState.phase === 'customItem') {
       const item = mockState.queue[mockState.queuePos];
@@ -16576,6 +16914,8 @@
       wireBlueprintPicker(shell, 'mock', renderMock);
       document.getElementById('clearFixedMockBtn')?.addEventListener('click', () => { mockState.fixed = null; renderMock(); });
       wireShortfallToggle(shell, renderMock);
+      shell.querySelectorAll('[data-resume-mock]').forEach(el => el.addEventListener('click', () => resumeMockExam(el.dataset.resumeMock)));
+      shell.querySelectorAll('[data-discard-mock]').forEach(el => el.addEventListener('click', () => discardPausedMock(el.dataset.discardMock)));
       const startBtn = document.getElementById('startMockBtn');
       if (startBtn) startBtn.addEventListener('click', () => {
         if (mockState.printMode) generateMockPrintout();
@@ -16706,6 +17046,7 @@
       });
       const exitBtn = document.getElementById('mockExitBtn');
       if (exitBtn) exitBtn.addEventListener('click', exitMockExam);
+      document.getElementById('mockPauseBtn')?.addEventListener('click', requestMockPause);
       const markBtn = shell.querySelector('[data-mark-toggle]');
       if (markBtn) markBtn.addEventListener('click', () => {
         toggleMarkedForReview(mockState.marked, q.id);
@@ -16715,6 +17056,7 @@
     } else if (mockState.phase === 'break') {
       const btn = document.getElementById('startModule2Btn');
       if (btn) btn.addEventListener('click', startCurrentQueueItem);
+      document.getElementById('mockPauseBtn')?.addEventListener('click', requestMockPause);
     } else {
       // results or historyResults — same wiring, just a different data source
       const isHistory = mockState.phase === 'historyResults';
