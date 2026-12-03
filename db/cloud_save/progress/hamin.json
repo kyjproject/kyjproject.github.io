@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-12-03T13:58:26.758Z",
+  "exportedAt": "2026-12-03T14:01:27.279Z",
   "progress": {
     "10691563": "done",
     "18008817": "done",
@@ -1875,6 +1875,138 @@
   },
   "mockHistory": [
     {
+      "id": "1796306393839-p68hiz",
+      "completedAt": "2026-12-03T13:59:53.839Z",
+      "composition": "custom",
+      "sections": [
+        {
+          "subject": "rw",
+          "module": 1,
+          "ids": [
+            "6fe733fa",
+            "be2fcbe8",
+            "47652b89",
+            "ac7bb43e",
+            "13da7999",
+            "59c140bd",
+            "ce92465d",
+            "9cb9ac91",
+            "1d552e04",
+            "83bd1ce9",
+            "adc701df",
+            "f7fa7396",
+            "717a76c4",
+            "20d985d5",
+            "406c7467",
+            "3dd305f7",
+            "de7f79cf",
+            "c3f8cd9b",
+            "79426ce8",
+            "a3def1f1",
+            "eab75ac8",
+            "1b631140",
+            "b4360cc5",
+            "e69924db",
+            "e437666b",
+            "9da711a6",
+            "10f4708b"
+          ]
+        },
+        {
+          "subject": "rw",
+          "module": 2,
+          "ids": [
+            "618c4eaf",
+            "46e3dd0d",
+            "4abdcf9c",
+            "710dfd45",
+            "047d0dc6",
+            "9dcb1ff6",
+            "2ceaaedf",
+            "f65d479a",
+            "c39ea074",
+            "17f65415",
+            "fba163eb",
+            "cf3e08b2",
+            "5dc00440",
+            "1b61ae7c",
+            "72ee1548",
+            "9a339087",
+            "48ae5da9",
+            "aed95175",
+            "27afcdd2",
+            "9468519d",
+            "70d83ddf",
+            "327340f6",
+            "51dddefe",
+            "20ff8993",
+            "683b8ee1",
+            "6860f099",
+            "11bdc81e"
+          ]
+        }
+      ],
+      "answers": {
+        "6fe733fa": "C",
+        "be2fcbe8": "C",
+        "47652b89": "C",
+        "ac7bb43e": "D",
+        "10f4708b": "C",
+        "9da711a6": "B",
+        "e437666b": "B",
+        "e69924db": "D",
+        "b4360cc5": "B",
+        "1b631140": "C",
+        "eab75ac8": "C",
+        "a3def1f1": "D",
+        "79426ce8": "A",
+        "c3f8cd9b": "C",
+        "de7f79cf": "B",
+        "3dd305f7": "B",
+        "406c7467": "A",
+        "20d985d5": "B",
+        "717a76c4": "D",
+        "f7fa7396": "D",
+        "adc701df": "A",
+        "83bd1ce9": "B",
+        "1d552e04": "A",
+        "9cb9ac91": "A",
+        "ce92465d": "B",
+        "59c140bd": "C",
+        "13da7999": "D",
+        "618c4eaf": "A",
+        "46e3dd0d": "D",
+        "4abdcf9c": "D",
+        "710dfd45": "A",
+        "11bdc81e": "B",
+        "6860f099": "D",
+        "683b8ee1": "D",
+        "20ff8993": "C",
+        "51dddefe": "C",
+        "327340f6": "D",
+        "70d83ddf": "D",
+        "9468519d": "B",
+        "27afcdd2": "B",
+        "aed95175": "C",
+        "48ae5da9": "B",
+        "9a339087": "B",
+        "72ee1548": "B",
+        "1b61ae7c": "C",
+        "5dc00440": "B",
+        "cf3e08b2": "A",
+        "fba163eb": "A",
+        "17f65415": "A",
+        "c39ea074": "D",
+        "f65d479a": "C",
+        "2ceaaedf": "B",
+        "9dcb1ff6": "B",
+        "047d0dc6": "C"
+      },
+      "routedHarderForSubject": {
+        "rw": true
+      }
+    },
+    {
       "id": "1796277976662-alugg1",
       "completedAt": "2026-12-03T06:06:16.662Z",
       "composition": "custom",
@@ -3712,13 +3844,9 @@
   "rwOverrides": {},
   "skillStats": {
     "Cross-Text Connections": {
-      "correct": 21,
-      "total": 28,
+      "correct": 22,
+      "total": 29,
       "recent": [
-        {
-          "ts": 1789913625302,
-          "correct": true
-        },
         {
           "ts": 1789987186149,
           "correct": true
@@ -3762,34 +3890,18 @@
         {
           "ts": 1796298069293,
           "correct": true
+        },
+        {
+          "ts": 1796306393871,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1796298069293
+      "lastAttemptTs": 1796306393871
     },
     "Words in Context": {
-      "correct": 83,
-      "total": 99,
+      "correct": 90,
+      "total": 107,
       "recent": [
-        {
-          "ts": 1793797975211,
-          "correct": true
-        },
-        {
-          "ts": 1793797975212,
-          "correct": true
-        },
-        {
-          "ts": 1793797975222,
-          "correct": true
-        },
-        {
-          "ts": 1793797975223,
-          "correct": true
-        },
-        {
-          "ts": 1793797975224,
-          "correct": true
-        },
         {
           "ts": 1793959965147,
           "correct": true
@@ -3817,22 +3929,34 @@
         {
           "ts": 1796277976687,
           "correct": false
-        }
-      ],
-      "lastAttemptTs": 1796277976687
-    },
-    "Text Structure and Purpose": {
-      "correct": 51,
-      "total": 57,
-      "recent": [
+        },
         {
-          "ts": 1789987186158,
+          "ts": 1796306393846,
+          "correct": true
+        },
+        {
+          "ts": 1796306393848,
+          "correct": true
+        },
+        {
+          "ts": 1796306393849,
           "correct": false
         },
         {
-          "ts": 1793694645940,
+          "ts": 1796306393869,
           "correct": true
         },
+        {
+          "ts": 1796306393870,
+          "correct": true
+        }
+      ],
+      "lastAttemptTs": 1796306393870
+    },
+    "Text Structure and Purpose": {
+      "correct": 55,
+      "total": 61,
+      "recent": [
         {
           "ts": 1793694645941,
           "correct": true
@@ -3872,26 +3996,22 @@
         {
           "ts": 1796300464741,
           "correct": true
+        },
+        {
+          "ts": 1796306393850,
+          "correct": true
+        },
+        {
+          "ts": 1796306393871,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1796300464741
+      "lastAttemptTs": 1796306393871
     },
     "Central Ideas and Details": {
-      "correct": 72,
-      "total": 81,
+      "correct": 77,
+      "total": 86,
       "recent": [
-        {
-          "ts": 1793797975213,
-          "correct": true
-        },
-        {
-          "ts": 1793797975214,
-          "correct": true
-        },
-        {
-          "ts": 1793797975224,
-          "correct": true
-        },
         {
           "ts": 1793797975225,
           "correct": true
@@ -3927,26 +4047,26 @@
         {
           "ts": 1796301436305,
           "correct": true
+        },
+        {
+          "ts": 1796306393851,
+          "correct": true
+        },
+        {
+          "ts": 1796306393852,
+          "correct": true
+        },
+        {
+          "ts": 1796306393872,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1796301436307
+      "lastAttemptTs": 1796306393872
     },
     "Command of Evidence (Quantitative)": {
-      "correct": 43,
-      "total": 51,
+      "correct": 47,
+      "total": 55,
       "recent": [
-        {
-          "ts": 1789987186151,
-          "correct": true
-        },
-        {
-          "ts": 1789987186159,
-          "correct": false
-        },
-        {
-          "ts": 1793694645943,
-          "correct": true
-        },
         {
           "ts": 1793694645944,
           "correct": true
@@ -3982,22 +4102,26 @@
         {
           "ts": 1796300090519,
           "correct": true
+        },
+        {
+          "ts": 1796306393853,
+          "correct": true
+        },
+        {
+          "ts": 1796306393855,
+          "correct": true
+        },
+        {
+          "ts": 1796306393872,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1796300090519
+      "lastAttemptTs": 1796306393872
     },
     "Command of Evidence (Textual)": {
-      "correct": 45,
-      "total": 49,
+      "correct": 49,
+      "total": 53,
       "recent": [
-        {
-          "ts": 1789987186159,
-          "correct": true
-        },
-        {
-          "ts": 1793694645945,
-          "correct": true
-        },
         {
           "ts": 1793694645955,
           "correct": true
@@ -4037,22 +4161,22 @@
         {
           "ts": 1796297952408,
           "correct": true
+        },
+        {
+          "ts": 1796306393857,
+          "correct": true
+        },
+        {
+          "ts": 1796306393873,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1796297952408
+      "lastAttemptTs": 1796306393873
     },
     "Inferences": {
-      "correct": 46,
-      "total": 57,
+      "correct": 50,
+      "total": 61,
       "recent": [
-        {
-          "ts": 1793694645956,
-          "correct": true
-        },
-        {
-          "ts": 1793694645957,
-          "correct": true
-        },
         {
           "ts": 1793797975215,
           "correct": true
@@ -4092,30 +4216,22 @@
         {
           "ts": 1796301158395,
           "correct": true
+        },
+        {
+          "ts": 1796306393858,
+          "correct": true
+        },
+        {
+          "ts": 1796306393873,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1796301158396
+      "lastAttemptTs": 1796306393873
     },
     "Boundaries": {
-      "correct": 45,
-      "total": 46,
+      "correct": 50,
+      "total": 52,
       "recent": [
-        {
-          "ts": 1789394428580,
-          "correct": true
-        },
-        {
-          "ts": 1789394428585,
-          "correct": true
-        },
-        {
-          "ts": 1789987186153,
-          "correct": true
-        },
-        {
-          "ts": 1789987186160,
-          "correct": true
-        },
         {
           "ts": 1793694645946,
           "correct": true
@@ -4147,30 +4263,30 @@
         {
           "ts": 1796277976689,
           "correct": true
+        },
+        {
+          "ts": 1796306393859,
+          "correct": true
+        },
+        {
+          "ts": 1796306393860,
+          "correct": true
+        },
+        {
+          "ts": 1796306393873,
+          "correct": true
+        },
+        {
+          "ts": 1796306393874,
+          "correct": false
         }
       ],
-      "lastAttemptTs": 1796277976689
+      "lastAttemptTs": 1796306393874
     },
     "Form, Structure, and Sense": {
-      "correct": 35,
-      "total": 35,
+      "correct": 41,
+      "total": 41,
       "recent": [
-        {
-          "ts": 1789394428585,
-          "correct": true
-        },
-        {
-          "ts": 1789987186153,
-          "correct": true
-        },
-        {
-          "ts": 1793694645958,
-          "correct": true
-        },
-        {
-          "ts": 1793694645959,
-          "correct": true
-        },
         {
           "ts": 1793797975216,
           "correct": true
@@ -4202,26 +4318,30 @@
         {
           "ts": 1796277976690,
           "correct": true
+        },
+        {
+          "ts": 1796306393861,
+          "correct": true
+        },
+        {
+          "ts": 1796306393862,
+          "correct": true
+        },
+        {
+          "ts": 1796306393874,
+          "correct": true
+        },
+        {
+          "ts": 1796306393875,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1796277976690
+      "lastAttemptTs": 1796306393875
     },
     "Transitions": {
-      "correct": 215,
-      "total": 244,
+      "correct": 220,
+      "total": 250,
       "recent": [
-        {
-          "ts": 1793694645949,
-          "correct": true
-        },
-        {
-          "ts": 1793694645959,
-          "correct": false
-        },
-        {
-          "ts": 1793694645960,
-          "correct": true
-        },
         {
           "ts": 1793797975217,
           "correct": true
@@ -4257,26 +4377,26 @@
         {
           "ts": 1796299778957,
           "correct": true
+        },
+        {
+          "ts": 1796306393862,
+          "correct": true
+        },
+        {
+          "ts": 1796306393863,
+          "correct": true
+        },
+        {
+          "ts": 1796306393875,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1796299778957
+      "lastAttemptTs": 1796306393875
     },
     "Rhetorical Synthesis": {
-      "correct": 161,
-      "total": 179,
+      "correct": 167,
+      "total": 185,
       "recent": [
-        {
-          "ts": 1793694645961,
-          "correct": true
-        },
-        {
-          "ts": 1793797975221,
-          "correct": true
-        },
-        {
-          "ts": 1793797975222,
-          "correct": true
-        },
         {
           "ts": 1793797975228,
           "correct": true
@@ -4312,9 +4432,21 @@
         {
           "ts": 1796298895019,
           "correct": true
+        },
+        {
+          "ts": 1796306393864,
+          "correct": true
+        },
+        {
+          "ts": 1796306393865,
+          "correct": true
+        },
+        {
+          "ts": 1796306393876,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1796298895019
+      "lastAttemptTs": 1796306393876
     },
     "Linear functions": {
       "correct": 19,
@@ -6441,9 +6573,9 @@
       "categoryMs": {}
     },
     "2026-12-03": {
-      "totalMs": 13597165,
+      "totalMs": 13767166,
       "viewMs": {
-        "mock": 9757703,
+        "mock": 9927704,
         "test": 4892,
         "review": 432619,
         "analysis": 10130,
@@ -6451,15 +6583,15 @@
         "profile": 5000
       },
       "categoryMs": {
-        "Vocab": 1571036,
+        "Vocab": 1586037,
         "Notes": 1342125,
         "Transitions": 540006,
         "Grammar": 799993,
-        "Inferences": 2009999,
-        "Textual Evidence": 1399981,
-        "Quantitative Evidence": 845000,
-        "Main Idea": 1777732,
-        "Functions": 1145011,
+        "Inferences": 2044999,
+        "Textual Evidence": 1419981,
+        "Quantitative Evidence": 850000,
+        "Main Idea": 1782733,
+        "Functions": 1155010,
         "Cross-Text": 738503
       }
     }
@@ -8048,5 +8180,5 @@
       }
     ]
   },
-  "clientUpdatedAt": 1796306302634
+  "clientUpdatedAt": 1796306483008
 }
