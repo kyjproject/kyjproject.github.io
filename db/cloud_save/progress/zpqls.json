@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-12-03T12:58:57.900Z",
+  "exportedAt": "2026-12-03T13:01:59.407Z",
   "progress": {
     "10691563": "done",
     "15928122": "done",
@@ -2661,7 +2661,9 @@
     "27f23e11": "done",
     "7b0622a8": "done",
     "b75c1c15": "done",
-    "06bc73f4": "done"
+    "06bc73f4": "done",
+    "25f752f4": "done",
+    "26ea2c3d": "done"
   },
   "tags": {},
   "notes": {},
@@ -5318,7 +5320,9 @@
     "27f23e11": "2026-12-03T12:23:16.615Z",
     "7b0622a8": "2026-12-03T12:30:22.841Z",
     "b75c1c15": "2026-12-03T12:57:06.219Z",
-    "06bc73f4": "2026-12-03T12:58:30.902Z"
+    "06bc73f4": "2026-12-03T12:58:30.902Z",
+    "25f752f4": "2026-12-03T12:58:59.451Z",
+    "26ea2c3d": "2026-12-03T12:59:16.351Z"
   },
   "bonusXp": 0,
   "dailyGoal": 10,
@@ -6988,13 +6992,9 @@
       "lastAttemptTs": 1796302737518
     },
     "Form, Structure, and Sense": {
-      "correct": 226,
-      "total": 335,
+      "correct": 227,
+      "total": 336,
       "recent": [
-        {
-          "ts": 1793320772817,
-          "correct": false
-        },
         {
           "ts": 1793320774817,
           "correct": false
@@ -7038,9 +7038,13 @@
         {
           "ts": 1796302709943,
           "correct": true
+        },
+        {
+          "ts": 1796302755268,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1796302709944
+      "lastAttemptTs": 1796302755268
     },
     "Cross-Text Connections": {
       "correct": 29,
@@ -9947,9 +9951,9 @@
       "categoryMs": {}
     },
     "2026-12-03": {
-      "totalMs": 1013645,
+      "totalMs": 1110926,
       "viewMs": {
-        "browse": 983621,
+        "browse": 1080902,
         "profile": 10008,
         "leaderboard": 20016
       },
@@ -31444,7 +31448,13 @@
         "ts": 1796302737518,
         "ms": 25333
       }
+    ],
+    "26ea2c3d": [
+      {
+        "ts": 1796302755269,
+        "ms": 14685
+      }
     ]
   },
-  "clientUpdatedAt": 1796302736472
+  "clientUpdatedAt": 1796302898835
 }
