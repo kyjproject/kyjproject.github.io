@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-12-03T06:06:03.993Z",
+  "exportedAt": "2026-12-03T06:09:03.711Z",
   "progress": {
     "10691563": "review",
     "18008817": "done",
@@ -1747,6 +1747,138 @@
   },
   "mockHistory": [
     {
+      "id": "1796277976662-alugg1",
+      "completedAt": "2026-12-03T06:06:16.662Z",
+      "composition": "custom",
+      "sections": [
+        {
+          "subject": "rw",
+          "module": 1,
+          "ids": [
+            "5778c864",
+            "3b7ebb30",
+            "b81af41d",
+            "6d106ac4",
+            "c7364691",
+            "081d64ec",
+            "5258bc4d",
+            "a124ec88",
+            "4e6b9584",
+            "784abf04",
+            "49e4f1e1",
+            "c264259f",
+            "9ebf76fb",
+            "1882a7bb",
+            "fc16735d",
+            "7d27e8ce",
+            "85b4fddd",
+            "b39512cd",
+            "3261b8cf",
+            "929ad9eb",
+            "094b544a",
+            "dab5e5c1",
+            "f1277185",
+            "702f3b37",
+            "701d55a6",
+            "a80b9fe1",
+            "5348faf2"
+          ]
+        },
+        {
+          "subject": "rw",
+          "module": 2,
+          "ids": [
+            "4d727735",
+            "edccdf54",
+            "b7d077d9",
+            "4af8349f",
+            "b5c6528e",
+            "b0fb43d1",
+            "f2087b4c",
+            "01188a74",
+            "52126683",
+            "b1db5536",
+            "eaba2692",
+            "9805fc35",
+            "8a1d2287",
+            "746baf77",
+            "99d9a35d",
+            "ef781437",
+            "e65ebeb9",
+            "3fc92687",
+            "82e85a55",
+            "80c39d99",
+            "396a37bc",
+            "d3728bdd",
+            "f19cdf1f",
+            "188c0dc9",
+            "beb2160a",
+            "3022efcd",
+            "72164924"
+          ]
+        }
+      ],
+      "answers": {
+        "52126683": "B",
+        "72164924": "C",
+        "5778c864": "C",
+        "3b7ebb30": "B",
+        "b81af41d": "D",
+        "6d106ac4": "A",
+        "5348faf2": "B",
+        "a80b9fe1": "B",
+        "701d55a6": "D",
+        "702f3b37": "C",
+        "f1277185": "B",
+        "dab5e5c1": "C",
+        "094b544a": "C",
+        "929ad9eb": "A",
+        "3261b8cf": "D",
+        "b39512cd": "C",
+        "85b4fddd": "C",
+        "7d27e8ce": "C",
+        "fc16735d": "B",
+        "1882a7bb": "C",
+        "9ebf76fb": "C",
+        "c264259f": "C",
+        "49e4f1e1": "D",
+        "784abf04": "D",
+        "4e6b9584": "D",
+        "a124ec88": "B",
+        "5258bc4d": "D",
+        "081d64ec": "C",
+        "c7364691": "A",
+        "4d727735": "B",
+        "edccdf54": "D",
+        "b7d077d9": "A",
+        "4af8349f": "D",
+        "3022efcd": "D",
+        "beb2160a": "B",
+        "188c0dc9": "B",
+        "f19cdf1f": "D",
+        "d3728bdd": "B",
+        "396a37bc": "D",
+        "80c39d99": "D",
+        "82e85a55": "B",
+        "3fc92687": "C",
+        "e65ebeb9": "C",
+        "ef781437": "D",
+        "99d9a35d": "A",
+        "746baf77": "A",
+        "8a1d2287": "B",
+        "9805fc35": "D",
+        "eaba2692": "A",
+        "b1db5536": "A",
+        "01188a74": "A",
+        "b0fb43d1": "B",
+        "b5c6528e": "C",
+        "f2087b4c": "A"
+      },
+      "routedHarderForSubject": {
+        "rw": true
+      }
+    },
+    {
       "id": "1793959965142-kz01ys",
       "completedAt": "2026-11-06T10:12:45.142Z",
       "composition": "custom",
@@ -3452,13 +3584,9 @@
   "rwOverrides": {},
   "skillStats": {
     "Cross-Text Connections": {
-      "correct": 19,
-      "total": 24,
+      "correct": 20,
+      "total": 25,
       "recent": [
-        {
-          "ts": 1789379161376,
-          "correct": true
-        },
         {
           "ts": 1789379161392,
           "correct": false
@@ -3502,34 +3630,18 @@
         {
           "ts": 1793959965150,
           "correct": true
+        },
+        {
+          "ts": 1796277976687,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1793959965150
+      "lastAttemptTs": 1796277976687
     },
     "Words in Context": {
-      "correct": 79,
-      "total": 91,
+      "correct": 83,
+      "total": 99,
       "recent": [
-        {
-          "ts": 1793694645938,
-          "correct": true
-        },
-        {
-          "ts": 1793694645939,
-          "correct": true
-        },
-        {
-          "ts": 1793694645951,
-          "correct": false
-        },
-        {
-          "ts": 1793694645952,
-          "correct": false
-        },
-        {
-          "ts": 1793797975210,
-          "correct": true
-        },
         {
           "ts": 1793797975211,
           "correct": true
@@ -3557,22 +3669,34 @@
         {
           "ts": 1793959965149,
           "correct": true
+        },
+        {
+          "ts": 1796277976669,
+          "correct": true
+        },
+        {
+          "ts": 1796277976678,
+          "correct": true
+        },
+        {
+          "ts": 1796277976679,
+          "correct": true
+        },
+        {
+          "ts": 1796277976686,
+          "correct": false
+        },
+        {
+          "ts": 1796277976687,
+          "correct": false
         }
       ],
-      "lastAttemptTs": 1793959965149
+      "lastAttemptTs": 1796277976687
     },
     "Text Structure and Purpose": {
-      "correct": 47,
-      "total": 51,
+      "correct": 49,
+      "total": 55,
       "recent": [
-        {
-          "ts": 1789394428583,
-          "correct": true
-        },
-        {
-          "ts": 1789913625300,
-          "correct": true
-        },
         {
           "ts": 1789980864104,
           "correct": true
@@ -3612,30 +3736,22 @@
         {
           "ts": 1793959965150,
           "correct": true
+        },
+        {
+          "ts": 1796277976679,
+          "correct": false
+        },
+        {
+          "ts": 1796277976687,
+          "correct": false
         }
       ],
-      "lastAttemptTs": 1793959965150
+      "lastAttemptTs": 1796277976687
     },
     "Central Ideas and Details": {
-      "correct": 66,
-      "total": 74,
+      "correct": 70,
+      "total": 79,
       "recent": [
-        {
-          "ts": 1789987186158,
-          "correct": true
-        },
-        {
-          "ts": 1789987186159,
-          "correct": true
-        },
-        {
-          "ts": 1793694645941,
-          "correct": true
-        },
-        {
-          "ts": 1793694645942,
-          "correct": true
-        },
         {
           "ts": 1793694645943,
           "correct": false
@@ -3667,22 +3783,30 @@
         {
           "ts": 1793959965151,
           "correct": true
+        },
+        {
+          "ts": 1796277976679,
+          "correct": true
+        },
+        {
+          "ts": 1796277976680,
+          "correct": true
+        },
+        {
+          "ts": 1796277976681,
+          "correct": true
+        },
+        {
+          "ts": 1796277976687,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1793959965151
+      "lastAttemptTs": 1796277976687
     },
     "Command of Evidence (Quantitative)": {
-      "correct": 40,
-      "total": 47,
+      "correct": 42,
+      "total": 50,
       "recent": [
-        {
-          "ts": 1789913625300,
-          "correct": true
-        },
-        {
-          "ts": 1789913625302,
-          "correct": true
-        },
         {
           "ts": 1789981232235,
           "correct": true
@@ -3722,22 +3846,22 @@
         {
           "ts": 1793959965151,
           "correct": true
+        },
+        {
+          "ts": 1796277976682,
+          "correct": true
+        },
+        {
+          "ts": 1796277976688,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1793959965151
+      "lastAttemptTs": 1796277976688
     },
     "Command of Evidence (Textual)": {
-      "correct": 41,
-      "total": 44,
+      "correct": 44,
+      "total": 48,
       "recent": [
-        {
-          "ts": 1789980691892,
-          "correct": true
-        },
-        {
-          "ts": 1789987186151,
-          "correct": true
-        },
         {
           "ts": 1789987186152,
           "correct": true
@@ -3777,26 +3901,22 @@
         {
           "ts": 1793959965152,
           "correct": true
+        },
+        {
+          "ts": 1796277976683,
+          "correct": true
+        },
+        {
+          "ts": 1796277976688,
+          "correct": false
         }
       ],
-      "lastAttemptTs": 1793959965152
+      "lastAttemptTs": 1796277976688
     },
     "Inferences": {
-      "correct": 42,
-      "total": 50,
+      "correct": 43,
+      "total": 54,
       "recent": [
-        {
-          "ts": 1789913625302,
-          "correct": true
-        },
-        {
-          "ts": 1789981377246,
-          "correct": true
-        },
-        {
-          "ts": 1789987186152,
-          "correct": true
-        },
         {
           "ts": 1789987186160,
           "correct": false
@@ -3832,22 +3952,26 @@
         {
           "ts": 1793959965152,
           "correct": true
+        },
+        {
+          "ts": 1796277976683,
+          "correct": false
+        },
+        {
+          "ts": 1796277976688,
+          "correct": true
+        },
+        {
+          "ts": 1796277976689,
+          "correct": false
         }
       ],
-      "lastAttemptTs": 1793959965152
+      "lastAttemptTs": 1796277976689
     },
     "Boundaries": {
-      "correct": 39,
-      "total": 40,
+      "correct": 45,
+      "total": 46,
       "recent": [
-        {
-          "ts": 1789379161398,
-          "correct": true
-        },
-        {
-          "ts": 1789394428579,
-          "correct": true
-        },
         {
           "ts": 1789394428580,
           "correct": true
@@ -3887,26 +4011,22 @@
         {
           "ts": 1793959965152,
           "correct": true
+        },
+        {
+          "ts": 1796277976684,
+          "correct": true
+        },
+        {
+          "ts": 1796277976689,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1793959965152
+      "lastAttemptTs": 1796277976689
     },
     "Form, Structure, and Sense": {
-      "correct": 29,
-      "total": 29,
+      "correct": 35,
+      "total": 35,
       "recent": [
-        {
-          "ts": 1789044867820,
-          "correct": true
-        },
-        {
-          "ts": 1789379161386,
-          "correct": true
-        },
-        {
-          "ts": 1789394428580,
-          "correct": true
-        },
         {
           "ts": 1789394428585,
           "correct": true
@@ -3942,22 +4062,26 @@
         {
           "ts": 1793959965153,
           "correct": true
+        },
+        {
+          "ts": 1796277976684,
+          "correct": true
+        },
+        {
+          "ts": 1796277976689,
+          "correct": true
+        },
+        {
+          "ts": 1796277976690,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1793959965153
+      "lastAttemptTs": 1796277976690
     },
     "Transitions": {
-      "correct": 207,
-      "total": 236,
+      "correct": 214,
+      "total": 243,
       "recent": [
-        {
-          "ts": 1789987186162,
-          "correct": true
-        },
-        {
-          "ts": 1793694645947,
-          "correct": true
-        },
         {
           "ts": 1793694645948,
           "correct": false
@@ -3997,30 +4121,22 @@
         {
           "ts": 1793959965153,
           "correct": true
+        },
+        {
+          "ts": 1796277976685,
+          "correct": true
+        },
+        {
+          "ts": 1796277976690,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1793959965153
+      "lastAttemptTs": 1796277976690
     },
     "Rhetorical Synthesis": {
-      "correct": 155,
-      "total": 171,
+      "correct": 160,
+      "total": 177,
       "recent": [
-        {
-          "ts": 1789987186156,
-          "correct": true
-        },
-        {
-          "ts": 1789987186157,
-          "correct": true
-        },
-        {
-          "ts": 1789987186162,
-          "correct": true
-        },
-        {
-          "ts": 1793694645949,
-          "correct": true
-        },
         {
           "ts": 1793694645950,
           "correct": true
@@ -4052,9 +4168,25 @@
         {
           "ts": 1793959965154,
           "correct": true
+        },
+        {
+          "ts": 1796277976685,
+          "correct": true
+        },
+        {
+          "ts": 1796277976686,
+          "correct": true
+        },
+        {
+          "ts": 1796277976690,
+          "correct": true
+        },
+        {
+          "ts": 1796277976691,
+          "correct": false
         }
       ],
-      "lastAttemptTs": 1793959965154
+      "lastAttemptTs": 1796277976691
     },
     "Linear functions": {
       "correct": 19,
@@ -6181,13 +6313,14 @@
       "categoryMs": {}
     },
     "2026-12-03": {
-      "totalMs": 4010003,
+      "totalMs": 4190002,
       "viewMs": {
-        "mock": 4010003
+        "mock": 4185110,
+        "test": 4892
       },
       "categoryMs": {
-        "Vocab": 474998,
-        "Notes": 255004,
+        "Vocab": 494992,
+        "Notes": 270002,
         "Transitions": 209997,
         "Grammar": 445000,
         "Inferences": 850004,
@@ -7699,5 +7832,5 @@
       }
     ]
   },
-  "clientUpdatedAt": 1796277960413
+  "clientUpdatedAt": 1796278140412
 }
