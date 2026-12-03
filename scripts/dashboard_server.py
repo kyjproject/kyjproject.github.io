@@ -53,7 +53,7 @@ import question_files  # noqa: E402
 WRITE_LOCK = threading.Lock()
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PORT = 8770
+PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8770
 
 TITLES_PATH = os.path.join(ROOT, "db", "user_titles.json")
 JUMPSCARE_PATH = os.path.join(ROOT, "db", "jumpscare_config.json")

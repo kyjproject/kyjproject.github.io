@@ -2623,6 +2623,40 @@
   .qnav-tile.marked { box-shadow: 0 0 0 2px var(--accent) inset; }
   .qnav-tile .flag-dot { position: absolute; top: -7px; right: -7px; font-size: 11px; }
 
+  .mock-retake-row { margin-left: 24px; }
+  .mh-practice { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); }
+  .ms-wrap { margin: 0 0 18px; }
+  .ms-wrap > .btn { display: block; margin: 0 auto 10px; }
+  #mockStatsPanel[hidden] { display: none; }
+  #mockStatsPanel h4 { margin: 18px 0 4px; font-size: 13px; }
+  .ms-sub, .ms-readout { margin: 0 0 8px; font-size: 11.5px; color: var(--ink-faint); }
+  .ms-readout { min-height: 17px; margin-top: 4px; }
+  .ms-tiles { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+  .ms-tile { flex: 1 1 130px; padding: 10px 12px; border: 1px solid var(--rule-soft); border-radius: 8px; }
+  .ms-tile span { display: block; font-size: 11px; color: var(--ink-faint); }
+  .ms-tile strong { font-size: 20px; }
+  .ms-scroll { overflow-x: auto; }
+  .ms-chart { position: relative; display: flex; gap: 2px; min-width: max-content; }
+  .ms-col { flex: 1 0 18px; max-width: 28px; display: flex; flex-direction: column; align-items: center; padding: 0; border: 0; background: none; color: var(--ink-faint); font: 10px var(--mono); cursor: pointer; }
+  .ms-col:hover, .ms-col:focus-visible { background: var(--rule-soft); }
+  .ms-plot { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 120px; border-bottom: 1px solid var(--rule); }
+  .ms-bar { width: 70%; min-height: 2px; border-radius: 4px 4px 0 0; }
+  .ms-glyph, .ms-num { height: 15px; line-height: 15px; }
+  .ms-correct, .swatch.ms-correct { background: var(--correct); }
+  .ms-incorrect, .swatch.ms-incorrect { background: var(--incorrect); }
+  .ms-unanswered, .swatch.ms-unanswered { background: var(--ink-faint); }
+  .ms-pace { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--ink-soft); pointer-events: none; }
+  .ms-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .ms-table th, .ms-table td { padding: 4px 6px; text-align: left; font-weight: 400; white-space: nowrap; }
+  .ms-table thead th { font-size: 11px; color: var(--ink-faint); }
+  .ms-expand { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  .ms-detail th { padding-left: 20px; color: var(--ink-soft); }
+  .ms-track-cell { width: 40%; min-width: 80px; }
+  .ms-track { display: block; height: 8px; border-radius: 4px; background: var(--rule-soft); }
+  .ms-track span { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
+  .mh-ready { color: var(--easy); }
+  .mh-retake-btn { font-size: 11.5px; padding: 4px 10px; white-space: nowrap; }
+
   /* ---------- Mock Exam tab ---------- */
   .mock-topbar {
     display: flex;
@@ -8316,6 +8350,13 @@
   // Guide tab used to carry its own hand-written copy of this; now it just
   // links here instead, so there's a single place to add a new entry.
   const CHANGELOG = [
+    { version: 'v3.0', date: 'Dec 3', title: 'Mock retakes', lede: 'Take any past mock again as pure practice.', items: [
+      { name: 'Retake a past mock', desc: 'Press ↻ Retake on any mock in your history to run the same questions in the same order. Retakes are listed under the first attempt (2nd, 3rd, …) with a comparison of what you fixed, missed again, or newly missed. They never change your score trend, XP, best score or skill stats.' },
+      { name: 'Improvement score and memory check', desc: 'A retake shows what share of your first-attempt misses you now get right, and your first and new answer for each question. History suggests waiting two weeks between sittings and labels retakes taken sooner.' },
+      { name: 'Stubborn questions', desc: 'A question you miss that you also missed in an earlier mock or retake is listed on the results and added to To review.' },
+      { name: 'Detailed stats (optional)', desc: 'Show detailed stats on a mock\u2019s results for time-per-question charts against an even pace, average time on right and wrong answers, and accuracy by difficulty and category. It stays hidden until you open it, and remembers your choice.' },
+      { name: 'Time spent and answer changes', desc: 'New mocks and retakes record time per question and every answer you picked: time per module, your three slowest questions, and how often changing an answer helped or hurt. Mocks taken before this update have no timing.' },
+    ] },
     { version: 'v2.12', date: 'Dec 3', title: 'Pause and resume for Mock Exam and Test', lede: 'If you have to step away partway through a mock exam or test, you can now pause it and finish later. A paused attempt is marked as such, so please pause only when you really have to.', items: [
       { name: 'Pause and resume', desc: 'A Pause button sits next to Exit in Mock Exam and Test, including the Bluebook-style interface and the break between mock modules. Resume from the setup screen with your answers, review marks, place and remaining time intact. You can keep several paused at once. They are saved in this browser only and do not sync to other devices.' },
       { name: 'Paused attempts are marked', desc: 'Results show that the attempt was not taken in one sitting, with where each pause happened and how long it lasted, and history rows show how many times it was paused.' },
@@ -9101,6 +9142,7 @@
   }
   pollLocalChangeWatcher();
   setInterval(pollLocalChangeWatcher, 5000);
+  setInterval(mockTrackTick, 250);
 
   // What actually gets hashed/sent for a cloud save — buildBackupPayload()
   // plus the local-change timestamp above, kept as a separate wrapper (not
@@ -14446,6 +14488,301 @@
     }
   }
 
+  // Retakes are pure practice, so they live in their own list. Everything that
+  // measures you (score trend, XP, best score, skill stats, analysis) reads
+  // mockState.history only, and so never sees them. Each record is shaped like
+  // a custom mock attempt, plus retakeOf: <original attempt id>.
+  const MOCK_RETAKES_KEY = 'sat_qbank_mock_retakes_v1';
+  const MOCK_RETAKES_LIMIT = 100;
+
+  function loadMockRetakes() {
+    try {
+      const list = JSON.parse(localStorage.getItem(MOCK_RETAKES_KEY));
+      return Array.isArray(list) ? list : [];
+    } catch (e) {
+      return [];
+    }
+  }
+  function saveMockRetakes() {
+    try {
+      localStorage.setItem(MOCK_RETAKES_KEY, JSON.stringify(mockState.retakes));
+    } catch (e) {
+      // storage unavailable/full — retakes still live in memory for this session
+    }
+  }
+  function findMockAttempt(id) {
+    return mockState.history.find(a => a.id === id) || mockState.retakes.find(a => a.id === id);
+  }
+  // Older saves used module1Ids/module2Ids; custom ones already have sections.
+  function mockAttemptSections(attempt) {
+    if (attempt.sections) return attempt.sections;
+    const subject = attempt.subject || 'rw';
+    return [{ subject, module: 1, ids: attempt.module1Ids || [] }, { subject, module: 2, ids: attempt.module2Ids || [] }]
+      .filter(s => s.ids.length);
+  }
+  function startMockRetake(originalId) {
+    const original = mockState.history.find(a => a.id === originalId);
+    if (!original) return;
+    const sections = mockAttemptSections(original).map(s => ({ subject: s.subject, module: s.module, ids: [...s.ids] }));
+    if (!sections.length || sections.some(s => s.ids.some(id => !ALL_QUESTIONS.some(q => q.id === id)))) {
+      alert("Some questions in this mock are no longer in the question bank, so it can't be retaken.");
+      return;
+    }
+    mockClearTimer();
+    qtimerClear(mockState.qtimer);
+    const routed = { ...(original.routedHarderForSubject || {}) };
+    if (!original.sections && typeof original.routedHarder === 'boolean') routed[original.subject || 'rw'] = original.routedHarder;
+    Object.assign(mockState, {
+      retake: { of: originalId, sections },
+      queue: sections.map(s => MOCK_CUSTOM_MODULE_OPTIONS.find(o => o.subject === s.subject && o.module === s.module)),
+      queueResults: [], queuePos: 0, routedHarderForSubject: routed, answers: {}, marked: new Set(),
+      times: {}, trail: {}, pauses: [], shortfallNote: null, navOpen: false, viewingAttemptId: null,
+    });
+    window.scrollTo(0, 0);
+    startCurrentQueueItem();
+  }
+  function confirmMockRetake(originalId) {
+    if (document.querySelector('.bb-confirm-overlay')) return;
+    const original = mockState.history.find(a => a.id === originalId);
+    const fresh = original && daysBetween(lastSatAt(original), Date.now()) < MOCK_RETAKE_WAIT_DAYS
+      ? `You took this less than ${MOCK_RETAKE_WAIT_DAYS} days ago, so you may remember answers. ` : '';
+    bbConfirm(fresh + "Retake this mock as practice? You'll get the same questions in the same order, and the timer starts right away. It won't change your score trend, XP or skill stats; questions you miss again go to To review.",
+      () => startMockRetake(originalId));
+  }
+
+  // ---------- Mock insights: time spent, answer changes, repeat misses ----------
+  // Sampled a few times a second rather than hooked into every click, so the
+  // regular and Bluebook interfaces are covered by the same few lines. Nothing
+  // is counted on the break screen, Bluebook's directions or review page, or
+  // while paused.
+  let mockTickAt = Date.now();
+  function mockTrackTick() {
+    const now = Date.now();
+    const elapsed = (now - mockTickAt) / 1000;
+    mockTickAt = now;
+    if (mockState.phase !== 'customItem' || (bbState.active && bbState.phase !== 'quiz')) return;
+    const q = mockState.module1Questions[bbState.active ? bbState.index : mockState.index];
+    if (!q) return;
+    mockState.times[q.id] = (mockState.times[q.id] || 0) + elapsed;
+    const answer = mockState.answers[q.id];
+    const trail = mockState.trail[q.id] || [];
+    if (answer && trail[trail.length - 1] !== answer) mockState.trail[q.id] = [...trail, answer];
+  }
+
+  const MOCK_RETAKE_WAIT_DAYS = 14; // sooner than this, you're likely remembering answers
+  const daysBetween = (from, to) => Math.floor((new Date(to) - new Date(from)) / 86400000);
+  function lastSatAt(original) {
+    return mockState.retakes.filter(r => r.retakeOf === original.id)
+      .reduce((latest, r) => r.completedAt > latest ? r.completedAt : latest, original.completedAt);
+  }
+  function memoryCheckHtml(original) {
+    const last = lastSatAt(original);
+    if (daysBetween(last, Date.now()) >= MOCK_RETAKE_WAIT_DAYS) return '<span class="mh-ready">✓ Good time to retake</span>';
+    const ready = new Date(new Date(last).getTime() + MOCK_RETAKE_WAIT_DAYS * 86400000);
+    return `Answers may still be fresh · best from ${ready.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`;
+  }
+
+  const mockQuestionIds = a => mockAttemptSections(a).flatMap(s => s.ids);
+  // Wrong this time and wrong in an earlier mock or retake too. A question left
+  // blank both times was never really tried, so it doesn't count.
+  function stubbornQuestionIds(attempt) {
+    const earlier = [...mockState.history, ...mockState.retakes].filter(a => a.id !== attempt.id);
+    return mockQuestionIds(attempt).filter(id => {
+      const q = ALL_QUESTIONS.find(x => x.id === id);
+      const now = attempt.answers[id];
+      if (!q || now === q.correct_answer) return false;
+      return earlier.some(a => mockQuestionIds(a).includes(id) && a.answers[id] !== q.correct_answer && (now || a.answers[id]));
+    });
+  }
+
+  const sumTimes = (times, ids) => ids.reduce((total, id) => total + (times[id] || 0), 0);
+
+  function mockTimeAndChangesHtml(data) {
+    const questions = data.sections.flatMap(s => s.questions);
+    const times = data.times;
+    if (!times || !Object.keys(times).length) return '';
+    const total = sumTimes(times, questions.map(q => q.id));
+    const modules = data.sections.map(s => `<div>${MOCK_CUSTOM_MODULE_LABELS[s.subject]} Module ${s.module}: <strong>${formatMockTime(sumTimes(times, s.questions.map(q => q.id)))}</strong></div>`).join('');
+    const slowest = questions.map(q => ({ q, t: times[q.id] || 0 })).sort((a, b) => b.t - a.t).slice(0, 3)
+      .map(({ q, t }) => `<button type="button" class="chip" data-scroll-to="mock-review-${q.id}">${escapeHtml(q.shortId)} · ${formatMockTime(t)} ${data.answers[q.id] === q.correct_answer ? '✓' : '✗'}</button>`).join(' ');
+    let gained = 0, lost = 0, other = 0;
+    questions.forEach(q => {
+      const trail = data.trail[q.id] || [];
+      if (trail.length < 2) return;
+      const first = trail[0] === q.correct_answer;
+      const final = data.answers[q.id] === q.correct_answer;
+      if (!first && final) gained++; else if (first && !final) lost++; else other++;
+    });
+    return `<div class="mock-routing-note"><strong>⏱ ${formatMockTime(total)}</strong> on questions · ${formatMockTime(total / (questions.length || 1))} average
+      ${modules}
+      <div style="margin-top:6px;">Slowest: ${slowest}</div>
+      <div style="margin-top:6px;">Changed answers: ${gained + lost + other ? `<strong>${gained}</strong> wrong → right · <strong>${lost}</strong> right → wrong · ${other} other` : 'none'}</div></div>`;
+  }
+
+  function mockStubbornHtml(data) {
+    const ids = data.stubborn || [];
+    if (!ids.length) return '';
+    const chips = data.sections.flatMap(s => s.questions).filter(q => ids.includes(q.id))
+      .map(q => `<button type="button" class="chip" data-scroll-to="mock-review-${q.id}">${escapeHtml(q.shortId)}</button>`).join(' ');
+    return `<div class="mock-routing-note"><strong>🔁 ${ids.length} stubborn question${ids.length === 1 ? '' : 's'}</strong> — missed before and again now, so added to <strong>To review</strong>.<div style="margin-top:6px;">${chips}</div></div>`;
+  }
+
+  // ---------- Detailed stats: optional charts on a mock's results ----------
+  const MOCK_STATS_OPEN_KEY = 'sat_qbank_mock_stats_open_v1';
+  function mockStatsOpen() {
+    try { return localStorage.getItem(MOCK_STATS_OPEN_KEY) === '1'; } catch (e) { return false; }
+  }
+  const OUTCOMES = { correct: ['✓', 'Correct'], incorrect: ['✗', 'Incorrect'], unanswered: ['–', 'Blank'] };
+  const outcomeOf = (q, answers) => !answers[q.id] ? 'unanswered' : answers[q.id] === q.correct_answer ? 'correct' : 'incorrect';
+
+  // One column per question: height is time, color and glyph are the outcome.
+  function mockTimeChartHtml(sec, data) {
+    const times = sec.questions.map(q => data.times[q.id] || 0);
+    const pace = sec.subject === 'math' ? MATH_MOCK_MODULE_SECONDS / MATH_MODULE_LEN : MOCK_MODULE_SECONDS / MOCK_MODULE_LEN;
+    const max = Math.max(pace * 1.25, ...times);
+    const cols = sec.questions.map((q, i) => {
+      const outcome = outcomeOf(q, data.answers);
+      const tip = `Q${i + 1} · ${formatMockTime(times[i])} · ${OUTCOMES[outcome][1]} · ${q.difficulty_label || 'Unrated'} · ${q.skill}`;
+      return `<button type="button" class="ms-col" data-scroll-to="mock-review-${q.id}" data-tip="${escapeHtml(tip)}" title="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)}">
+        <span class="ms-plot"><span class="ms-bar ms-${outcome}" style="height:${(times[i] / max) * 100}%"></span></span>
+        <span class="ms-glyph">${OUTCOMES[outcome][0]}</span><span class="ms-num">${i + 1}</span></button>`;
+    }).join('');
+    const over = times.filter(t => t > pace).length;
+    return `
+      <h4>${MOCK_CUSTOM_MODULE_LABELS[sec.subject]} Module ${sec.module} · time per question</h4>
+      <p class="ms-sub">Dashed line: even pace, ${formatMockTime(pace)} per question. ${over} over it. Tallest bar: ${formatMockTime(Math.max(...times))}.</p>
+      <div class="ms-scroll"><div class="ms-chart">${cols}<span class="ms-pace" style="bottom:calc(30px + ${(pace / max) * 120}px)"></span></div></div>
+      <p class="ms-readout" aria-live="polite">Hover or focus a bar for details; click it to open that question below.</p>`;
+  }
+
+  // Accuracy as a bar, with count and average time written beside it.
+  // `detail` = { group, keyFn, order, label }: that one row can be opened to
+  // show its questions broken down further.
+  function mockGroupRowsHtml(title, questions, data, keyFn, order, detail) {
+    const groups = new Map((order || []).map(k => [k, []]));
+    questions.forEach(q => {
+      const k = keyFn(q);
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(q);
+    });
+    const row = (name, qs, attrs, nameHtml) => {
+      const right = qs.filter(q => data.answers[q.id] === q.correct_answer).length;
+      const pct = Math.round((right / qs.length) * 100);
+      const timed = qs.filter(q => data.times[q.id] !== undefined);
+      return `<tr ${attrs || ''}><th scope="row">${nameHtml || escapeHtml(name)}</th>
+        <td class="ms-track-cell"><span class="ms-track"><span style="width:${pct}%"></span></span></td>
+        <td>${pct}%</td><td>${right}/${qs.length}</td>
+        <td>${timed.length ? formatMockTime(sumTimes(data.times, timed.map(q => q.id)) / timed.length) : '—'}</td></tr>`;
+    };
+    const rows = [...groups].filter(([, qs]) => qs.length).map(([name, qs]) => {
+      if (!detail || name !== detail.group) return row(name, qs);
+      const toggle = `<button type="button" class="ms-expand" aria-expanded="false">▸ ${escapeHtml(name)}</button>`;
+      const children = detail.order.map(key => [key, qs.filter(q => detail.keyFn(q) === key)])
+        .filter(([, sub]) => sub.length)
+        .map(([key, sub]) => row(detail.label(key), sub, 'class="ms-detail" hidden')).join('');
+      return row(name, qs, '', toggle) + children;
+    }).join('');
+    return `<h4>${title}</h4><div class="ms-scroll"><table class="ms-table">
+      <thead><tr><th></th><th>Accuracy</th><th></th><th>Right</th><th>Avg time</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+
+  const READING_CATEGORIES = ['Main Idea', 'Functions', 'Cross-Text', 'Textual Evidence', 'Quantitative Evidence', 'Inferences'];
+  const mockCategoryGroup = category => READING_CATEGORIES.includes(category) ? 'Reading' : category;
+
+  function mockDetailedStatsHtml(data) {
+    const questions = data.sections.flatMap(s => s.questions);
+    const timed = Object.keys(data.times || {}).length > 0;
+    data = { ...data, times: data.times || {}, trail: data.trail || {} };
+    const average = outcome => {
+      const ids = questions.filter(q => outcomeOf(q, data.answers) === outcome && data.times[q.id] !== undefined).map(q => q.id);
+      return ids.length ? formatMockTime(sumTimes(data.times, ids) / ids.length) : '—';
+    };
+    const tile = (label, value) => `<div class="ms-tile"><span>${label}</span><strong>${value}</strong></div>`;
+    const open = mockStatsOpen();
+    const timeCharts = timed ? `
+      <div class="ms-tiles">${tile('Avg on correct', average('correct'))}${tile('Avg on incorrect', average('incorrect'))}${tile('Left blank', questions.filter(q => !data.answers[q.id]).length)}</div>
+      ${mockTimeAndChangesHtml(data)}
+      <div class="mock-tile-legend">${Object.entries(OUTCOMES).map(([k, [glyph, label]]) => `<span><span class="swatch ms-${k}"></span>${glyph} ${label}</span>`).join('')}</div>
+      ${data.sections.map(sec => mockTimeChartHtml(sec, data)).join('')}`
+      : '<p class="ms-sub">This mock has no timing data (it was taken before timing was recorded). Accuracy is shown below.</p>';
+    return `
+      <div class="ms-wrap">
+        <button type="button" class="btn" id="mockStatsToggle" aria-expanded="${open}" aria-controls="mockStatsPanel">📊 ${open ? 'Hide' : 'Show'} detailed stats</button>
+        <div class="config-card" id="mockStatsPanel" ${open ? '' : 'hidden'}>
+          ${timeCharts}
+          ${mockGroupRowsHtml('By difficulty', questions, data, q => q.difficulty_label || 'Unrated', ['Easy', 'Medium', 'Hard'])}
+          ${mockGroupRowsHtml('By category', questions, data, q => mockCategoryGroup(q.category), ['Vocab', 'Reading', 'Transitions', 'Grammar', 'Notes'],
+            { group: 'Reading', keyFn: q => q.category, order: READING_CATEGORIES, label: category => `Reading - ${category}` })}
+        </div>
+      </div>`;
+  }
+
+  function wireMockDetailedStats(shell) {
+    const toggle = shell.querySelector('#mockStatsToggle');
+    if (!toggle) return;
+    const panel = shell.querySelector('#mockStatsPanel');
+    // shown/hidden in place, so edits on the score card above aren't redrawn
+    toggle.addEventListener('click', () => {
+      panel.hidden = !panel.hidden;
+      toggle.setAttribute('aria-expanded', String(!panel.hidden));
+      toggle.textContent = `📊 ${panel.hidden ? 'Show' : 'Hide'} detailed stats`;
+      try { localStorage.setItem(MOCK_STATS_OPEN_KEY, panel.hidden ? '0' : '1'); } catch (e) { /* best-effort */ }
+    });
+    panel.querySelector('.ms-expand')?.addEventListener('click', e => {
+      const btn = e.currentTarget;
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = `${open ? '▾' : '▸'} Reading`;
+      panel.querySelectorAll('.ms-detail').forEach(tr => { tr.hidden = !open; });
+    });
+    panel.querySelectorAll('.ms-col').forEach(col => {
+      const show = () => { col.closest('.ms-scroll').nextElementSibling.textContent = col.dataset.tip; };
+      col.addEventListener('mouseenter', show);
+      col.addEventListener('focus', show);
+    });
+  }
+
+  // The per-question line under "Your answer" in Review.
+  function mockQuestionInsightHtml(q, data) {
+    const original = data.retakeOf && mockState.history.find(a => a.id === data.retakeOf);
+    const bits = [];
+    if (data.times && data.times[q.id] !== undefined) {
+      const before = original && original.times && original.times[q.id];
+      bits.push(`⏱ ${formatMockTime(data.times[q.id])}${before !== undefined && before !== null ? ` (first attempt ${formatMockTime(before)})` : ''}`);
+    }
+    const trail = (data.trail && data.trail[q.id]) || [];
+    if (trail.length > 1) bits.push(`Changed answer: ${trail.map(escapeHtml).join(' → ')}`);
+    if (original) bits.push(`First attempt you picked ${escapeHtml(original.answers[q.id] || '—')}, now ${escapeHtml(data.answers[q.id] || '—')}`);
+    if ((data.stubborn || []).includes(q.id)) bits.push('🔁 Stubborn');
+    return bits.length ? `<div style="font-size:12px; color:var(--ink-faint); margin-top:2px;">${bits.join(' &middot; ')}</div>` : '';
+  }
+
+  // First attempt vs this retake, question by question.
+  function mockRetakeNoteHtml(data) {
+    if (!data.retakeOf) return '';
+    const original = mockState.history.find(a => a.id === data.retakeOf);
+    const head = '<strong>↻ Practice retake</strong> — not counted in your score trend, XP or skill stats.';
+    if (!original) return `<div class="mock-routing-note">${head} The first attempt has since been removed.</div>`;
+    let first = 0, now = 0, fixed = 0, still = 0, slipped = 0, total = 0;
+    const gap = data.daysSinceLast;
+    data.sections.flatMap(s => s.questions).forEach(q => {
+      const was = original.answers[q.id] === q.correct_answer;
+      const is = data.answers[q.id] === q.correct_answer;
+      total++;
+      if (was) first++;
+      if (is) now++;
+      if (!was && is) fixed++;
+      if (!was && !is) still++;
+      if (was && !is) slipped++;
+    });
+    return `<div class="mock-routing-note">${head}
+      <div>First attempt <strong>${first}/${total}</strong> → this retake <strong>${now}/${total}</strong></div>
+      <div>Improvement score: <strong>${total - first ? `${Math.round((fixed / (total - first)) * 100)}%` : '—'}</strong> ${total - first ? `(fixed ${fixed} of your ${total - first} first-attempt misses)` : '(nothing was missed the first time)'}</div>
+      <div>${still} missed both times · ${slipped} newly missed</div>
+      ${gap !== null && gap < MOCK_RETAKE_WAIT_DAYS ? `<div><strong>Memory check:</strong> taken ${gap < 1 ? 'less than a day' : `${gap} day${gap === 1 ? '' : 's'}`} after your last sitting — answers may have been fresh.</div>` : ''}
+      <div style="color:var(--ink-faint);">You've seen these questions before, so expect this to read higher than a fresh mock would.</div></div>`;
+  }
+
   // TEST_HISTORY_KEY/TEST_HISTORY_LIMIT/loadTestHistory now live above,
   // near testState (which calls loadTestHistory() at construction time).
   function saveTestHistory() {
@@ -14569,6 +14906,10 @@
     module1Pct: null,
     routedHarder: null,
     history: loadMockHistory(), // past completed exams, most recent first
+    retakes: loadMockRetakes(), // practice retakes of those, see MOCK_RETAKES_KEY
+    retake: null, // {of, sections} while the current run is a retake
+    times: {}, // qid -> seconds on screen, see mockTrackTick
+    trail: {}, // qid -> each answer picked, in order
     viewingAttemptId: null, // history record id being viewed read-only (phase 'historyResults')
     lastAttemptId: null, // id of the attempt just saved by saveCustomMockAttempt, for the live (non-history) results screen
 
@@ -14878,6 +15219,9 @@
     qtimerClear(mockState.qtimer);
     mockState.queue = MOCK_CUSTOM_MODULE_OPTIONS.filter(o => mockState.customModules.has(o.key));
     if (!mockState.queue.length) return;
+    mockState.retake = null;
+    mockState.times = {};
+    mockState.trail = {};
     mockState.pauses = [];
     mockState.queueResults = [];
     mockState.queuePos = 0;
@@ -14890,7 +15234,8 @@
     const item = mockState.queue[mockState.queuePos];
     const isPairedM2 = isPairedM2QueueItem(mockState.queuePos);
     let slot;
-    if (item.module === 1) slot = 'm1';
+    if (mockState.retake) slot = null; // set questions, original routing — nothing to pick
+    else if (item.module === 1) slot = 'm1';
     else if (isPairedM2) slot = mockState.routedHarderForSubject[item.subject] ? 'm2harder' : 'm2easier';
     else {
       // A lone (unpaired) Module 2 draws from whichever pool you picked at
@@ -14910,7 +15255,9 @@
     // one.
     const excludeIds = isPairedM2 ? mockState.queueResults[mockState.queueResults.length - 1].ids : [];
     mockState.index = 0;
-    mockState.module1Questions = buildQueueItemQuestions(item, slot, excludeIds);
+    mockState.module1Questions = mockState.retake
+      ? mockState.retake.sections[mockState.queuePos].ids.map(id => ALL_QUESTIONS.find(q => q.id === id))
+      : buildQueueItemQuestions(item, slot, excludeIds);
     mockState.timeLeft = item.subject === 'math' ? MATH_MOCK_MODULE_SECONDS : MOCK_MODULE_SECONDS;
     mockState.phase = 'customItem';
     renderMock();
@@ -14926,6 +15273,7 @@
     }
   }
   function submitCurrentQueueItem() {
+    mockTrackTick(); // catch an answer picked just before submitting
     mockClearTimer();
     qtimerClear(mockState.qtimer);
     if (bbState.active) bbDeactivate();
@@ -14934,7 +15282,7 @@
     mockState.queueResults.push({ subject: item.subject, module: item.module, ids: mockState.module1Questions.map(q => q.id) });
     // If the NEXT item is this subject's paired M2, its routing depends on
     // the M1 accuracy we just scored — compute it now, before that item builds.
-    if (item.module === 1 && isPairedM2QueueItem(mockState.queuePos + 1)) {
+    if (!mockState.retake && item.module === 1 && isPairedM2QueueItem(mockState.queuePos + 1)) {
       mockState.routedHarderForSubject[item.subject] = score.pct >= mockState.passThreshold;
     }
     if (mockState.queuePos + 1 < mockState.queue.length) {
@@ -14949,7 +15297,7 @@
   }
 
   function viewMockAttempt(id) {
-    const attempt = mockState.history.find(a => a.id === id);
+    const attempt = findMockAttempt(id);
     if (!attempt) return;
     mockClearTimer();
     mockState.viewingAttemptId = id;
@@ -14965,7 +15313,7 @@
   const MOCK_PAUSED_KEY = 'sat_qbank_mock_paused_v1';
   // Settings a not-yet-built module still reads (see buildQueueItemQuestions).
   const MOCK_PAUSE_CONFIG_FIELDS = ['fixed', 'blueprint', 'mathBlueprint', 'weightConfig', 'module2Pool', 'module2PoolMath', 'passThreshold', 'useBluebook'];
-  const MOCK_PAUSE_RUN_FIELDS = ['queue', 'queueResults', 'queuePos', 'routedHarderForSubject', 'answers', 'index', 'timeLeft', 'shortfallNote', 'pauses'];
+  const MOCK_PAUSE_RUN_FIELDS = ['queue', 'queueResults', 'queuePos', 'routedHarderForSubject', 'answers', 'index', 'timeLeft', 'shortfallNote', 'pauses', 'retake', 'times', 'trail'];
 
   // Any number of mocks can be paused at once, newest first.
   function loadPausedMocks() {
@@ -15015,6 +15363,7 @@
   }
 
   function pauseMockExam() {
+    mockTrackTick();
     const inKiosk = bbState.active;
     const onBreak = mockState.phase === 'break';
     const item = mockState.queue[mockState.queuePos];
@@ -15065,6 +15414,7 @@
     }
     mockClearTimer();
     qtimerClear(mockState.qtimer);
+    Object.assign(mockState, { retake: null, times: {}, trail: {} }); // mocks paused before v3.0 have none of these
     Object.assign(mockState, saved.config, saved.run);
     mockState.customModules = new Set(saved.customModules);
     mockState.statuses = new Set(saved.statuses);
@@ -15113,7 +15463,7 @@
       return `
         <div class="mock-history-row" style="cursor:default;">
           <div class="mh-main">
-            <div class="mh-title">${escapeHtml(saved.config.fixed ? saved.config.fixed.name : modules)}</div>
+            <div class="mh-title">${saved.run.retake ? '↻ Retake · ' : ''}${escapeHtml(saved.config.fixed && !saved.run.retake ? saved.config.fixed.name : modules)}</div>
             <div class="mh-date">Paused at ${escapeHtml(saved.where)}${saved.onBreak ? '' : ` &middot; ${formatMockTime(saved.run.timeLeft)} left in the module`} &middot; ${escapeHtml(formatAttemptDate(saved.pausedAt))}</div>
           </div>
           <button type="button" class="btn btn-accent" data-resume-mock="${saved.id}">Resume</button>
@@ -15226,6 +15576,11 @@
   // Mock Test" numbering, and vice versa).
   const MOCK_HISTORY_MODE_TITLES = { adaptive: 'Full Mock Test', module1: 'Module 1 Mock', module2: 'Module 2 Mock' };
 
+  function ordinalLabel(n) {
+    const tail = n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th';
+    return n + tail;
+  }
+
   function mockHistoryListHtml() {
     if (!mockState.history.length) return '';
     const modeSeen = {};
@@ -15257,15 +15612,32 @@
            <div class="mh-sub">${s.correct}/${s.total} correct</div>`
         : `<div class="mh-converted">${s.correct}/${s.total}</div>
            <div class="mh-sub">${Math.round((s.correct / (s.total || 1)) * 100)}% correct</div>`;
+      const spent = x => x.times && Object.keys(x.times).length ? ` &middot; ⏱ ${formatMockTime(sumTimes(x.times, mockQuestionIds(x)))}` : '';
+      // oldest first, so "2nd attempt" is the first retake
+      const retakes = mockState.retakes.filter(r => r.retakeOf === a.id).reverse();
+      const retakeRows = retakes.map((r, i) => {
+        const rs = mockCustomAttemptSummary(r);
+        return `
+        <div class="mock-history-row mock-retake-row" data-view-attempt="${r.id}">
+          <div class="mh-main">
+            <div class="mh-title">↻ ${ordinalLabel(i + 2)} attempt <span class="mh-practice">practice</span></div>
+            <div class="mh-date">${escapeHtml(formatAttemptDate(r.completedAt))}${r.pauses && r.pauses.length ? ` &middot; <strong>⏸ Paused ×${r.pauses.length}</strong>` : ''}${spent(r)}${r.daysSinceLast !== undefined && r.daysSinceLast < MOCK_RETAKE_WAIT_DAYS ? ' &middot; answers may have been fresh' : ''}</div>
+          </div>
+          <div class="mh-score-block"><div class="mh-converted">${rs.correct}/${rs.total}</div><div class="mh-sub">${Math.round((rs.correct / (rs.total || 1)) * 100)}% correct</div></div>
+          <button class="icon-close-btn" data-delete-retake="${r.id}" title="Delete this retake" aria-label="Delete this retake">&#10005;</button>
+        </div>`;
+      }).join('');
       return `
         <div class="mock-history-row" data-view-attempt="${a.id}">
           <div class="mh-main">
             <div class="mh-title">${escapeHtml(title)}</div>
-            <div class="mh-date">${escapeHtml(formatAttemptDate(a.completedAt))}${a.pauses && a.pauses.length ? ` &middot; <strong title="Not taken in one sitting">⏸ Paused ×${a.pauses.length}</strong>` : ''}</div>
+            <div class="mh-date">${escapeHtml(formatAttemptDate(a.completedAt))}${a.pauses && a.pauses.length ? ` &middot; <strong title="Not taken in one sitting">⏸ Paused ×${a.pauses.length}</strong>` : ''}${spent(a)}</div>
+            <div class="mh-date">${memoryCheckHtml(a)}</div>
           </div>
           <div class="mh-score-block">${scoreBlock}</div>
+          <button type="button" class="btn mh-retake-btn" data-retake-mock="${a.id}" title="Same questions, practice only">↻ Retake</button>
           <button class="icon-close-btn" data-delete-attempt="${a.id}" title="Delete this record" aria-label="Delete this record">&#10005;</button>
-        </div>`;
+        </div>${retakeRows}`;
     }).join('');
     return `
       <div class="config-card" style="margin-top:16px;">
@@ -15273,7 +15645,7 @@
           <span class="name">Past mock exams (${mockState.history.length})</span>
           <button class="btn" id="clearMockHistoryBtn" style="font-size:11.5px; padding:4px 10px;">Clear mock history</button>
         </div>
-        <p style="font-size:11.5px; color:var(--ink-faint); margin:0 0 8px;">Saved automatically in this browser. Clearing it only removes these saved results — your per-question complete/review marks aren't touched.</p>
+        <p style="font-size:11.5px; color:var(--ink-faint); margin:0 0 8px;">Saved automatically in this browser. Clearing it only removes these saved results — your per-question complete/review marks aren't touched. ↻ Retake runs the same questions again as practice; retakes never change your score trend, XP or skill stats. Questions you miss a second time are added to To review.</p>
         ${rows}
       </div>`;
   }
@@ -16263,7 +16635,9 @@
     const nextMin = (nextIsMath ? MATH_MOCK_MODULE_SECONDS : MOCK_MODULE_SECONDS) / 60;
     const nextLabel = `${MOCK_CUSTOM_MODULE_LABELS[next.subject]} Module ${next.module}`;
     const isPaired = isPairedM2QueueItem(mockState.queuePos);
-    const routingText = isPaired
+    const routingText = mockState.retake
+      ? ' Same questions as your first attempt.'
+      : isPaired
       ? ` Routed to the <strong>${mockState.routedHarderForSubject[next.subject] ? 'harder' : 'easier'}</strong> pool based on your ${MOCK_CUSTOM_MODULE_LABELS[done.subject]} Module 1 accuracy.`
       : (mockState.queue.length > 1 ? ` (${mockState.queuePos + 1} of ${mockState.queue.length} in this run — no adaptive routing between different modules.)` : '');
     return `
@@ -16513,10 +16887,23 @@
       routedHarderForSubject: { ...mockState.routedHarderForSubject },
     };
     if (mockState.pauses.length) attempt.pauses = mockState.pauses.map(p => ({ ...p }));
-    mockState.history = [attempt, ...mockState.history].slice(0, MOCK_HISTORY_LIMIT);
     mockState.lastAttemptId = attempt.id;
-    saveMockHistory();
-    attempt.sections.forEach(sec => {
+    attempt.times = Object.fromEntries(Object.entries(mockState.times).map(([id, t]) => [id, Math.round(t)]));
+    attempt.trail = { ...mockState.trail };
+    attempt.stubborn = stubbornQuestionIds(attempt); // before this attempt joins the lists
+    attempt.stubborn.forEach(id => setStatus(id, 'review'));
+    if (mockState.retake) {
+      attempt.retakeOf = mockState.retake.of;
+      const original = mockState.history.find(a => a.id === attempt.retakeOf);
+      if (original) attempt.daysSinceLast = daysBetween(lastSatAt(original), attempt.completedAt);
+      mockState.retakes = [attempt, ...mockState.retakes].slice(0, MOCK_RETAKES_LIMIT);
+      saveMockRetakes();
+    } else {
+      mockState.history = [attempt, ...mockState.history].slice(0, MOCK_HISTORY_LIMIT);
+      saveMockHistory();
+    }
+    // A retake's answers are remembered ones, so they stay out of skill stats.
+    if (!attempt.retakeOf) attempt.sections.forEach(sec => {
       sec.ids.forEach(id => {
         const q = ALL_QUESTIONS.find(x => x.id === id);
         const yours = attempt.answers[id];
@@ -16552,6 +16939,11 @@
       answers: attempt.answers || {},
       routedHarderForSubject: attempt.routedHarderForSubject || {},
       pauses: attempt.pauses || [],
+      retakeOf: attempt.retakeOf || null,
+      daysSinceLast: attempt.daysSinceLast ?? null,
+      times: attempt.times || {},
+      trail: attempt.trail || {},
+      stubborn: attempt.stubborn || [],
     };
   }
   // Same {sections, answers} shape as resolveCustomMockAttempt, but for the
@@ -16559,9 +16951,15 @@
   // history record — shared by renderMock's live results screen and
   // wireMock's wiring for that same screen, so they can't drift apart.
   function liveCustomResultsData() {
+    const saved = findMockAttempt(mockState.lastAttemptId) || {};
     return {
+      daysSinceLast: saved.daysSinceLast ?? null,
+      times: saved.times || {},
+      trail: saved.trail || {},
+      stubborn: saved.stubborn || [],
       routedHarderForSubject: mockState.routedHarderForSubject,
       pauses: mockState.pauses,
+      retakeOf: mockState.retake ? mockState.retake.of : null,
       sections: mockState.queueResults.map(r => ({ ...r, questions: r.ids.map(id => ALL_QUESTIONS.find(q => q.id === id)).filter(Boolean) })),
       answers: mockState.answers,
     };
@@ -16731,6 +17129,7 @@
           <div style="font-size:13px;">
             Your answer: <strong>${yours || '—'}</strong>${!isCorrect ? ` &nbsp;&middot;&nbsp; Correct: <strong>${q.correct_answer}</strong>` : ''}
           </div>
+          ${mockQuestionInsightHtml(q, data)}
           <div style="font-size:12.5px; color:var(--ink-soft); margin-top:6px;">${mathHtml(q.rationale_by_choice[q.correct_answer] || '')}</div>
           ${statusButtonsHtml(q)}
         </div>`;
@@ -16738,6 +17137,8 @@
 
     return `
       <div class="results-summary">
+        ${mockRetakeNoteHtml(data)}
+        ${mockStubbornHtml(data)}
         ${mockPauseNoteHtml(data.pauses)}
         ${scoreCards}
         <div class="score">${correct}/${total}</div>
@@ -16746,7 +17147,9 @@
           ${detailHtml}
         </div>
         <button class="btn" id="newMockBtn" style="margin-top:18px;">${isHistory ? 'Back to mock exams' : 'New mock exam'}</button>
+        <button type="button" class="btn" data-retake-mock="${data.retakeOf || (isHistory ? data.id : mockState.lastAttemptId)}" style="margin-top:18px;">↻ Retake as practice</button>
       </div>
+      ${mockDetailedStatsHtml(data)}
       <h3 style="font-family:var(--serif); font-size:16px; margin:0 0 4px;">Module breakdown</h3>
       <p style="font-size:11.5px; color:var(--ink-faint); margin:0 0 4px;">Hover a square for that question's id, skill and difficulty. Click one to jump to it in Review below.</p>
       <div class="mock-tile-legend">
@@ -16868,6 +17271,7 @@
           ${skillRows}
         </div>
         <button class="btn" id="newMockBtn" style="margin-top:18px;">${isHistory ? 'Back to mock exams' : 'New mock exam'}</button>
+        <button type="button" class="btn" data-retake-mock="${data.retakeOf || (isHistory ? data.id : mockState.lastAttemptId)}" style="margin-top:18px;">↻ Retake as practice</button>
       </div>
       <h3 style="font-family:var(--serif); font-size:16px; margin:0 0 4px;">Module breakdown</h3>
       <p style="font-size:11.5px; color:var(--ink-faint); margin:0 0 4px;">Hover a square for that question's id, skill and difficulty. Click one to jump to it in Review below.</p>
@@ -16896,7 +17300,7 @@
       });
     }
     else if (mockState.phase === 'historyResults') {
-      const attempt = mockState.history.find(a => a.id === mockState.viewingAttemptId);
+      const attempt = findMockAttempt(mockState.viewingAttemptId);
       if (!attempt) { mockState.phase = 'intro'; mockState.viewingAttemptId = null; renderMock(); return; }
       shell.innerHTML = (attempt.composition === 'custom')
         ? mockCustomResultsHtml(resolveCustomMockAttempt(attempt), true)
@@ -16910,6 +17314,10 @@
 
   function wireMock() {
     const shell = document.getElementById('mockShell');
+    shell.querySelectorAll('[data-retake-mock]').forEach(el => el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      confirmMockRetake(el.dataset.retakeMock);
+    }));
     if (mockState.phase === 'intro') {
       wireBlueprintPicker(shell, 'mock', renderMock);
       document.getElementById('clearFixedMockBtn')?.addEventListener('click', () => { mockState.fixed = null; renderMock(); });
@@ -17000,18 +17408,29 @@
 
       shell.querySelectorAll('[data-view-attempt]').forEach(el => {
         el.addEventListener('click', (e) => {
-          if (e.target.closest('[data-delete-attempt]')) return;
+          if (e.target.closest('[data-delete-attempt], [data-delete-retake], [data-retake-mock]')) return;
           viewMockAttempt(el.dataset.viewAttempt);
+        });
+      });
+      shell.querySelectorAll('[data-delete-retake]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (!confirm('Delete this practice retake?')) return;
+          mockState.retakes = mockState.retakes.filter(a => a.id !== el.dataset.deleteRetake);
+          saveMockRetakes();
+          renderMock();
         });
       });
       shell.querySelectorAll('[data-delete-attempt]').forEach(el => {
         el.addEventListener('click', (e) => {
           e.stopPropagation();
-          if (!confirm('Delete this saved mock exam record? This only removes the saved mock result — your per-question progress and tags aren\'t touched.')) return;
+          if (!confirm('Delete this saved mock exam record and any retakes of it? This only removes the saved mock result — your per-question progress and tags aren\'t touched.')) return;
           const deletedId = el.dataset.deleteAttempt;
           mockState.history = mockState.history.filter(a => a.id !== deletedId);
           if (rwOverrides[deletedId] !== undefined) { delete rwOverrides[deletedId]; saveRWOverrides(rwOverrides); }
           saveMockHistory();
+          mockState.retakes = mockState.retakes.filter(a => a.retakeOf !== deletedId);
+          saveMockRetakes();
           renderMock();
           renderStats();
         });
@@ -17023,6 +17442,8 @@
         saveRWOverrides(rwOverrides);
         mockState.history = [];
         saveMockHistory();
+        mockState.retakes = [];
+        saveMockRetakes();
         renderMock();
         renderStats();
       });
@@ -17060,7 +17481,7 @@
     } else {
       // results or historyResults — same wiring, just a different data source
       const isHistory = mockState.phase === 'historyResults';
-      const viewedAttempt = isHistory ? mockState.history.find(a => a.id === mockState.viewingAttemptId) : null;
+      const viewedAttempt = isHistory ? findMockAttempt(mockState.viewingAttemptId) : null;
       const isCustom = isHistory ? (viewedAttempt && viewedAttempt.composition === 'custom') : true;
       const data = isHistory
         ? (isCustom ? resolveCustomMockAttempt(viewedAttempt || { sections: [], answers: {} }) : resolveMockAttempt(viewedAttempt || { module1Ids: [], module2Ids: [], answers: {} }))
@@ -17072,6 +17493,7 @@
         renderMock();
       });
       wireStatusButtons(shell, renderMock);
+      wireMockDetailedStats(shell);
       const scAttemptId = isHistory ? data.id : mockState.lastAttemptId;
       if (isCustom) {
         wireCustomScoreCard(data, scAttemptId);
@@ -18534,6 +18956,7 @@
       profile: state.profile,
       fsrsCards: state.fsrsCards,
       mockHistory: mockState.history,
+      mockRetakes: mockState.retakes,
       testHistory: testState.history,
       rwOverrides: rwOverrides,
       skillStats: state.skillStats,
@@ -18690,6 +19113,14 @@
         .sort((a, b) => (b.completedAt || '').localeCompare(a.completedAt || ''))
         .slice(0, MOCK_HISTORY_LIMIT);
       saveMockHistory();
+    }
+    if (parsed && Array.isArray(parsed.mockRetakes) && parsed.mockRetakes.length) {
+      const byId = new Map(mockState.retakes.map(a => [a.id, a]));
+      parsed.mockRetakes.forEach(a => { if (a && a.id) byId.set(a.id, a); });
+      mockState.retakes = [...byId.values()]
+        .sort((a, b) => (b.completedAt || '').localeCompare(a.completedAt || ''))
+        .slice(0, MOCK_RETAKES_LIMIT);
+      saveMockRetakes();
     }
     if (Array.isArray(incomingTestHistory) && incomingTestHistory.length) {
       const byId = new Map(testState.history.map(a => [a.id, a]));

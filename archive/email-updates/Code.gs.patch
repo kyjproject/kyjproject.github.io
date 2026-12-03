@@ -1,0 +1,200 @@
+diff --git a/scripts/apps-script/Code.gs b/scripts/apps-script/Code.gs
+index 886048031..ac66537a6 100644
+--- a/scripts/apps-script/Code.gs
++++ b/scripts/apps-script/Code.gs
+@@ -94,6 +94,8 @@ function doPost(e) {
+     else if (action === 'submit_site_feedback') result = handleSiteFeedback_(body);
+     else if (action === 'add_time_record') result = handleAddTimeRecord_(body);
+     else if (action === 'get_competition') result = handleGetCompetition_(body);
++    else if (action === 'subscribe') result = handleSubscribe_(body);
++    else if (action === 'admin_send_announcement') result = handleSendAnnouncement_(body);
+     else result = { ok: false, error: 'Unknown action: ' + action };
+   } catch (err) {
+     result = { ok: false, error: String((err && err.message) || err) };
+@@ -1350,3 +1352,186 @@ function installAdminDigestTrigger_() {
+   });
+   ScriptApp.newTrigger('sendAdminDigestEmail_').timeBased().everyMinutes(30).create();
+ }
++
++// ---------- Email updates ----------
++// Subscriber addresses live in a Google Sheet owned by whoever deploys this
++// script, NOT in the GitHub repo: the repo is public and the addresses are
++// other people's. The sheet is created on first use and its id remembered in
++// the SUBSCRIBERS_SHEET_ID Script Property.
++//
++// One-time setup: paste this file into the Apps Script project, pick
++// setupSubscribers in the function dropdown, click Run (authorize Sheets and
++// email access), then Deploy -> Manage deployments -> edit -> New version, so
++// the existing /exec URL stays the same.
++//
++// Sign-up is double opt-in: nothing is mailed to an address except one
++// confirmation link until its owner clicks it. Send announcements with
++// scripts/send_announcement.py (needs ADMIN_SECRET).
++
++var SUBSCRIBE_TOPICS_ = ['releases', 'questions', 'announcements'];
++var SUBSCRIBER_COLUMNS_ = ['email', 'status', 'topics', 'pendingTopics', 'token', 'createdAt', 'confirmedAt', 'lastConfirmSentAt', 'sentIds'];
++// Gmail caps how many recipients a script can mail per day (about 100 on a
++// personal account), so sign-up confirmations get only a slice of it.
++var CONFIRMATIONS_PER_DAY_ = 40;
++var SITE_URL_ = 'https://kyjproject.github.io/';
++
++function setupSubscribers() {
++  var sheet = subscriberSheet_();
++  Logger.log('Subscriber sheet: ' + sheet.getParent().getUrl());
++  Logger.log('Emails left today: ' + MailApp.getRemainingDailyQuota());
++}
++
++function subscriberSheet_() {
++  var props = PropertiesService.getScriptProperties();
++  var id = props.getProperty('SUBSCRIBERS_SHEET_ID');
++  if (id) return SpreadsheetApp.openById(id).getSheets()[0];
++  var book = SpreadsheetApp.create('KYJ-SAT subscribers');
++  props.setProperty('SUBSCRIBERS_SHEET_ID', book.getId());
++  var sheet = book.getSheets()[0];
++  sheet.appendRow(SUBSCRIBER_COLUMNS_);
++  return sheet;
++}
++
++// [{ row: <1-based sheet row>, email, status, ... }]
++function subscriberRows_(sheet) {
++  return sheet.getDataRange().getValues().slice(1).map(function (values, i) {
++    var rec = { row: i + 2 };
++    SUBSCRIBER_COLUMNS_.forEach(function (c, j) { rec[c] = String(values[j] || ''); });
++    return rec;
++  });
++}
++
++function writeSubscriber_(sheet, rec) {
++  var values = [SUBSCRIBER_COLUMNS_.map(function (c) { return rec[c] || ''; })];
++  sheet.getRange(rec.row, 1, 1, SUBSCRIBER_COLUMNS_.length).setValues(values);
++}
++
++function withLock_(fn) {
++  var lock = LockService.getScriptLock();
++  lock.waitLock(20000);
++  try { return fn(); } finally { lock.releaseLock(); }
++}
++
++function subscriberLink_(action, token) {
++  return ScriptApp.getService().getUrl() + '?a=' + action + '&t=' + encodeURIComponent(token);
++}
++
++// No login needed. The reply is the same whether or not the address is already
++// subscribed, so it can't be used to find out who is.
++function handleSubscribe_(body) {
++  var email = String((body && body.email) || '').trim().toLowerCase();
++  // Must start with a letter or digit, which also keeps a "=..." value from
++  // being read as a formula by the sheet.
++  if (email.length > 120 || !/^[a-z0-9][a-z0-9._%+-]*@[a-z0-9.-]+\.[a-z]{2,}$/.test(email)) {
++    return { ok: false, error: 'Enter a valid email address' };
++  }
++  var topics = SUBSCRIBE_TOPICS_.filter(function (t) { return ((body && body.topics) || []).indexOf(t) !== -1; });
++  if (!topics.length) return { ok: false, error: 'Pick at least one kind of update' };
++
++  return withLock_(function () {
++    var sheet = subscriberSheet_();
++    var rec = subscriberRows_(sheet).filter(function (r) { return r.email === email; })[0];
++    var now = new Date();
++    // at most one confirmation per address per hour
++    if (rec && rec.lastConfirmSentAt && now - new Date(rec.lastConfirmSentAt) < 3600000) return { ok: true };
++
++    var props = PropertiesService.getScriptProperties();
++    var day = now.toISOString().slice(0, 10);
++    var counter = String(props.getProperty('CONFIRM_COUNT') || '').split(':');
++    var used = counter[0] === day ? Number(counter[1]) : 0;
++    if (used >= CONFIRMATIONS_PER_DAY_ || MailApp.getRemainingDailyQuota() < 1) {
++      return { ok: false, error: 'Sign-ups are full for today — try again tomorrow' };
++    }
++
++    if (!rec) {
++      rec = { row: sheet.getLastRow() + 1, email: email, status: 'pending', token: Utilities.getUuid(), createdAt: now.toISOString() };
++    }
++    // Topic changes wait for the link too, so nobody can edit someone else's.
++    rec.pendingTopics = topics.join(',');
++    rec.lastConfirmSentAt = now.toISOString();
++    MailApp.sendEmail(email, 'Confirm your KYJ-SAT email updates',
++      'Someone (hopefully you) asked for KYJ-SAT updates at this address: ' + topics.join(', ') + '.\n\n' +
++      'Confirm here:\n' + subscriberLink_('confirm', rec.token) + '\n\n' +
++      'If that was not you, ignore this email and nothing else will be sent.');
++    writeSubscriber_(sheet, rec);
++    props.setProperty('CONFIRM_COUNT', day + ':' + (used + 1));
++    return { ok: true };
++  });
++}
++
++// Confirm / unsubscribe links. Each opens a page with one more link to press,
++// because mail scanners often visit links on their own.
++function doGet(e) {
++  var p = (e && e.parameter) || {};
++  if (p.a !== 'confirm' && p.a !== 'unsubscribe') return page_('KYJ-SAT', 'Nothing to see here.');
++  return withLock_(function () {
++    var sheet = subscriberSheet_();
++    var rec = subscriberRows_(sheet).filter(function (r) { return p.t && r.token === p.t; })[0];
++    if (!rec) return page_('Link not recognized', 'This link is no longer valid.');
++    if (p.go !== '1') {
++      var label = p.a === 'confirm' ? 'Yes, send me updates' : 'Unsubscribe me';
++      return page_(p.a === 'confirm' ? 'Confirm your subscription' : 'Unsubscribe',
++        '<a target="_top" href="' + subscriberLink_(p.a, rec.token) + '&go=1">' + label + '</a>');
++    }
++    if (p.a === 'confirm') {
++      rec.status = 'confirmed';
++      rec.topics = rec.pendingTopics || rec.topics;
++      rec.pendingTopics = '';
++      rec.confirmedAt = new Date().toISOString();
++    } else {
++      rec.status = 'unsubscribed';
++      rec.pendingTopics = '';
++    }
++    writeSubscriber_(sheet, rec);
++    return page_(p.a === 'confirm' ? 'You are subscribed' : 'You are unsubscribed',
++      '<a target="_top" href="' + SITE_URL_ + '">Back to KYJ-SAT</a>');
++  });
++}
++
++function page_(title, html) {
++  return HtmlService.createHtmlOutput(
++    '<div style="font-family:sans-serif;max-width:420px;margin:60px auto;text-align:center"><h2>' + title + '</h2><p>' + html + '</p></div>'
++  ).setTitle(title);
++}
++
++// { adminSecret, id, topic, subject, message, testTo? }
++// With testTo, mails only that address. Otherwise mails every confirmed
++// subscriber of `topic` who hasn't received `id` yet, up to today's quota —
++// run it again with the same id on a later day to reach the rest.
++function handleSendAnnouncement_(body) {
++  var secret = PropertiesService.getScriptProperties().getProperty('ADMIN_SECRET');
++  if (!secret) return { ok: false, error: 'ADMIN_SECRET is not set in Script Properties' };
++  if (!body || body.adminSecret !== secret) return { ok: false, error: 'Not authorized' };
++  if (!/^[A-Za-z0-9._-]{1,40}$/.test(body.id || '')) return { ok: false, error: 'id must be 1-40 letters, numbers, . _ -' };
++  if (SUBSCRIBE_TOPICS_.indexOf(body.topic) === -1) return { ok: false, error: 'topic must be one of ' + SUBSCRIBE_TOPICS_.join(', ') };
++  if (!body.subject || !body.message) return { ok: false, error: 'Missing subject or message' };
++
++  function send(to, token) {
++    var footer = token ? '\n\n--\nUnsubscribe: ' + subscriberLink_('unsubscribe', token) : '\n\n--\n(test send)';
++    MailApp.sendEmail(to, String(body.subject), String(body.message) + footer, { name: 'KYJ-SAT' });
++  }
++  if (body.testTo) {
++    send(String(body.testTo), null);
++    return { ok: true, test: true, sent: 1 };
++  }
++
++  return withLock_(function () {
++    var sheet = subscriberSheet_();
++    var due = subscriberRows_(sheet).filter(function (r) {
++      return r.status === 'confirmed' && r.topics.split(',').indexOf(body.topic) !== -1 && r.sentIds.split(',').indexOf(body.id) === -1;
++    });
++    if (body.dryRun) return { ok: true, dryRun: true, due: due.length, quota: MailApp.getRemainingDailyQuota() };
++    var sent = 0, failed = 0;
++    var started = Date.now();
++    for (var i = 0; i < due.length; i++) {
++      if (MailApp.getRemainingDailyQuota() < 1 || Date.now() - started > 240000) break;
++      try {
++        send(due[i].email, due[i].token);
++        due[i].sentIds = (due[i].sentIds ? due[i].sentIds + ',' : '') + body.id;
++        writeSubscriber_(sheet, due[i]);
++        sent++;
++      } catch (e) { failed++; }
++    }
++    return { ok: true, sent: sent, failed: failed, remaining: due.length - sent };
++  });
++}
