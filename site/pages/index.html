@@ -1416,7 +1416,7 @@
   .feedback-copy-btn:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
   .feedback-copy-btn.id-chip-copied { border-color: var(--done); color: var(--done); background: var(--done-bg); }
 
-  .cloud-save-wrap { position: relative; display: inline-flex; margin-left: -6px; }
+  .cloud-save-wrap { position: relative; display: inline-flex; gap: 6px; margin-left: -6px; }
   .cloud-save-trigger {
     display: inline-flex;
     align-items: center;
@@ -1434,7 +1434,28 @@
   .cloud-save-trigger:hover, .cloud-save-trigger.active { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
   .cloud-save-trigger.unlocked { color: var(--done); border-color: var(--done); }
   .cloud-save-trigger:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .cloud-save-trigger svg { width: 18px; height: 18px; }
+  .cloud-save-trigger svg { width: 18px; height: 18px; flex: none; }
+  /* Labeled account button: icon + words, so nobody has to guess what a bare cloud means. */
+  .cloud-save-trigger { width: auto; gap: 7px; padding: 0 12px; font-family: var(--sans); font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .cloud-save-trigger-label { max-width: 130px; overflow: hidden; text-overflow: ellipsis; }
+  .cloud-save-trigger.logged-out { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+  .cloud-save-trigger.logged-out:hover, .cloud-save-trigger.logged-out.active { background: var(--accent); color: var(--paper); filter: brightness(1.08); }
+  .cloud-sync-btn { width: 38px; padding: 0; }
+  .cloud-sync-btn[hidden] { display: none; }
+  .cloud-sync-btn[data-sync="syncing"] svg { animation: cloud-sync-spin 0.9s linear infinite; }
+  .cloud-sync-btn[data-sync="ok"] { color: var(--done); border-color: var(--done); animation: cloud-sync-pop 0.45s ease; }
+  .cloud-sync-btn[data-sync="err"] { color: var(--incorrect); border-color: var(--incorrect); }
+  @keyframes cloud-sync-spin { to { transform: rotate(360deg); } }
+  @keyframes cloud-sync-pop { 40% { transform: scale(1.18); } }
+  .cloud-password-hint { font-family: var(--sans); font-size: 11.5px; line-height: 1.4; color: var(--incorrect); margin: 0 0 5px; }
+  .signup-nudge {
+    position: fixed; bottom: 20px; right: 20px; z-index: 450; width: min(320px, calc(100vw - 32px));
+    background: var(--paper-raised); border: 1px solid var(--accent); border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25); padding: 16px; animation: sync-toast-in 0.2s ease;
+  }
+  .signup-nudge-title { font-family: var(--sans); font-size: 14px; font-weight: 700; color: var(--ink); margin: 0 0 4px; }
+  body.bb-exam-mode .signup-nudge { display: none; }
+  @media (max-width: 600px) { .signup-nudge { right: 16px; bottom: 16px; } }
 
   .cloud-save-popover {
     position: absolute;
@@ -3413,8 +3434,12 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
     </button>
     <div class="cloud-save-wrap" id="cloudSaveWrap">
-      <button type="button" class="cloud-save-trigger" id="cloudSaveTriggerBtn" aria-haspopup="true" aria-expanded="false" aria-label="KYJ-Cloud (sync progress)" title="KYJ-Cloud (sync progress)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 17l4-4 4 4"></path><path d="M12 12v9"></path><path d="M20.88 18.09A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.29"></path></svg>
+      <button type="button" class="cloud-save-trigger cloud-sync-btn" id="cloudSyncBtn" aria-label="Sync now" title="Sync now" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"></path><path d="M3 21v-5h5"></path><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"></path><path d="M21 3v5h-5"></path></svg>
+      </button>
+      <button type="button" class="cloud-save-trigger logged-out" id="cloudSaveTriggerBtn" aria-haspopup="true" aria-expanded="false" title="KYJ-Cloud account">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"></path></svg>
+        <span class="cloud-save-trigger-label" id="cloudSaveTriggerLabel">Log in / Sign up</span>
       </button>
       <div class="cloud-save-popover" id="cloudSavePopover" style="display:none;"></div>
     </div>
@@ -8578,7 +8603,7 @@
       { view: 'analysis', selector: '.subtab[data-view="analysis"]', title: 'Analysis', body: 'Completion tracking (an overall bar, a per-category tile grid, a Focus selector by difficulty) plus performance breakdowns: skill mastery, a trend signal, and a missed-question digest pulled from your mock-exam history.' },
       { view: 'review', selector: '.subtab[data-view="review"]', title: 'Review — spaced repetition', body: "Everything flagged for review gets scheduled by a real FSRS engine, the same memory model Anki's scheduler uses. Study due only ever shows what's actually due, however big the backlog gets." },
       { view: 'notes', selector: '.subtab[data-view="notes"]', title: 'Notes', body: 'Every note and tag you add to a question, anywhere in the bank, compiled here into one searchable list.' },
-      { view: 'leaderboard', selector: '.subtab[data-view="leaderboard"]', title: 'Leaderboard', body: 'See how your streak stacks up against everyone else syncing progress through KYJ-Cloud — log in from the cloud icon in the topbar to show up on it.' },
+      { view: 'leaderboard', selector: '.subtab[data-view="leaderboard"]', title: 'Leaderboard', body: 'See how your streak stacks up against everyone else syncing progress through KYJ-Cloud — log in from the button at the top to show up on it.' },
       { view: 'lab', selector: '.subtab[data-view="lab"]', title: 'Lab', body: "Experimental, opt-in settings: community difficulty ratings (rate any question 1-10 and see everyone else's average), theme, custom keybindings, choice-count drilling, strict timing, and which Browse filters show up. Everything here defaults to off/unchanged except community ratings." },
       { view: 'propose', selector: '.tab[data-view="propose"]', title: 'Propose', body: "Log in (same account as KYJ-Cloud) and write a new English or Math question right in the app — it's queued for the site owner to review, never added to the live bank automatically." },
       { selector: '#themeToggleBtn, #paletteTriggerBtn, #cloudSaveWrap, .feedback-wrap', title: 'Topbar tools', body: 'Dark mode, the ⌘K / Ctrl+K command palette, KYJ-Cloud, and one-click feedback — all live here, on every tab.' },
@@ -8666,7 +8691,7 @@
     ],
 
     leaderboard: [
-      { view: 'leaderboard', selector: '.subtab[data-view="leaderboard"]', title: 'Leaderboard', body: 'Ranks everyone syncing progress through the same KYJ-Cloud account system by current streak — log in from the cloud icon in the topbar (top-right) to show up on it yourself.' },
+      { view: 'leaderboard', selector: '.subtab[data-view="leaderboard"]', title: 'Leaderboard', body: 'Ranks everyone syncing progress through the same KYJ-Cloud account system by current streak — log in from the button at the top to show up on it yourself.' },
       { view: 'leaderboard', selector: '#leaderboardShell', title: 'Where the ranking comes from', body: "Same streak counter as your own Profile page — study on consecutive days and it climbs for everyone to see, no separate leaderboard-specific action needed." },
       TOUR_REMINDER_STEP,
     ],
@@ -9260,7 +9285,7 @@
     }
     if (!isCloudLoggedIn()) {
       closeFeedbackPopover();
-      alert('Log in with KYJ-Cloud first (the cloud icon in the topbar) — this keeps testimonials tied to a real account instead of anonymous spam.');
+      alert('Log in with KYJ-Cloud first (the button at the top) — this keeps testimonials tied to a real account instead of anonymous spam.');
       openCloudSavePopover();
       return;
     }
@@ -9334,7 +9359,20 @@
   if (shareTestimonialBtn) shareTestimonialBtn.addEventListener('click', openTestimonialModal);
   loadTestimonials();
 
-  let cloudSaveMode = 'login'; // 'login' | 'signup' — which tab the logged-out form shows
+  let cloudSaveMode = 'signup'; // 'login' | 'signup' — which tab the logged-out form shows
+
+  // Drives the top-bar sync button's animation. Manual and auto-sync both go
+  // through performCloudSave, so both animate.
+  let syncIndicatorTimer = null;
+  function setSyncIndicator(status) {
+    const btn = document.getElementById('cloudSyncBtn');
+    if (!btn) return;
+    clearTimeout(syncIndicatorTimer);
+    btn.dataset.sync = status;
+    btn.disabled = status === 'syncing';
+    btn.title = status === 'syncing' ? 'Syncing…' : status === 'ok' ? 'Synced' : status === 'err' ? 'Sync failed — click to retry' : 'Sync now';
+    if (status === 'ok') syncIndicatorTimer = setTimeout(() => setSyncIndicator('idle'), 2000);
+  }
 
   // The actual push, shared by the manual "Save progress now" button and
   // the Auto-sync feature (see attemptAutoSync below) — the only
@@ -9347,6 +9385,7 @@
     const statusEl = document.getElementById('cloudSaveStatus');
     if (btn) { btn.disabled = true; btn.textContent = 'Syncing…'; }
     if (statusEl) { statusEl.className = 'cloud-save-status'; statusEl.textContent = 'Syncing…'; }
+    setSyncIndicator('syncing');
     try {
       // Always merge in whatever's on the cloud before pushing, even on a
       // plain manual save — not just when Auto-sync is on. This is what
@@ -9408,6 +9447,7 @@
       renderProfile();
       refreshAllQuestionCardViews();
       lastCloudSaveError = null;
+      setSyncIndicator('ok');
       if (mergedRemote) {
         showSyncToast(remoteWasNewer
           ? 'Synced in newer progress from another device.'
@@ -9416,6 +9456,7 @@
       return true;
     } catch (err) {
       lastCloudSaveError = (err && err.message) || String(err);
+      setSyncIndicator('err');
       const freshStatus = document.getElementById('cloudSaveStatus');
       if (freshStatus) {
         freshStatus.className = 'cloud-save-status err';
@@ -9619,6 +9660,14 @@
     } catch (e) { /* best-effort, page is already unloading */ }
   });
 
+  // A throwaway, easy-to-retype password, so nobody is tempted to reuse a real one.
+  function suggestCloudPassword() {
+    const words = ['otter', 'maple', 'comet', 'pebble', 'mango', 'falcon', 'river', 'cactus', 'lantern', 'walrus', 'meadow', 'rocket', 'biscuit', 'glacier', 'pepper', 'violin',
+      'badger', 'harbor', 'acorn', 'tulip', 'nimbus', 'pickle', 'summit', 'koala', 'anchor', 'breeze', 'ginger', 'puffin', 'quartz', 'saddle', 'thistle', 'waffle'];
+    const r = crypto.getRandomValues(new Uint32Array(4));
+    return `${words[r[0] % words.length]}-${words[r[1] % words.length]}-${words[r[2] % words.length]}-${10 + (r[3] % 90)}`;
+  }
+
   function renderCloudSavePopover() {
     if (!cloudSavePopover) return;
     const closeHeadHtml = `
@@ -9639,22 +9688,23 @@
           <button type="button" class="cloud-save-tab ${cloudSaveMode === 'login' ? 'active' : ''}" data-cloud-tab="login">Log in</button>
           <button type="button" class="cloud-save-tab ${cloudSaveMode === 'signup' ? 'active' : ''}" data-cloud-tab="signup">Sign up</button>
         </div>
+        <form id="cloudAuthForm" novalidate>
         <div class="cloud-save-field">
           <label for="cloudUsernameInput">Username</label>
-          <input type="text" id="cloudUsernameInput" autocomplete="username" spellcheck="false" maxlength="32" />
+          <input type="text" id="cloudUsernameInput" name="username" autocomplete="username" spellcheck="false" maxlength="32" />
         </div>
         <div class="cloud-save-field">
-          <label for="cloudPasswordInput">Password</label>
-          <input type="password" id="cloudPasswordInput" autocomplete="${cloudSaveMode === 'signup' ? 'new-password' : 'current-password'}" />
+          <label for="cloudPasswordInput">${cloudSaveMode === 'signup' ? 'Make up a new password' : 'Password'}</label>
+          ${cloudSaveMode === 'signup' ? `<p class="cloud-password-hint">Don't use one of your real passwords. A scrambled copy is stored where anyone can see it.</p>` : ''}
+          <input type="password" id="cloudPasswordInput" name="password" autocomplete="${cloudSaveMode === 'signup' ? 'new-password' : 'current-password'}" />
+          <div class="cloud-save-links" style="margin-top:4px;">
+            <button type="button" class="cloud-save-link" id="cloudShowPasswordBtn">Show password</button>
+            ${cloudSaveMode === 'signup' ? '<button type="button" class="cloud-save-link" id="cloudSuggestPasswordBtn">Make one for me</button>' : ''}
+          </div>
         </div>
-        ${cloudSaveMode === 'signup' ? `
-        <div class="cloud-save-field">
-          <label for="cloudPasswordConfirmInput">Confirm password</label>
-          <input type="password" id="cloudPasswordConfirmInput" autocomplete="new-password" />
-        </div>` : ''}
-        <button type="button" class="cloud-save-btn primary" id="cloudSubmitBtn">${cloudSaveMode === 'signup' ? 'Create account' : 'Log in'}</button>
-        ${cloudSaveMode === 'signup' ? `
-        <p class="cloud-save-text" style="margin-top:8px; font-size:12px; color:var(--ink-faint);">⚠️ Don't reuse a password from an email, bank, or any other real account. This site stores it as a hash in a <strong>public</strong> GitHub repo — not encrypted, not private. Pick something you've never used elsewhere.</p>` : `
+        <button type="submit" class="cloud-save-btn primary" id="cloudSubmitBtn">${cloudSaveMode === 'signup' ? 'Create account' : 'Log in'}</button>
+        </form>
+        ${cloudSaveMode === 'signup' ? '' : `
         <div class="cloud-save-links" style="margin-top:8px;">
           <button type="button" class="cloud-save-link" id="cloudForgotAccountBtn">Forgot your username or password?</button>
           <span></span>
@@ -9666,7 +9716,17 @@
       });
       const userInput = document.getElementById('cloudUsernameInput');
       const passInput = document.getElementById('cloudPasswordInput');
-      const confirmInput = document.getElementById('cloudPasswordConfirmInput');
+      const showBtn = document.getElementById('cloudShowPasswordBtn');
+      const setPasswordVisible = (visible) => {
+        passInput.type = visible ? 'text' : 'password';
+        showBtn.textContent = visible ? 'Hide password' : 'Show password';
+      };
+      showBtn.addEventListener('click', () => setPasswordVisible(passInput.type === 'password'));
+      const suggestBtn = document.getElementById('cloudSuggestPasswordBtn');
+      if (suggestBtn) suggestBtn.addEventListener('click', () => {
+        passInput.value = suggestCloudPassword();
+        setPasswordVisible(true);
+      });
       const submitBtn = document.getElementById('cloudSubmitBtn');
 
       const submit = async () => {
@@ -9687,11 +9747,6 @@
           if (password.length < 4) {
             statusEl.className = 'cloud-save-status err';
             statusEl.textContent = 'Password must be at least 4 characters.';
-            return;
-          }
-          if (password !== (confirmInput && confirmInput.value)) {
-            statusEl.className = 'cloud-save-status err';
-            statusEl.textContent = "Passwords don't match.";
             return;
           }
         }
@@ -9730,6 +9785,7 @@
           updateCloudSaveTriggerState();
           renderCloudSavePopover();
           renderProfile();
+          renderPropose();
         } catch (err) {
           const freshStatus = document.getElementById('cloudSaveStatus');
           if (freshStatus) {
@@ -9740,9 +9796,11 @@
           if (freshBtn) { freshBtn.disabled = false; freshBtn.textContent = cloudSaveMode === 'signup' ? 'Create account' : 'Log in'; }
         }
       };
-      if (submitBtn) submitBtn.addEventListener('click', submit);
-      [userInput, passInput, confirmInput].forEach(el => {
-        if (el) el.addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
+      // A real <form> submit covers both the button and Enter, and lets the
+      // browser offer to remember the password.
+      document.getElementById('cloudAuthForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!submitBtn.disabled) submit();
       });
 
       const forgotAccountBtn = document.getElementById('cloudForgotAccountBtn');
@@ -9845,6 +9903,7 @@
       updateCloudSaveTriggerState();
       renderCloudSavePopover();
       renderProfile();
+      renderPropose();
     });
   }
 
@@ -9853,12 +9912,22 @@
   const cloudSavePopover = document.getElementById('cloudSavePopover');
   function isCloudSaveOpen() { return !!cloudSavePopover && cloudSavePopover.style.display !== 'none'; }
   function updateCloudSaveTriggerState() {
-    if (cloudSaveTriggerBtn) cloudSaveTriggerBtn.classList.toggle('unlocked', isCloudLoggedIn());
+    const loggedIn = isCloudLoggedIn();
+    if (cloudSaveTriggerBtn) {
+      cloudSaveTriggerBtn.classList.toggle('unlocked', loggedIn);
+      cloudSaveTriggerBtn.classList.toggle('logged-out', !loggedIn);
+      document.getElementById('cloudSaveTriggerLabel').textContent = loggedIn ? getCloudUsername() : 'Log in / Sign up';
+    }
+    const syncBtn = document.getElementById('cloudSyncBtn');
+    if (syncBtn) syncBtn.hidden = !loggedIn || isPresentationUser();
+    if (loggedIn) removeSignupNudge(); else setSyncIndicator('idle');
     updateCompetitionTabVisibility();
     updatePresentationTabVisibility();
   }
-  function openCloudSavePopover() {
+  function openCloudSavePopover(mode) {
     if (!cloudSavePopover) return;
+    if (mode) cloudSaveMode = mode;
+    removeSignupNudge();
     renderCloudSavePopover();
     cloudSavePopover.style.display = 'block';
     if (cloudSaveTriggerBtn) { cloudSaveTriggerBtn.classList.add('active'); cloudSaveTriggerBtn.setAttribute('aria-expanded', 'true'); }
@@ -9884,6 +9953,79 @@
     }
     closeCloudSavePopover();
   });
+
+  const cloudSyncBtn = document.getElementById('cloudSyncBtn');
+  if (cloudSyncBtn) cloudSyncBtn.addEventListener('click', async () => {
+    const ok = await performCloudSave();
+    if (!ok) showSyncToast('Sync failed: ' + (lastCloudSaveError || 'unknown error'), '⚠️');
+  });
+
+  // ---------- Signup nudge ----------
+  // Asks only once there is something to lose, never during an exam, a
+  // practice session or the tour. "Not now" snoozes for a week; after three
+  // dismissals it stops for good.
+  const SIGNUP_NUDGE_KEY = 'sat_qbank_signup_nudge_v1';
+  const SIGNUP_NUDGE_SNOOZE_MS = 7 * 24 * 60 * 60 * 1000;
+  const SIGNUP_NUDGE_MAX_DISMISSALS = 3;
+  function getSignupNudgeState() {
+    try { return JSON.parse(localStorage.getItem(SIGNUP_NUDGE_KEY)) || { count: 0, until: 0 }; }
+    catch (e) { return { count: 0, until: 0 }; }
+  }
+  function removeSignupNudge() {
+    document.querySelectorAll('.signup-nudge').forEach(el => el.remove());
+  }
+  function signupNudgeReason() {
+    if (mockState.history.length) return 'You finished a mock exam.';
+    const streak = computeStreaks(dailyCompletionCounts()).current;
+    if (streak >= 3) return `You're on a ${streak}-day streak.`;
+    const done = Object.keys(state.completionLog).length;
+    if (done >= 10) return `You've completed ${done} questions.`;
+    return null;
+  }
+  function isBusyForSignupNudge() {
+    const tour = document.getElementById('tourRoot');
+    return document.body.classList.contains('bb-exam-mode')
+      || testState.phase === 'quiz'
+      || practiceState.phase === 'session'
+      || !['intro', 'results', 'historyResults'].includes(mockState.phase)
+      || state.modalIndex !== null
+      || isCloudSaveOpen()
+      || (tour && tour.style.display === 'block');
+  }
+  function maybeShowSignupNudge() {
+    if (!CLOUD_SAVE_URL || isCloudLoggedIn() || isBusyForSignupNudge()) { removeSignupNudge(); return; }
+    if (document.querySelector('.signup-nudge')) return;
+    const nudge = getSignupNudgeState();
+    if (nudge.count >= SIGNUP_NUDGE_MAX_DISMISSALS || Date.now() < nudge.until) return;
+    const reason = signupNudgeReason();
+    if (!reason) return;
+    const el = document.createElement('div');
+    el.className = 'signup-nudge';
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-label', 'Save your progress');
+    el.innerHTML = `
+      <p class="signup-nudge-title">Don't lose your progress</p>
+      <p class="cloud-save-text">${escapeHtml(reason)} Right now it lives only in this browser. A free account backs it up — just a username and password.</p>
+      <button type="button" class="cloud-save-btn primary" data-nudge="signup">Save my progress</button>
+      <div class="cloud-save-links">
+        <button type="button" class="cloud-save-link" data-nudge="login">I have an account</button>
+        <button type="button" class="cloud-save-link" data-nudge="later">Not now</button>
+      </div>`;
+    el.addEventListener('click', (e) => {
+      const action = e.target.dataset && e.target.dataset.nudge;
+      if (!action) return;
+      e.stopPropagation(); // otherwise the click-outside listener closes the popover again
+      if (action === 'later') {
+        try { localStorage.setItem(SIGNUP_NUDGE_KEY, JSON.stringify({ count: getSignupNudgeState().count + 1, until: Date.now() + SIGNUP_NUDGE_SNOOZE_MS })); } catch (err) { /* best-effort */ }
+        removeSignupNudge();
+        return;
+      }
+      window.scrollTo({ top: 0 });
+      openCloudSavePopover(action);
+    });
+    document.body.appendChild(el);
+  }
+  setInterval(maybeShowSignupNudge, 3000);
 
   updateCloudSaveTriggerState();
   // Covers a returning visitor whose login persisted in localStorage from a
@@ -10140,11 +10282,11 @@
             Write a question and submit it for the site owner to review — nothing gets added to the live bank
             automatically, it just gets queued up for approval.
           </p>
-          <button type="button" class="cloud-save-btn primary" style="width:auto; padding:9px 16px;" id="proposeLoginBtn">Log in to propose a question</button>
-          <p style="margin-top:10px; color:var(--ink-faint); font-size:12.5px;">Uses the same account as cloud save (top-right cloud icon) — sign up there first if you don't have one.</p>
+          <button type="button" class="cloud-save-btn primary" style="width:auto; padding:9px 16px;" id="proposeLoginBtn">Log in / Sign up to propose</button>
+          <p style="margin-top:10px; color:var(--ink-faint); font-size:12.5px;">Uses the same account as cloud save (the Log in / Sign up button at the top).</p>
         </div>`;
       const loginBtn = document.getElementById('proposeLoginBtn');
-      if (loginBtn) loginBtn.addEventListener('click', () => document.getElementById('cloudSaveTriggerBtn').click());
+      if (loginBtn) loginBtn.addEventListener('click', (e) => { e.stopPropagation(); window.scrollTo({ top: 0 }); openCloudSavePopover(); });
       return;
     }
 
@@ -11900,7 +12042,7 @@
         const bp = loadBlueprints().find(b => b.id === btn.dataset.bpShare);
         if (!bp) return;
         if (!CLOUD_SAVE_URL) { ui.shareStatus = { ok: false, text: 'KYJ-Cloud isn\'t set up on this deployment, so sharing needs a code server-side — see README.md.' }; rerender(); return; }
-        if (!isCloudLoggedIn()) { ui.shareStatus = { ok: false, text: 'Log into KYJ-Cloud first (top-right ☁️) — sharing needs an account so the code list can\'t be spammed.' }; rerender(); return; }
+        if (!isCloudLoggedIn()) { ui.shareStatus = { ok: false, text: 'Log into KYJ-Cloud first (button at the top) — sharing needs an account so the code list can\'t be spammed.' }; rerender(); return; }
         ui.shareStatus = { ok: true, text: 'Sharing…' }; rerender();
         try {
           const res = await cloudSaveRequest('save_blueprint', { username: getCloudUsername(), password: getCloudPassword(), blueprint: bp });
@@ -11923,7 +12065,7 @@
       btn.addEventListener('click', async () => {
         const code = btn.dataset.bpUnshare;
         if (!confirm(`Retract blueprint ${code}? The code will stop working for anyone who hasn't already imported it.`)) return;
-        if (!isCloudLoggedIn()) { ui.shareStatus = { ok: false, text: 'Log into KYJ-Cloud first (top-right ☁️) — unsharing needs the account that shared it.' }; rerender(); return; }
+        if (!isCloudLoggedIn()) { ui.shareStatus = { ok: false, text: 'Log into KYJ-Cloud first (button at the top) — unsharing needs the account that shared it.' }; rerender(); return; }
         const original = btn.textContent;
         btn.disabled = true; btn.textContent = '…';
         try {
@@ -17848,7 +17990,7 @@
       <div class="progress-summary">
         <h2>KYJ-Cloud</h2>
         <p class="cloud-save-text" style="margin:0 0 10px;">${statusText}</p>
-        <button type="button" class="btn" id="profileCloudSaveBtn">${loggedIn ? 'Manage KYJ-Cloud' : 'Sign up for KYJ-Cloud'}</button>
+        <button type="button" class="btn" id="profileCloudSaveBtn">${loggedIn ? 'Manage KYJ-Cloud' : 'Log in / Sign up'}</button>
       </div>`;
   }
 
@@ -18313,12 +18455,12 @@
   function labAutoSyncCardHtml() {
     if (!CLOUD_SAVE_URL) return '';
     if (!isCloudLoggedIn()) {
-      return labCardHtml('☁️ Auto-sync (KYJ-Cloud)', `<div class="log-item-desc">Log into KYJ-Cloud first (the cloud icon in the topbar) to turn this on.</div>`);
+      return labCardHtml('☁️ Auto-sync (KYJ-Cloud)', `<div class="log-item-desc">Log into KYJ-Cloud first (the button at the top) to turn this on.</div>`);
     }
     const failCount = getAutoSyncFailCount();
     return labCardHtml('☁️ Auto-sync (KYJ-Cloud)', `
-      ${labToggleRowHtml('labAutoSync', 'Sync progress automatically', `On by default — "Sync now" in the KYJ-Cloud popover (cloud icon in the topbar) stays available as a manual, one-click push either way. With this on, the app also pushes for you on its own: every few minutes while something's actually unsaved, plus a final push when you actually close or navigate away from the tab (not just switching to another one). It never overwrites another device's progress — if this account synced from somewhere else since your last sync, that gets merged in first (you'll see a small toast when it happens), then the combined result is what gets pushed.`, autoSyncEnabled)}
-      ${autoSyncEnabled && failCount > 0 ? `<div class="log-item-desc" style="color:var(--incorrect); margin-top:10px;">Failed ${failCount} time${failCount === 1 ? '' : 's'} in a row — last error: ${escapeHtml(localStorage.getItem(AUTO_SYNC_LAST_ERROR_KEY) || 'unknown')}. Your progress is still safe locally; use "Sync now" (cloud icon in the topbar) to retry by hand.</div>` : ''}`);
+      ${labToggleRowHtml('labAutoSync', 'Sync progress automatically', `On by default — "Sync now" in the KYJ-Cloud popover (or the sync button at the top) stays available as a manual, one-click push either way. With this on, the app also pushes for you on its own: every few minutes while something's actually unsaved, plus a final push when you actually close or navigate away from the tab (not just switching to another one). It never overwrites another device's progress — if this account synced from somewhere else since your last sync, that gets merged in first (you'll see a small toast when it happens), then the combined result is what gets pushed.`, autoSyncEnabled)}
+      ${autoSyncEnabled && failCount > 0 ? `<div class="log-item-desc" style="color:var(--incorrect); margin-top:10px;">Failed ${failCount} time${failCount === 1 ? '' : 's'} in a row — last error: ${escapeHtml(localStorage.getItem(AUTO_SYNC_LAST_ERROR_KEY) || 'unknown')}. Your progress is still safe locally; use the sync button at the top to retry by hand.</div>` : ''}`);
   }
   function labRatedDifficultyCardHtml() {
     return labCardHtml('🎮 Rated Difficulty', `
@@ -18554,6 +18696,7 @@
       // click-outside-to-close listener sees a click that's genuinely
       // outside the topbar wrap and closes it right back up.
       e.stopPropagation();
+      window.scrollTo({ top: 0 });
       openCloudSavePopover();
     });
     shell.querySelectorAll('[data-goal]').forEach(el => {
@@ -18648,9 +18791,9 @@
     if (!isCloudLoggedIn()) {
       shell.innerHTML = leaderboardCardShellHtml(`
         <p class="cloud-save-text" style="margin:0 0 10px;">Log in to KYJ-Cloud to see how your streak stacks up against everyone else syncing progress.</p>
-        <button type="button" class="btn" id="leaderboardLoginBtn">Log in to KYJ-Cloud</button>`);
+        <button type="button" class="btn" id="leaderboardLoginBtn">Log in / Sign up</button>`);
       const btn = document.getElementById('leaderboardLoginBtn');
-      if (btn) btn.addEventListener('click', (e) => { e.stopPropagation(); openCloudSavePopover(); });
+      if (btn) btn.addEventListener('click', (e) => { e.stopPropagation(); window.scrollTo({ top: 0 }); openCloudSavePopover(); });
       return;
     }
 
