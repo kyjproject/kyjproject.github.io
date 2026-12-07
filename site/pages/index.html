@@ -3293,6 +3293,82 @@
     input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea { font-size: 16px !important; }
   }
 
+  /* ---------- Menu emojis ----------
+     Added with ::before so the buttons' text (page titles, tour, search) is unchanged. */
+  .mobile-nav-item[data-view="home"]::before { content: "🏠"; }
+  .mobile-nav-item[data-view="browse"]::before { content: "📖"; }
+  .mobile-nav-item[data-view="math"]::before { content: "🔢"; }
+  .mobile-nav-item[data-view="blueprints"]::before { content: "🧩"; }
+  .mobile-nav-item[data-view="practice"]::before { content: "🏋️"; }
+  .mobile-nav-item[data-view="test"]::before { content: "📝"; }
+  .mobile-nav-item[data-view="mock"]::before { content: "📋"; }
+  .mobile-nav-item[data-view="profile"]::before { content: "👤"; }
+  .mobile-nav-item[data-view="analysis"]::before { content: "📊"; }
+  .mobile-nav-item[data-view="review"]::before { content: "🔁"; }
+  .mobile-nav-item[data-view="notes"]::before { content: "🗒️"; }
+  .mobile-nav-item[data-view="leaderboard"]::before { content: "🏆"; }
+  .mobile-nav-item[data-view="lab"]::before { content: "🧪"; }
+  .mobile-nav-item[data-view="propose"]::before { content: "✍️"; }
+  .mobile-nav-item[data-view="competition"]::before { content: "⚔️"; }
+  .mobile-nav-item::before { display: inline-block; width: 1.9em; }
+  #presentationTabBtnMobile::before { content: "🎤"; }
+
+  /* Desktop tabs. Delete from here to "end desktop emojis" for text-only tabs on PC. */
+  .tabs .tab[data-view="home"]::before, .subtabs .tab[data-view="home"]::before { content: "🏠"; }
+  .tabs .tab[data-view="browse"]::before, .subtabs .tab[data-view="browse"]::before { content: "📖"; }
+  .tabs .tab[data-view="math"]::before, .subtabs .tab[data-view="math"]::before { content: "🔢"; }
+  .tabs .tab[data-view="blueprints"]::before, .subtabs .tab[data-view="blueprints"]::before { content: "🧩"; }
+  .tabs .tab[data-view="practice"]::before, .subtabs .tab[data-view="practice"]::before { content: "🏋️"; }
+  .tabs .tab[data-view="test"]::before, .subtabs .tab[data-view="test"]::before { content: "📝"; }
+  .tabs .tab[data-view="mock"]::before, .subtabs .tab[data-view="mock"]::before { content: "📋"; }
+  .tabs .tab[data-view="profile"]::before, .subtabs .tab[data-view="profile"]::before { content: "👤"; }
+  .tabs .tab[data-view="analysis"]::before, .subtabs .tab[data-view="analysis"]::before { content: "📊"; }
+  .tabs .tab[data-view="review"]::before, .subtabs .tab[data-view="review"]::before { content: "🔁"; }
+  .tabs .tab[data-view="notes"]::before, .subtabs .tab[data-view="notes"]::before { content: "🗒️"; }
+  .tabs .tab[data-view="leaderboard"]::before, .subtabs .tab[data-view="leaderboard"]::before { content: "🏆"; }
+  .tabs .tab[data-view="lab"]::before, .subtabs .tab[data-view="lab"]::before { content: "🧪"; }
+  .tabs .tab[data-view="propose"]::before, .subtabs .tab[data-view="propose"]::before { content: "✍️"; }
+  .tabs .tab[data-view="competition"]::before, .subtabs .tab[data-view="competition"]::before { content: "⚔️"; }
+  #browseNavTrigger.tab[data-view="browse"]::before { content: "📚"; }
+  #presentationTabBtn::before { content: "🎤"; }
+  .tabs .tab::before, .subtabs .tab::before { margin-right: 6px; }
+  /* end desktop emojis */
+
+  /* Clearer phone menu: readable items, indented under divided section headings. */
+  @media (max-width: 760px) {
+    .mobile-nav-item { color: var(--ink); }
+    .mobile-nav-group-label ~ .mobile-nav-item { padding-left: 22px; }
+    .mobile-nav-group-label {
+      margin-top: 10px; padding: 14px 14px 6px; border-top: 1px solid var(--rule);
+      font-size: 12px; font-weight: 800; color: var(--accent-ink);
+    }
+    .mobile-nav-panel > * { flex-shrink: 0; }
+  }
+
+  /* ---------- Tablets (761px to 1100px) ---------- */
+  @media (min-width: 761px) and (max-width: 1100px) {
+    .tabs, .subtabs { padding-left: 12px; padding-right: 12px; gap: 0; }
+    .tabs .tab, .subtabs .tab { padding-left: 9px; padding-right: 9px; font-size: 13px; white-space: nowrap; }
+    .tabs .tab::before, .subtabs .tab::before { margin-right: 4px; }
+  }
+  @media (min-width: 761px) and (max-width: 860px) {
+    .topbar { gap: 8px; padding-left: 14px; padding-right: 14px; }
+    .topbar .brand-logo { height: 30px; }
+    .tabs .tab { padding-left: 7px; padding-right: 7px; font-size: 12.5px; }
+    .tabs .tab::before { margin-right: 3px; }
+    .tab-caret { margin-left: 2px; }
+    #statRow { gap: 8px; }
+    .cloud-save-trigger { padding: 0 10px; font-size: 12.5px; }
+    .cloud-sync-btn:not([hidden]) ~ #cloudSaveTriggerBtn .cloud-save-trigger-label { max-width: 80px; }
+    #versionWrap { display: none; } /* still reachable from search: "What's new" */
+  }
+  /* Touch tablets: finger-sized targets. */
+  @media (min-width: 761px) and (pointer: coarse) {
+    .tabs .tab, .subtabs .tab, .tab-dropdown-item { min-height: 44px; }
+    .chip, .btn { min-height: 40px; }
+    .filter-opt { min-height: 36px; }
+  }
+
   /* Smallest phones (320px wide). */
   @media (max-width: 360px) {
     .topbar { gap: 8px 6px; padding-left: 12px; padding-right: 12px; }
@@ -8435,6 +8511,15 @@
   // Guide tab used to carry its own hand-written copy of this; now it just
   // links here instead, so there's a single place to add a new entry.
   const CHANGELOG = [
+    { version: 'v3.1', date: 'Dec 7', title: 'Easier login, and better on phones and tablets', lede: 'Signing in and syncing are easier to find, guests can look around before making an account, and the layout fits smaller screens.', items: [
+      { name: 'Log in / Sign up button and one-click sync', desc: 'A labeled button replaces the cloud icon. Once logged in, the button next to your username syncs in one click and spins while it works.' },
+      { name: 'Simpler signup', desc: 'No more confirm-password box: show your password instead, or have one made for you. Don\u2019t use a real password.' },
+      { name: 'Save-your-progress reminder', desc: 'After 10 completed questions, a 3-day streak or a mock exam, a small card suggests an account. It never appears during an exam, and stops after you dismiss it three times.' },
+      { name: 'Look around without an account', desc: 'Anyone can view the leaderboard and blueprints. Logging in is only needed to take part.' },
+      { name: 'Phones and tablets', desc: 'A tidier header, a clearer menu, collapsible Browse filters, and leaderboard rows and popups that fit the screen.' },
+      { name: 'Menu emojis', desc: 'Every section now has its own emoji, on phones and computers.' },
+      { name: 'Fixes', desc: 'The Propose tab\u2019s login button works, blueprint search keeps your cursor while you type, and logged-in accounts no longer show as "Student" by default.' },
+    ] },
     { version: 'v3.0', date: 'Dec 3', title: 'Mock retakes', lede: 'Take any past mock again as pure practice.', items: [
       { name: 'Retake a past mock', desc: 'Press ↻ Retake on any mock in your history to run the same questions in the same order. Retakes are listed under the first attempt (2nd, 3rd, …) with a comparison of what you fixed, missed again, or newly missed. They never change your score trend, XP, best score or skill stats.' },
       { name: 'Improvement score and memory check', desc: 'A retake shows what share of your first-attempt misses you now get right, and your first and new answer for each question. History suggests waiting two weeks between sittings and labels retakes taken sooner.' },
