@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-12-07T15:05:57.749Z",
+  "exportedAt": "2026-12-07T15:46:47.713Z",
   "progress": {
     "10691563": "review",
     "36783511": "done",
@@ -2858,30 +2858,6 @@
       "count": 2,
       "lastTs": 1787297697502
     },
-    "0a5e8e10": {
-      "count": 1,
-      "lastTs": 1796138680411
-    },
-    "17f65415": {
-      "count": 4,
-      "lastTs": 1796138844260
-    },
-    "73b108f1": {
-      "count": 1,
-      "lastTs": 1796138700522
-    },
-    "009a0103": {
-      "count": 1,
-      "lastTs": 1796138702561
-    },
-    "2ceaaedf": {
-      "count": 1,
-      "lastTs": 1796138704775
-    },
-    "b346d913": {
-      "count": 1,
-      "lastTs": 1796138708890
-    },
     "a0120582": {
       "count": 30,
       "lastTs": 1794363190839
@@ -3161,6 +3137,30 @@
     "455fd7e9": {
       "count": 1,
       "lastTs": 1790072246052
+    },
+    "0a5e8e10": {
+      "count": 1,
+      "lastTs": 1796138680411
+    },
+    "17f65415": {
+      "count": 4,
+      "lastTs": 1796138844260
+    },
+    "73b108f1": {
+      "count": 1,
+      "lastTs": 1796138700522
+    },
+    "009a0103": {
+      "count": 1,
+      "lastTs": 1796138702561
+    },
+    "2ceaaedf": {
+      "count": 1,
+      "lastTs": 1796138704775
+    },
+    "b346d913": {
+      "count": 1,
+      "lastTs": 1796138708890
     }
   },
   "blueprints": [
@@ -3312,36 +3312,6 @@
     }
   ],
   "timeStats": {
-    "2026-12-07": {
-      "totalMs": 110001,
-      "viewMs": {
-        "propose": 65000,
-        "browse": 45001
-      },
-      "categoryMs": {}
-    },
-    "2026-12-03": {
-      "totalMs": 287226,
-      "viewMs": {
-        "mock": 162222,
-        "practice": 30001,
-        "profile": 40002,
-        "leaderboard": 55001
-      },
-      "categoryMs": {
-        "Vocab": 80016,
-        "Functions": 5001
-      }
-    },
-    "2026-12-01": {
-      "totalMs": 99293,
-      "viewMs": {
-        "browse": 9627,
-        "analysis": 74665,
-        "profile": 15001
-      },
-      "categoryMs": {}
-    },
     "2026-09-17": {
       "totalMs": 211498,
       "viewMs": {
@@ -3854,6 +3824,40 @@
         "propose": 14998
       },
       "categoryMs": {}
+    },
+    "2026-12-07": {
+      "totalMs": 110001,
+      "viewMs": {
+        "home": 10000,
+        "leaderboard": 25006,
+        "mock": 9999,
+        "competition": 15001,
+        "propose": 65000,
+        "browse": 45001
+      },
+      "categoryMs": {}
+    },
+    "2026-12-03": {
+      "totalMs": 287226,
+      "viewMs": {
+        "mock": 162222,
+        "practice": 30001,
+        "profile": 40002,
+        "leaderboard": 55001
+      },
+      "categoryMs": {
+        "Vocab": 80016,
+        "Functions": 5001
+      }
+    },
+    "2026-12-01": {
+      "totalMs": 99293,
+      "viewMs": {
+        "browse": 9627,
+        "analysis": 74665,
+        "profile": 15001
+      },
+      "categoryMs": {}
     }
   },
   "answerTimeLog": {
@@ -4012,5 +4016,5 @@
       }
     ]
   },
-  "clientUpdatedAt": 1796655955075
+  "clientUpdatedAt": 1796658403421
 }
