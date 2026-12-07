@@ -1447,6 +1447,11 @@
   .cloud-sync-btn[data-sync="err"] { color: var(--incorrect); border-color: var(--incorrect); }
   @keyframes cloud-sync-spin { to { transform: rotate(360deg); } }
   @keyframes cloud-sync-pop { 40% { transform: scale(1.18); } }
+  .guest-nudge {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    margin: 0 0 14px; padding: 10px 14px; border: 1px solid var(--accent); border-radius: 10px;
+    background: var(--accent-soft); font-family: var(--sans); font-size: 13px; color: var(--ink);
+  }
   .cloud-password-hint { font-family: var(--sans); font-size: 11.5px; line-height: 1.4; color: var(--incorrect); margin: 0 0 5px; }
   .signup-nudge {
     position: fixed; bottom: 20px; right: 20px; z-index: 450; width: min(320px, calc(100vw - 32px));
@@ -3244,6 +3249,59 @@
     .bb-directions, .bb-review-page { padding: 24px 18px 40px; }
   }
 
+  .filters-toggle { display: none; }
+  /* Tablets and narrow windows: tighten the header so it stays on one row. */
+  @media (min-width: 761px) and (max-width: 960px) {
+    .topbar { gap: 12px; padding-left: 18px; padding-right: 18px; }
+    .topbar .brand-logo { height: 34px; }
+    #statRow { gap: 10px; }
+    #statRow .l { font-size: 9px; }
+  }
+  #bpBrowserSearch { width: 100%; padding: 9px 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 13px; }
+  @media (max-width: 760px) {
+    /* Header in two rows: logo + account + menu, then stats + icons. */
+    .topbar { gap: 10px 8px; padding: 12px 16px; }
+    .topbar::after { content: ''; order: 4; flex-basis: 100%; height: 0; margin-top: -10px; }
+    #brandLogoBtn { order: 1; }
+    #cloudSaveWrap { order: 2; margin-left: auto; }
+    #mobileMenuBtn { order: 3; margin-left: 0; }
+    #statRow { order: 5; gap: 10px; margin-right: auto; }
+    #versionWrap { order: 6; }
+    #themeToggleBtn { order: 7; }
+    #paletteTriggerBtn { order: 8; }
+    .topbar .feedback-wrap { order: 9; margin: 0; }
+    .brand-logo { height: 28px; }
+    #statRow .l { font-size: 8px; }
+    #statRow .stat:nth-child(3) { display: none; } /* Best Score: no room on a phone */
+    #themeToggleBtn, #paletteTriggerBtn, #feedbackTriggerBtn { width: 34px; height: 34px; margin: 0; }
+    .cloud-save-trigger-label { max-width: 112px; }
+    .cloud-sync-btn:not([hidden]) ~ #cloudSaveTriggerBtn .cloud-save-trigger-label { max-width: 70px; }
+    .cloud-save-popover { position: fixed; top: 62px; left: 16px; right: 16px; width: auto; max-height: calc(100vh - 78px); overflow-y: auto; }
+    .feedback-popover { left: auto; right: 0; }
+
+    .filters-toggle { display: block; margin: 12px 16px; padding: 10px; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper-raised); color: var(--ink); font-family: var(--sans); font-size: 14px; font-weight: 600; cursor: pointer; }
+    .browse-layout .filters:not(.open) { display: none; }
+    body.tour-active .browse-layout .filters { display: flex; }
+
+    .lb-row { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .lb-name, .lb-badges { grid-column: 1 / -1; }
+    .guest-nudge-btn { width: 100%; }
+    .bp-table-head { margin-bottom: 8px; }
+    #labContentWidth { min-width: 0; width: 0; }
+
+    /* iPhones zoom the whole page when a focused field is under 16px. */
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea { font-size: 16px !important; }
+  }
+
+  /* Smallest phones (320px wide). */
+  @media (max-width: 360px) {
+    .topbar { gap: 8px 6px; padding-left: 12px; padding-right: 12px; }
+    .brand-logo { height: 22px; }
+    .cloud-save-trigger { font-size: 12px; padding: 0 9px; gap: 5px; }
+    #statRow { display: none; }
+    #versionWrap { margin-right: auto; }
+  }
+
   /* ---------- Print/PDF export (Mock Exam, Test, Practice) ----------
      #printSheet is built off-screen by exportPrintSheetAsPdf() (see the app
      script) and only shown for the actual print pass, so the browser's
@@ -3554,6 +3612,7 @@
 
   <div class="view" id="view-browse">
     <div class="browse-layout">
+      <button type="button" class="filters-toggle" aria-expanded="false">Show filters</button>
       <aside class="filters">
         <div class="filter-group" id="categoryFilterGroup">
           <h3>Category</h3>
@@ -3615,6 +3674,7 @@
 
   <div class="view" id="view-math">
     <div class="browse-layout">
+      <button type="button" class="filters-toggle" aria-expanded="false">Show filters</button>
       <aside class="filters">
         <div class="filter-group" id="categoryFilterGroupMath">
           <h3>Category</h3>
@@ -8887,6 +8947,7 @@
     currentTourKey = (key && TOURS[key]) ? key : 'main';
     currentTourSteps = TOURS[currentTourKey];
     document.getElementById('tourRoot').style.display = 'block';
+    document.body.classList.add('tour-active');
     goToTourStep(0);
     tourResizeHandler = () => positionTourStep();
     window.addEventListener('resize', tourResizeHandler);
@@ -8894,6 +8955,7 @@
   }
 
   function endTour() {
+    document.body.classList.remove('tour-active');
     document.getElementById('tourRoot').style.display = 'none';
     if (tourResizeHandler) {
       window.removeEventListener('resize', tourResizeHandler);
@@ -9667,6 +9729,15 @@
     return `${words[r[0] % words.length]}-${words[r[1] % words.length]}-${words[r[2] % words.length]}-${10 + (r[3] % 90)}`;
   }
 
+  // While logged in, an unset display name falls back to the username.
+  function useUsernameAsProfileName() {
+    const username = getCloudUsername();
+    if (!username || isPresentationUser()) return;
+    if (state.profile.name && state.profile.name !== DEFAULT_PROFILE_NAME) return;
+    state.profile = { ...state.profile, name: username.slice(0, 24) };
+    saveProfile();
+  }
+
   function renderCloudSavePopover() {
     if (!cloudSavePopover) return;
     const closeHeadHtml = `
@@ -9785,6 +9856,7 @@
           renderCloudSavePopover();
           renderProfile();
           renderPropose();
+          refreshGuestViews();
         } catch (err) {
           const freshStatus = document.getElementById('cloudSaveStatus');
           if (freshStatus) {
@@ -9903,7 +9975,14 @@
       renderCloudSavePopover();
       renderProfile();
       renderPropose();
+      refreshGuestViews();
     });
+  }
+
+  function refreshGuestViews() {
+    const filled = id => { const el = document.getElementById(id); return el && el.innerHTML.trim(); };
+    if (filled('leaderboardShell')) renderLeaderboard();
+    if (filled('blueprintsShell')) renderBlueprintsBrowser();
   }
 
   const cloudSaveTriggerBtn = document.getElementById('cloudSaveTriggerBtn');
@@ -9952,6 +10031,20 @@
     }
     closeCloudSavePopover();
   });
+
+  // Capture phase, so the click never reaches the click-outside-to-close listener.
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest || !e.target.closest('[data-open-auth]')) return;
+    e.stopPropagation();
+    window.scrollTo({ top: 0 });
+    openCloudSavePopover('signup');
+  }, true);
+
+  document.querySelectorAll('.filters-toggle').forEach(btn => btn.addEventListener('click', () => {
+    const open = btn.nextElementSibling.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? 'Hide filters' : 'Show filters';
+  }));
 
   const cloudSyncBtn = document.getElementById('cloudSyncBtn');
   if (cloudSyncBtn) cloudSyncBtn.addEventListener('click', async () => {
@@ -10026,6 +10119,8 @@
   }
   setInterval(maybeShowSignupNudge, 3000);
 
+  // Accounts that logged in before ever picking a name still say "Student".
+  useUsernameAsProfileName();
   updateCloudSaveTriggerState();
   // Covers a returning visitor whose login persisted in localStorage from a
   // previous visit — same prefetch a fresh login triggers above, just also
@@ -11908,6 +12003,7 @@
         ? mine.map(bp => itemHtml(bp, { source: 'mine' })).join('')
         : `<p class="cloud-save-text">You haven't saved any blueprints here yet — set up the scope/count/mix below the way you like, then use "💾 Save current setup".</p>`;
       if (ui.shareStatus) tabBodyHtml += `<p class="cloud-save-status ${ui.shareStatus.ok ? 'ok' : 'err'}">${escapeHtml(ui.shareStatus.text)}</p>`;
+      tabBodyHtml += guestNudgeHtml('Log in to share your blueprints with others.');
     } else if (ui.tab === 'community') {
       if (ui.communityError) {
         tabBodyHtml = `<p class="cloud-save-status err">${escapeHtml(ui.communityError)}</p>`;
@@ -12175,6 +12271,7 @@
       <div class="config-card">
         <div class="bp-table-head"><h2 style="margin:0;">📋 Browse Blueprints</h2></div>
         <p class="lede">Every official preset plus every community-shared blueprint, across Test, Practice, and Mock Exam — search, filter, and sort by what's popular. Open the matching builder to actually apply one.</p>
+        ${guestNudgeHtml('Browse and use any blueprint. Log in to share your own.')}
         <div class="config-row">
           <label>🔎 Search</label>
           <input type="text" id="bpBrowserSearch" placeholder="Search by name or author…" value="${escapeHtml(st.search)}" />
@@ -12209,7 +12306,13 @@
       return;
     }
     const searchInput = document.getElementById('bpBrowserSearch');
-    if (searchInput) searchInput.addEventListener('input', () => { blueprintsBrowserState.search = searchInput.value; renderBlueprintsBrowser(); });
+    if (searchInput) searchInput.addEventListener('input', () => {
+      blueprintsBrowserState.search = searchInput.value;
+      const caret = searchInput.selectionStart;
+      renderBlueprintsBrowser();
+      const fresh = document.getElementById('bpBrowserSearch');
+      if (fresh) { fresh.focus(); fresh.setSelectionRange(caret, caret); }
+    });
     shell.querySelectorAll('[data-bp-browser-filter]').forEach(btn => {
       btn.addEventListener('click', () => { blueprintsBrowserState.viewFilter = btn.dataset.bpBrowserFilter; renderBlueprintsBrowser(); });
     });
@@ -18735,6 +18838,12 @@
   let leaderboardError = null;
   let leaderboardLoading = false;
 
+  // Shown above content guests can browse but not take part in.
+  function guestNudgeHtml(text) {
+    if (!CLOUD_SAVE_URL || isCloudLoggedIn()) return '';
+    return `<div class="guest-nudge"><span>${escapeHtml(text)}</span><button type="button" class="btn guest-nudge-btn" data-open-auth>Log in / Sign up</button></div>`;
+  }
+
   function leaderboardCardShellHtml(bodyHtml) {
     return `
       <div class="progress-summary">
@@ -18787,21 +18896,12 @@
       );
       return;
     }
-    if (!isCloudLoggedIn()) {
-      shell.innerHTML = leaderboardCardShellHtml(`
-        <p class="cloud-save-text" style="margin:0 0 10px;">Log in to KYJ-Cloud to see how your streak stacks up against everyone else syncing progress.</p>
-        <button type="button" class="btn" id="leaderboardLoginBtn">Log in / Sign up</button>`);
-      const btn = document.getElementById('leaderboardLoginBtn');
-      if (btn) btn.addEventListener('click', (e) => { e.stopPropagation(); window.scrollTo({ top: 0 }); openCloudSavePopover(); });
-      return;
-    }
-
     if (leaderboardLoading) return;
     if (!leaderboardEntries && !leaderboardError) {
       leaderboardLoading = true;
       shell.innerHTML = leaderboardCardShellHtml(`<p class="cloud-save-text" style="margin:0;">Loading…</p>`);
       try {
-        const result = await cloudSaveRequest('leaderboard', { username: getCloudUsername(), password: getCloudPassword() });
+        const result = await cloudSaveRequest('leaderboard', isCloudLoggedIn() ? { username: getCloudUsername(), password: getCloudPassword() } : {});
         leaderboardEntries = result.entries || [];
         leaderboardError = null;
       } catch (err) {
@@ -18815,6 +18915,7 @@
 
     if (leaderboardError) {
       shell.innerHTML = leaderboardCardShellHtml(`
+        ${guestNudgeHtml('Log in to join the leaderboard.')}
         <p class="cloud-save-text" style="margin:0 0 10px; color:var(--danger, #b3452c);">Couldn't load the leaderboard: ${escapeHtml(leaderboardError)}</p>
         <button type="button" class="btn" id="leaderboardRetryBtn">Retry</button>`);
       const retryBtn = document.getElementById('leaderboardRetryBtn');
@@ -18822,7 +18923,7 @@
       return;
     }
 
-    const me = getCloudUsername().toLowerCase();
+    const me = (getCloudUsername() || '').toLowerCase();
     const rows = leaderboardEntries.map(entry => {
       const counts = dailyCompletionCounts(entry.completionLog);
       const streaks = computeStreaks(counts);
@@ -18842,7 +18943,8 @@
     }
 
     shell.innerHTML = leaderboardCardShellHtml(
-      `<div class="lb-list">${rows.map(r => leaderboardRowHtml(r, r.username.toLowerCase() === me)).join('')}</div>`
+      `${guestNudgeHtml("You're not on this board yet. Log in to join and track your streak against everyone.")}
+      <div class="lb-list">${rows.map(r => leaderboardRowHtml(r, r.username.toLowerCase() === me)).join('')}</div>`
     );
   }
 
@@ -19214,15 +19316,13 @@
       saveDailyGoal(state.dailyGoal);
     }
     if (incomingProfile && typeof incomingProfile === 'object' && typeof incomingProfile.name === 'string' && incomingProfile.name.trim()) {
-      state.profile = { name: incomingProfile.name.trim().slice(0, 24), leaderboardOptOut: !!incomingProfile.leaderboardOptOut };
+      const incomingName = incomingProfile.name.trim().slice(0, 24);
+      // The placeholder name never overwrites a real one.
+      const name = incomingName === DEFAULT_PROFILE_NAME ? state.profile.name : incomingName;
+      state.profile = { name, leaderboardOptOut: !!incomingProfile.leaderboardOptOut };
       saveProfile();
-    } else if (!state.profile.name || state.profile.name === DEFAULT_PROFILE_NAME) {
-      const fallbackUsername = getCloudUsername();
-      if (fallbackUsername) {
-        state.profile = { ...state.profile, name: fallbackUsername.slice(0, 24) };
-        saveProfile();
-      }
     }
+    useUsernameAsProfileName();
     if (incomingFsrsCards && typeof incomingFsrsCards === 'object') {
       // Per-card, keep whichever side reflects the more recent real review
       // (last_review, tie-broken by reps) instead of an arbitrary

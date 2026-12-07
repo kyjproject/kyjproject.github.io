@@ -489,10 +489,10 @@ function badgesForUser_(titles, username) {
   return badges;
 }
 
+// Public: guests can view the board. Only logged-in users ever appear on it,
+// and anyone who opted out is left off below.
 function handleLeaderboard_(body) {
   var cfg = config_();
-  var check = checkCredentials_(cfg, body && body.username, body && body.password);
-  if (!check.ok) return check;
 
   var titles = loadUserTitles_(cfg);
   var users = loadUsers_(cfg).users;
