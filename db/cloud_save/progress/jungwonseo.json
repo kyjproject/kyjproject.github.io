@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-12-10T02:07:19.484Z",
+  "exportedAt": "2026-12-10T02:11:54.599Z",
   "progress": {},
   "tags": {},
   "notes": {},
@@ -21,7 +21,7 @@
   "skillStats": {
     "Nonlinear equations in one variable and systems of equations in two variables": {
       "correct": 2,
-      "total": 3,
+      "total": 4,
       "recent": [
         {
           "ts": 1796868397551,
@@ -34,9 +34,13 @@
         {
           "ts": 1796868426530,
           "correct": true
+        },
+        {
+          "ts": 1796868443467,
+          "correct": false
         }
       ],
-      "lastAttemptTs": 1796868426530
+      "lastAttemptTs": 1796868443467
     }
   },
   "progressFocus": [
@@ -49,16 +53,16 @@
   "blueprints": [],
   "timeStats": {
     "2026-12-10": {
-      "totalMs": 348913,
+      "totalMs": 506630,
       "viewMs": {
         "home": 75048,
-        "leaderboard": 60043,
-        "practice": 203814,
+        "leaderboard": 192740,
+        "practice": 228834,
         "mock": 10008
       },
       "categoryMs": {
         "Algebra": 5004,
-        "Advanced Math": 106832
+        "Advanced Math": 131852
       }
     }
   },
@@ -80,7 +84,13 @@
         "ts": 1796868426530,
         "ms": 10853
       }
+    ],
+    "95b69a20": [
+      {
+        "ts": 1796868443467,
+        "ms": 15361
+      }
     ]
   },
-  "clientUpdatedAt": 1796868435354
+  "clientUpdatedAt": 1796868711078
 }
