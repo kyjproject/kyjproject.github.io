@@ -1,8 +1,10 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-12-14T13:28:48.998Z",
-  "progress": {},
+  "exportedAt": "2026-12-14T13:31:48.691Z",
+  "progress": {
+    "ea278c09": "review"
+  },
   "tags": {},
   "notes": {},
   "mathOverrides": {},
@@ -29,10 +31,10 @@
   "blueprints": [],
   "timeStats": {
     "2026-12-14": {
-      "totalMs": 3688790,
+      "totalMs": 3868931,
       "viewMs": {
         "home": 24340,
-        "mock": 3664450
+        "mock": 3844591
       },
       "categoryMs": {
         "Vocab": 275191,
@@ -45,13 +47,13 @@
         "Grammar": 185143,
         "Transitions": 275213,
         "Notes": 215167,
-        "Advanced Math": 215165,
-        "Algebra": 200153,
-        "Geometry and Trigonometry": 200208,
-        "Problem-Solving and Data Analysis": 184119
+        "Advanced Math": 250191,
+        "Algebra": 305236,
+        "Geometry and Trigonometry": 220224,
+        "Problem-Solving and Data Analysis": 204135
       }
     }
   },
   "answerTimeLog": {},
-  "clientUpdatedAt": 1797254924669
+  "clientUpdatedAt": 1797255104810
 }
