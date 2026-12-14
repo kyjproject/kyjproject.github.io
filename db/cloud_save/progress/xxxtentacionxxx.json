@@ -1,12 +1,16 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-12-14T08:30:20.374Z",
-  "progress": {},
+  "exportedAt": "2026-12-14T08:33:20.188Z",
+  "progress": {
+    "accc2b85": "done"
+  },
   "tags": {},
   "notes": {},
   "mathOverrides": {},
-  "completionLog": {},
+  "completionLog": {
+    "accc2b85": "2026-12-14T08:31:56.608Z"
+  },
   "bonusXp": 0,
   "dailyGoal": 10,
   "profile": {
@@ -18,7 +22,43 @@
   "mockRetakes": [],
   "testHistory": [],
   "rwOverrides": {},
-  "skillStats": {},
+  "skillStats": {
+    "Boundaries": {
+      "correct": 7,
+      "total": 7,
+      "recent": [
+        {
+          "ts": 1797237074376,
+          "correct": true
+        },
+        {
+          "ts": 1797237108539,
+          "correct": true
+        },
+        {
+          "ts": 1797237111290,
+          "correct": true
+        },
+        {
+          "ts": 1797237112507,
+          "correct": true
+        },
+        {
+          "ts": 1797237113308,
+          "correct": true
+        },
+        {
+          "ts": 1797237129602,
+          "correct": true
+        },
+        {
+          "ts": 1797237196646,
+          "correct": true
+        }
+      ],
+      "lastAttemptTs": 1797237196646
+    }
+  },
   "progressFocus": [
     "Easy",
     "Medium",
@@ -33,6 +73,10 @@
     "accc2b85": {
       "count": 1,
       "lastTs": 1797236864189
+    },
+    "df8ef92f": {
+      "count": 1,
+      "lastTs": 1797237140952
     }
   },
   "blueprints": [],
@@ -58,13 +102,42 @@
       "categoryMs": {}
     },
     "2026-12-14": {
-      "totalMs": 180122,
+      "totalMs": 345269,
       "viewMs": {
-        "browse": 180122
+        "browse": 345269
       },
       "categoryMs": {}
     }
   },
-  "answerTimeLog": {},
-  "clientUpdatedAt": 1797237017948
+  "answerTimeLog": {
+    "accc2b85": [
+      {
+        "ts": 1797237108539,
+        "ms": 3559
+      },
+      {
+        "ts": 1797237111290,
+        "ms": 1525
+      },
+      {
+        "ts": 1797237112507,
+        "ms": 642
+      },
+      {
+        "ts": 1797237113308,
+        "ms": 316
+      },
+      {
+        "ts": 1797237129602,
+        "ms": 7376
+      }
+    ],
+    "df8ef92f": [
+      {
+        "ts": 1797237196646,
+        "ms": 55694
+      }
+    ]
+  },
+  "clientUpdatedAt": 1797237198094
 }
