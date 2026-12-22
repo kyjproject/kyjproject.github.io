@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-12-22T09:34:27.053Z",
+  "exportedAt": "2026-12-22T09:37:26.929Z",
   "progress": {
     "68298043": "review",
     "a56a50e6": "review",
@@ -52,7 +52,9 @@
     "536832c0": "done",
     "32dc74a4": "review",
     "1d670e5f": "done",
-    "78eae128": "done"
+    "78eae128": "done",
+    "9502a1aa": "done",
+    "6c28bdc9": "done"
   },
   "tags": {},
   "notes": {},
@@ -96,7 +98,9 @@
     "a1397504": "2026-12-22T09:25:56.071Z",
     "536832c0": "2026-12-22T09:27:50.286Z",
     "1d670e5f": "2026-12-22T09:30:56.931Z",
-    "78eae128": "2026-12-22T09:32:20.415Z"
+    "78eae128": "2026-12-22T09:32:20.415Z",
+    "9502a1aa": "2026-12-22T09:35:04.441Z",
+    "6c28bdc9": "2026-12-22T09:36:16.441Z"
   },
   "bonusXp": 0,
   "dailyGoal": 10,
@@ -167,7 +171,7 @@
     },
     "Nonlinear equations in one variable and systems of equations in two variables": {
       "correct": 4,
-      "total": 6,
+      "total": 8,
       "recent": [
         {
           "ts": 1797930146809,
@@ -192,9 +196,17 @@
         {
           "ts": 1797931665593,
           "correct": true
+        },
+        {
+          "ts": 1797932155018,
+          "correct": false
+        },
+        {
+          "ts": 1797932227354,
+          "correct": false
         }
       ],
-      "lastAttemptTs": 1797931665593
+      "lastAttemptTs": 1797932227354
     },
     "Nonlinear functions": {
       "correct": 9,
@@ -399,9 +411,9 @@
       "categoryMs": {}
     },
     "2026-12-22": {
-      "totalMs": 892699,
+      "totalMs": 957708,
       "viewMs": {
-        "math": 892699
+        "math": 957708
       },
       "categoryMs": {}
     }
@@ -872,7 +884,19 @@
         "ts": 1797932029063,
         "ms": 1161
       }
+    ],
+    "6c28bdc9": [
+      {
+        "ts": 1797932155018,
+        "ms": 49638
+      }
+    ],
+    "c9d2651d": [
+      {
+        "ts": 1797932227354,
+        "ms": 23587
+      }
     ]
   },
-  "clientUpdatedAt": 1797932064543
+  "clientUpdatedAt": 1797932244556
 }
