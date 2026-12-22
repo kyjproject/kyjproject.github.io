@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-12-22T09:07:26.603Z",
+  "exportedAt": "2026-12-22T09:10:27.146Z",
   "progress": {
     "68298043": "review",
     "a56a50e6": "review",
@@ -38,7 +38,9 @@
     "6651abfd": "done",
     "853a1faa": "done",
     "2d1e5eff": "done",
-    "005e9982": "review"
+    "005e9982": "review",
+    "65244c8d": "done",
+    "5822c232": "done"
   },
   "tags": {},
   "notes": {},
@@ -70,7 +72,9 @@
     "32d4b9ec": "2026-10-22T09:59:35.267Z",
     "6651abfd": "2026-10-22T10:00:20.811Z",
     "853a1faa": "2026-10-22T10:01:30.421Z",
-    "2d1e5eff": "2026-12-22T09:02:30.858Z"
+    "2d1e5eff": "2026-12-22T09:02:30.858Z",
+    "65244c8d": "2026-12-22T09:07:34.075Z",
+    "5822c232": "2026-12-22T09:08:55.084Z"
   },
   "bonusXp": 0,
   "dailyGoal": 10,
@@ -140,8 +144,8 @@
       "lastAttemptTs": 1792663289357
     },
     "Nonlinear equations in one variable and systems of equations in two variables": {
-      "correct": 1,
-      "total": 2,
+      "correct": 2,
+      "total": 3,
       "recent": [
         {
           "ts": 1797930146809,
@@ -150,9 +154,13 @@
         {
           "ts": 1797930345464,
           "correct": false
+        },
+        {
+          "ts": 1797930447751,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1797930345464
+      "lastAttemptTs": 1797930447751
     },
     "Nonlinear functions": {
       "correct": 1,
@@ -164,6 +172,17 @@
         }
       ],
       "lastAttemptTs": 1797930243108
+    },
+    "Equivalent expressions": {
+      "correct": 1,
+      "total": 1,
+      "recent": [
+        {
+          "ts": 1797930533299,
+          "correct": true
+        }
+      ],
+      "lastAttemptTs": 1797930533299
     }
   },
   "progressFocus": [
@@ -294,9 +313,9 @@
       "categoryMs": {}
     },
     "2026-12-22": {
-      "totalMs": 105053,
+      "totalMs": 210076,
       "viewMs": {
-        "math": 105053
+        "math": 210076
       },
       "categoryMs": {}
     }
@@ -653,7 +672,19 @@
         "ts": 1797930243108,
         "ms": 88869
       }
+    ],
+    "65244c8d": [
+      {
+        "ts": 1797930447751,
+        "ms": 40920
+      }
+    ],
+    "5822c232": [
+      {
+        "ts": 1797930533299,
+        "ms": 77992
+      }
     ]
   },
-  "clientUpdatedAt": 1797930444288
+  "clientUpdatedAt": 1797930624325
 }
