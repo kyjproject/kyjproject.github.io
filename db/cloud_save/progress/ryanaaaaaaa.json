@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-12-22T09:40:26.948Z",
+  "exportedAt": "2026-12-22T09:43:26.937Z",
   "progress": {
     "68298043": "review",
     "a56a50e6": "review",
@@ -55,7 +55,8 @@
     "78eae128": "done",
     "9502a1aa": "done",
     "6c28bdc9": "done",
-    "c9d2651d": "review"
+    "c9d2651d": "review",
+    "eafd61d3": "done"
   },
   "tags": {},
   "notes": {},
@@ -101,7 +102,8 @@
     "1d670e5f": "2026-12-22T09:30:56.931Z",
     "78eae128": "2026-12-22T09:32:20.415Z",
     "9502a1aa": "2026-12-22T09:35:04.441Z",
-    "6c28bdc9": "2026-12-22T09:36:16.441Z"
+    "6c28bdc9": "2026-12-22T09:36:16.441Z",
+    "eafd61d3": "2026-12-22T09:41:09.180Z"
   },
   "bonusXp": 0,
   "dailyGoal": 10,
@@ -265,8 +267,8 @@
       "lastAttemptTs": 1797932029063
     },
     "Equivalent expressions": {
-      "correct": 3,
-      "total": 3,
+      "correct": 4,
+      "total": 4,
       "recent": [
         {
           "ts": 1797930533299,
@@ -279,9 +281,13 @@
         {
           "ts": 1797931553177,
           "correct": true
+        },
+        {
+          "ts": 1797932466175,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1797931553177
+      "lastAttemptTs": 1797932466175
     }
   },
   "progressFocus": [
@@ -412,9 +418,9 @@
       "categoryMs": {}
     },
     "2026-12-22": {
-      "totalMs": 972720,
+      "totalMs": 997726,
       "viewMs": {
-        "math": 972720
+        "math": 997726
       },
       "categoryMs": {}
     }
@@ -897,7 +903,13 @@
         "ts": 1797932227354,
         "ms": 23587
       }
+    ],
+    "eafd61d3": [
+      {
+        "ts": 1797932466175,
+        "ms": 94113
+      }
     ]
   },
-  "clientUpdatedAt": 1797932424573
+  "clientUpdatedAt": 1797932604598
 }
