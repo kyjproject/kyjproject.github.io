@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-12-22T09:13:26.917Z",
+  "exportedAt": "2026-12-22T09:16:27.022Z",
   "progress": {
     "68298043": "review",
     "a56a50e6": "review",
@@ -40,7 +40,9 @@
     "2d1e5eff": "done",
     "005e9982": "review",
     "65244c8d": "done",
-    "5822c232": "done"
+    "5822c232": "done",
+    "fe81a236": "done",
+    "54bf74ea": "done"
   },
   "tags": {},
   "notes": {},
@@ -74,7 +76,9 @@
     "853a1faa": "2026-10-22T10:01:30.421Z",
     "2d1e5eff": "2026-12-22T09:02:30.858Z",
     "65244c8d": "2026-12-22T09:07:34.075Z",
-    "5822c232": "2026-12-22T09:08:55.084Z"
+    "5822c232": "2026-12-22T09:08:55.084Z",
+    "fe81a236": "2026-12-22T09:15:26.246Z",
+    "54bf74ea": "2026-12-22T09:15:58.785Z"
   },
   "bonusXp": 0,
   "dailyGoal": 10,
@@ -145,7 +149,7 @@
     },
     "Nonlinear equations in one variable and systems of equations in two variables": {
       "correct": 2,
-      "total": 3,
+      "total": 4,
       "recent": [
         {
           "ts": 1797930146809,
@@ -158,20 +162,32 @@
         {
           "ts": 1797930447751,
           "correct": true
+        },
+        {
+          "ts": 1797930973700,
+          "correct": false
         }
       ],
-      "lastAttemptTs": 1797930447751
+      "lastAttemptTs": 1797930973700
     },
     "Nonlinear functions": {
-      "correct": 1,
-      "total": 1,
+      "correct": 3,
+      "total": 3,
       "recent": [
         {
           "ts": 1797930243108,
           "correct": true
+        },
+        {
+          "ts": 1797930846811,
+          "correct": true
+        },
+        {
+          "ts": 1797930954083,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1797930243108
+      "lastAttemptTs": 1797930954083
     },
     "Equivalent expressions": {
       "correct": 1,
@@ -313,9 +329,9 @@
       "categoryMs": {}
     },
     "2026-12-22": {
-      "totalMs": 270087,
+      "totalMs": 300115,
       "viewMs": {
-        "math": 270087
+        "math": 300115
       },
       "categoryMs": {}
     }
@@ -684,7 +700,25 @@
         "ts": 1797930533299,
         "ms": 77992
       }
+    ],
+    "fe81a236": [
+      {
+        "ts": 1797930846811,
+        "ms": 64689
+      }
+    ],
+    "54bf74ea": [
+      {
+        "ts": 1797930954083,
+        "ms": 26887
+      }
+    ],
+    "8217606b": [
+      {
+        "ts": 1797930973701,
+        "ms": 13905
+      }
     ]
   },
-  "clientUpdatedAt": 1797930804363
+  "clientUpdatedAt": 1797930984395
 }
