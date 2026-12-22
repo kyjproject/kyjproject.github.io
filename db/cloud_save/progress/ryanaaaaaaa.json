@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-12-22T09:31:27.591Z",
+  "exportedAt": "2026-12-22T09:34:27.053Z",
   "progress": {
     "68298043": "review",
     "a56a50e6": "review",
@@ -51,7 +51,8 @@
     "a1397504": "done",
     "536832c0": "done",
     "32dc74a4": "review",
-    "1d670e5f": "done"
+    "1d670e5f": "done",
+    "78eae128": "done"
   },
   "tags": {},
   "notes": {},
@@ -94,7 +95,8 @@
     "427f0eea": "2026-12-22T09:25:02.420Z",
     "a1397504": "2026-12-22T09:25:56.071Z",
     "536832c0": "2026-12-22T09:27:50.286Z",
-    "1d670e5f": "2026-12-22T09:30:56.931Z"
+    "1d670e5f": "2026-12-22T09:30:56.931Z",
+    "78eae128": "2026-12-22T09:32:20.415Z"
   },
   "bonusXp": 0,
   "dailyGoal": 10,
@@ -195,21 +197,9 @@
       "lastAttemptTs": 1797931665593
     },
     "Nonlinear functions": {
-      "correct": 8,
-      "total": 11,
+      "correct": 9,
+      "total": 15,
       "recent": [
-        {
-          "ts": 1797930243108,
-          "correct": true
-        },
-        {
-          "ts": 1797930846811,
-          "correct": true
-        },
-        {
-          "ts": 1797930954083,
-          "correct": true
-        },
         {
           "ts": 1797931248522,
           "correct": true
@@ -241,9 +231,25 @@
         {
           "ts": 1797931882025,
           "correct": true
+        },
+        {
+          "ts": 1797932018745,
+          "correct": false
+        },
+        {
+          "ts": 1797932023779,
+          "correct": false
+        },
+        {
+          "ts": 1797932026906,
+          "correct": false
+        },
+        {
+          "ts": 1797932029063,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1797931882025
+      "lastAttemptTs": 1797932029063
     },
     "Equivalent expressions": {
       "correct": 3,
@@ -393,9 +399,9 @@
       "categoryMs": {}
     },
     "2026-12-22": {
-      "totalMs": 812684,
+      "totalMs": 892699,
       "viewMs": {
-        "math": 812684
+        "math": 892699
       },
       "categoryMs": {}
     }
@@ -848,7 +854,25 @@
         "ts": 1797931882025,
         "ms": 3565
       }
+    ],
+    "9502a1aa": [
+      {
+        "ts": 1797932018745,
+        "ms": 77473
+      },
+      {
+        "ts": 1797932023779,
+        "ms": 1447
+      },
+      {
+        "ts": 1797932026906,
+        "ms": 801
+      },
+      {
+        "ts": 1797932029063,
+        "ms": 1161
+      }
     ]
   },
-  "clientUpdatedAt": 1797931884520
+  "clientUpdatedAt": 1797932064543
 }
