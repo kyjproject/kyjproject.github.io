@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-12-22T09:52:28.486Z",
+  "exportedAt": "2026-12-22T09:55:27.157Z",
   "progress": {
     "68298043": "review",
     "a56a50e6": "review",
@@ -62,7 +62,8 @@
     "455fd7e9": "review",
     "d9799723": "done",
     "68fb4847": "done",
-    "9298a52e": "done"
+    "9298a52e": "done",
+    "e24f00be": "review"
   },
   "tags": {},
   "notes": {},
@@ -240,12 +241,8 @@
     },
     "Nonlinear functions": {
       "correct": 11,
-      "total": 18,
+      "total": 19,
       "recent": [
-        {
-          "ts": 1797931708407,
-          "correct": false
-        },
         {
           "ts": 1797931710027,
           "correct": true
@@ -289,9 +286,13 @@
         {
           "ts": 1797932871120,
           "correct": true
+        },
+        {
+          "ts": 1797933162141,
+          "correct": false
         }
       ],
-      "lastAttemptTs": 1797932871120
+      "lastAttemptTs": 1797933162141
     },
     "Equivalent expressions": {
       "correct": 5,
@@ -449,9 +450,9 @@
       "categoryMs": {}
     },
     "2026-12-22": {
-      "totalMs": 1232726,
+      "totalMs": 1377750,
       "viewMs": {
-        "math": 1232726
+        "math": 1377750
       },
       "categoryMs": {}
     }
@@ -988,7 +989,13 @@
         "ts": 1797933111863,
         "ms": 34592
       }
+    ],
+    "e24f00be": [
+      {
+        "ts": 1797933162141,
+        "ms": 48059
+      }
     ]
   },
-  "clientUpdatedAt": 1797933144644
+  "clientUpdatedAt": 1797933324655
 }
