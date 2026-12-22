@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-12-22T09:43:26.937Z",
+  "exportedAt": "2026-12-22T09:46:27.022Z",
   "progress": {
     "68298043": "review",
     "a56a50e6": "review",
@@ -56,7 +56,8 @@
     "9502a1aa": "done",
     "6c28bdc9": "done",
     "c9d2651d": "review",
-    "eafd61d3": "done"
+    "eafd61d3": "done",
+    "80803aed": "review"
   },
   "tags": {},
   "notes": {},
@@ -173,8 +174,8 @@
       "lastAttemptTs": 1792663289357
     },
     "Nonlinear equations in one variable and systems of equations in two variables": {
-      "correct": 4,
-      "total": 8,
+      "correct": 5,
+      "total": 11,
       "recent": [
         {
           "ts": 1797930146809,
@@ -207,18 +208,26 @@
         {
           "ts": 1797932227354,
           "correct": false
+        },
+        {
+          "ts": 1797932711334,
+          "correct": false
+        },
+        {
+          "ts": 1797932712983,
+          "correct": false
+        },
+        {
+          "ts": 1797932714677,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1797932227354
+      "lastAttemptTs": 1797932714677
     },
     "Nonlinear functions": {
-      "correct": 9,
-      "total": 15,
+      "correct": 10,
+      "total": 16,
       "recent": [
-        {
-          "ts": 1797931248522,
-          "correct": true
-        },
         {
           "ts": 1797931478434,
           "correct": true
@@ -262,9 +271,13 @@
         {
           "ts": 1797932029063,
           "correct": true
+        },
+        {
+          "ts": 1797932612976,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1797932029063
+      "lastAttemptTs": 1797932612976
     },
     "Equivalent expressions": {
       "correct": 4,
@@ -418,9 +431,9 @@
       "categoryMs": {}
     },
     "2026-12-22": {
-      "totalMs": 997726,
+      "totalMs": 1107720,
       "viewMs": {
-        "math": 997726
+        "math": 1107720
       },
       "categoryMs": {}
     }
@@ -909,7 +922,27 @@
         "ts": 1797932466175,
         "ms": 94113
       }
+    ],
+    "80803aed": [
+      {
+        "ts": 1797932612976,
+        "ms": 142669
+      }
+    ],
+    "b40b491b": [
+      {
+        "ts": 1797932711334,
+        "ms": 22515
+      },
+      {
+        "ts": 1797932712983,
+        "ms": 835
+      },
+      {
+        "ts": 1797932714677,
+        "ms": 916
+      }
     ]
   },
-  "clientUpdatedAt": 1797932604598
+  "clientUpdatedAt": 1797932784611
 }
