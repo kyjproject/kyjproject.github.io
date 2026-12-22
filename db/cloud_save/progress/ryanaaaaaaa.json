@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-11-20T13:51:43.031Z",
+  "exportedAt": "2026-12-22T09:04:26.564Z",
   "progress": {
     "a56a50e6": "review",
     "4e564c4f": "review",
@@ -35,7 +35,8 @@
     "3dc26dc1": "done",
     "32d4b9ec": "done",
     "6651abfd": "done",
-    "853a1faa": "done"
+    "853a1faa": "done",
+    "2d1e5eff": "done"
   },
   "tags": {},
   "notes": {},
@@ -66,7 +67,8 @@
     "3dc26dc1": "2026-10-22T09:59:15.241Z",
     "32d4b9ec": "2026-10-22T09:59:35.267Z",
     "6651abfd": "2026-10-22T10:00:20.811Z",
-    "853a1faa": "2026-10-22T10:01:30.421Z"
+    "853a1faa": "2026-10-22T10:01:30.421Z",
+    "2d1e5eff": "2026-12-22T09:02:30.858Z"
   },
   "bonusXp": 0,
   "dailyGoal": 10,
@@ -76,6 +78,7 @@
   },
   "fsrsCards": {},
   "mockHistory": [],
+  "mockRetakes": [],
   "testHistory": [],
   "rwOverrides": {},
   "skillStats": {
@@ -133,6 +136,28 @@
         }
       ],
       "lastAttemptTs": 1792663289357
+    },
+    "Nonlinear equations in one variable and systems of equations in two variables": {
+      "correct": 1,
+      "total": 1,
+      "recent": [
+        {
+          "ts": 1797930146809,
+          "correct": true
+        }
+      ],
+      "lastAttemptTs": 1797930146809
+    },
+    "Nonlinear functions": {
+      "correct": 1,
+      "total": 1,
+      "recent": [
+        {
+          "ts": 1797930243108,
+          "correct": true
+        }
+      ],
+      "lastAttemptTs": 1797930243108
     }
   },
   "progressFocus": [
@@ -173,6 +198,10 @@
     "f3c0e374": {
       "count": 1,
       "lastTs": 1792583760358
+    },
+    "2d1e5eff": {
+      "count": 1,
+      "lastTs": 1797930093409
     }
   },
   "blueprints": [],
@@ -255,6 +284,13 @@
       "totalMs": 56051,
       "viewMs": {
         "browse": 56051
+      },
+      "categoryMs": {}
+    },
+    "2026-12-22": {
+      "totalMs": 65016,
+      "viewMs": {
+        "math": 65016
       },
       "categoryMs": {}
     }
@@ -593,7 +629,19 @@
         "ts": 1792663289357,
         "ms": 67488
       }
+    ],
+    "2d1e5eff": [
+      {
+        "ts": 1797930146810,
+        "ms": 53396
+      }
+    ],
+    "005e9982": [
+      {
+        "ts": 1797930243108,
+        "ms": 88869
+      }
     ]
   },
-  "clientUpdatedAt": 1795182699948
+  "clientUpdatedAt": 1797930264269
 }
