@@ -1,8 +1,9 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-12-22T09:04:26.564Z",
+  "exportedAt": "2026-12-22T09:07:26.603Z",
   "progress": {
+    "68298043": "review",
     "a56a50e6": "review",
     "4e564c4f": "review",
     "14bec4c8": "review",
@@ -36,7 +37,8 @@
     "32d4b9ec": "done",
     "6651abfd": "done",
     "853a1faa": "done",
-    "2d1e5eff": "done"
+    "2d1e5eff": "done",
+    "005e9982": "review"
   },
   "tags": {},
   "notes": {},
@@ -139,14 +141,18 @@
     },
     "Nonlinear equations in one variable and systems of equations in two variables": {
       "correct": 1,
-      "total": 1,
+      "total": 2,
       "recent": [
         {
           "ts": 1797930146809,
           "correct": true
+        },
+        {
+          "ts": 1797930345464,
+          "correct": false
         }
       ],
-      "lastAttemptTs": 1797930146809
+      "lastAttemptTs": 1797930345464
     },
     "Nonlinear functions": {
       "correct": 1,
@@ -288,14 +294,20 @@
       "categoryMs": {}
     },
     "2026-12-22": {
-      "totalMs": 65016,
+      "totalMs": 105053,
       "viewMs": {
-        "math": 65016
+        "math": 105053
       },
       "categoryMs": {}
     }
   },
   "answerTimeLog": {
+    "68298043": [
+      {
+        "ts": 1797930345464,
+        "ms": 61378
+      }
+    ],
     "a56a50e6": [
       {
         "ts": 1791462451841,
@@ -643,5 +655,5 @@
       }
     ]
   },
-  "clientUpdatedAt": 1797930264269
+  "clientUpdatedAt": 1797930444288
 }
