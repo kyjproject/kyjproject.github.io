@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-12-22T09:19:26.735Z",
+  "exportedAt": "2026-12-22T09:22:27.059Z",
   "progress": {
     "68298043": "review",
     "a56a50e6": "review",
@@ -42,7 +42,10 @@
     "65244c8d": "done",
     "5822c232": "done",
     "fe81a236": "done",
-    "54bf74ea": "done"
+    "54bf74ea": "done",
+    "8217606b": "review",
+    "a51ff0d6": "done",
+    "0e4cd7da": "done"
   },
   "tags": {},
   "notes": {},
@@ -78,7 +81,9 @@
     "65244c8d": "2026-12-22T09:07:34.075Z",
     "5822c232": "2026-12-22T09:08:55.084Z",
     "fe81a236": "2026-12-22T09:15:26.246Z",
-    "54bf74ea": "2026-12-22T09:15:58.785Z"
+    "54bf74ea": "2026-12-22T09:15:58.785Z",
+    "a51ff0d6": "2026-12-22T09:20:59.530Z",
+    "0e4cd7da": "2026-12-22T09:21:33.420Z"
   },
   "bonusXp": 0,
   "dailyGoal": 10,
@@ -148,8 +153,8 @@
       "lastAttemptTs": 1792663289357
     },
     "Nonlinear equations in one variable and systems of equations in two variables": {
-      "correct": 2,
-      "total": 4,
+      "correct": 3,
+      "total": 5,
       "recent": [
         {
           "ts": 1797930146809,
@@ -166,13 +171,17 @@
         {
           "ts": 1797930973700,
           "correct": false
+        },
+        {
+          "ts": 1797931289998,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1797930973700
+      "lastAttemptTs": 1797931289998
     },
     "Nonlinear functions": {
-      "correct": 3,
-      "total": 3,
+      "correct": 4,
+      "total": 4,
       "recent": [
         {
           "ts": 1797930243108,
@@ -185,9 +194,13 @@
         {
           "ts": 1797930954083,
           "correct": true
+        },
+        {
+          "ts": 1797931248522,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1797930954083
+      "lastAttemptTs": 1797931248522
     },
     "Equivalent expressions": {
       "correct": 1,
@@ -329,9 +342,9 @@
       "categoryMs": {}
     },
     "2026-12-22": {
-      "totalMs": 426238,
+      "totalMs": 486279,
       "viewMs": {
-        "math": 426238
+        "math": 486279
       },
       "categoryMs": {}
     }
@@ -718,7 +731,19 @@
         "ts": 1797930973701,
         "ms": 13905
       }
+    ],
+    "a51ff0d6": [
+      {
+        "ts": 1797931248523,
+        "ms": 133685
+      }
+    ],
+    "0e4cd7da": [
+      {
+        "ts": 1797931289998,
+        "ms": 29455
+      }
     ]
   },
-  "clientUpdatedAt": 1797931164415
+  "clientUpdatedAt": 1797931344449
 }
