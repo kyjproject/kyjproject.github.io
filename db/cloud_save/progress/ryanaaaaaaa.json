@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-12-22T11:37:57.491Z",
+  "exportedAt": "2026-12-23T10:00:08.347Z",
   "progress": {
     "68298043": "review",
     "a56a50e6": "review",
@@ -63,7 +63,8 @@
     "d9799723": "done",
     "68fb4847": "done",
     "9298a52e": "done",
-    "e24f00be": "review"
+    "e24f00be": "review",
+    "9c086e5a": "done"
   },
   "tags": {},
   "notes": {},
@@ -115,7 +116,8 @@
     "455fd7e9": "2026-12-22T09:48:33.127Z",
     "d9799723": "2026-12-22T09:49:19.452Z",
     "68fb4847": "2026-12-22T09:51:04.570Z",
-    "9298a52e": "2026-12-22T09:51:53.060Z"
+    "9298a52e": "2026-12-22T09:51:53.060Z",
+    "9c086e5a": "2026-12-23T09:58:53.657Z"
   },
   "bonusXp": 0,
   "dailyGoal": 10,
@@ -240,13 +242,9 @@
       "lastAttemptTs": 1797933111863
     },
     "Nonlinear functions": {
-      "correct": 11,
-      "total": 19,
+      "correct": 12,
+      "total": 20,
       "recent": [
-        {
-          "ts": 1797931710027,
-          "correct": true
-        },
         {
           "ts": 1797931813374,
           "correct": true
@@ -290,9 +288,13 @@
         {
           "ts": 1797933162141,
           "correct": false
+        },
+        {
+          "ts": 1798019926523,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1797933162141
+      "lastAttemptTs": 1798019926523
     },
     "Equivalent expressions": {
       "correct": 5,
@@ -364,6 +366,14 @@
     "2d1e5eff": {
       "count": 1,
       "lastTs": 1797930093409
+    },
+    "9903ff5b": {
+      "count": 1,
+      "lastTs": 1798019836196
+    },
+    "9c086e5a": {
+      "count": 1,
+      "lastTs": 1798019839812
     }
   },
   "blueprints": [],
@@ -453,6 +463,13 @@
       "totalMs": 1472761,
       "viewMs": {
         "math": 1472761
+      },
+      "categoryMs": {}
+    },
+    "2026-12-23": {
+      "totalMs": 37513,
+      "viewMs": {
+        "math": 37513
       },
       "categoryMs": {}
     }
@@ -995,7 +1012,13 @@
         "ts": 1797933162141,
         "ms": 48059
       }
+    ],
+    "9c086e5a": [
+      {
+        "ts": 1798019926524,
+        "ms": 86708
+      }
     ]
   },
-  "clientUpdatedAt": 1797939474352
+  "clientUpdatedAt": 1798019995599
 }
