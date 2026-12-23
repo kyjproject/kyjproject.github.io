@@ -1,7 +1,7 @@
 {
   "app": "sat-qbank-progress",
   "version": 9,
-  "exportedAt": "2026-12-23T10:03:07.310Z",
+  "exportedAt": "2026-12-23T10:06:08.601Z",
   "progress": {
     "68298043": "review",
     "a56a50e6": "review",
@@ -64,7 +64,9 @@
     "68fb4847": "done",
     "9298a52e": "done",
     "e24f00be": "review",
-    "9c086e5a": "done"
+    "9c086e5a": "done",
+    "4782fd69": "done",
+    "696e199b": "done"
   },
   "tags": {},
   "notes": {},
@@ -117,7 +119,9 @@
     "d9799723": "2026-12-22T09:49:19.452Z",
     "68fb4847": "2026-12-22T09:51:04.570Z",
     "9298a52e": "2026-12-22T09:51:53.060Z",
-    "9c086e5a": "2026-12-23T09:58:53.657Z"
+    "9c086e5a": "2026-12-23T09:58:53.657Z",
+    "4782fd69": "2026-12-23T10:03:18.074Z",
+    "696e199b": "2026-12-23T10:04:24.934Z"
   },
   "bonusXp": 0,
   "dailyGoal": 10,
@@ -187,13 +191,9 @@
       "lastAttemptTs": 1792663289357
     },
     "Nonlinear equations in one variable and systems of equations in two variables": {
-      "correct": 7,
-      "total": 13,
+      "correct": 8,
+      "total": 14,
       "recent": [
-        {
-          "ts": 1797930345464,
-          "correct": false
-        },
         {
           "ts": 1797930447751,
           "correct": true
@@ -237,18 +237,18 @@
         {
           "ts": 1797933111863,
           "correct": true
+        },
+        {
+          "ts": 1798020262430,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1797933111863
+      "lastAttemptTs": 1798020262430
     },
     "Nonlinear functions": {
-      "correct": 12,
-      "total": 20,
+      "correct": 13,
+      "total": 21,
       "recent": [
-        {
-          "ts": 1797931813374,
-          "correct": true
-        },
         {
           "ts": 1797931877329,
           "correct": false
@@ -292,9 +292,13 @@
         {
           "ts": 1798019926523,
           "correct": true
+        },
+        {
+          "ts": 1798020196025,
+          "correct": true
         }
       ],
-      "lastAttemptTs": 1798019926523
+      "lastAttemptTs": 1798020196025
     },
     "Equivalent expressions": {
       "correct": 5,
@@ -467,9 +471,9 @@
       "categoryMs": {}
     },
     "2026-12-23": {
-      "totalMs": 112333,
+      "totalMs": 188051,
       "viewMs": {
-        "math": 112333
+        "math": 188051
       },
       "categoryMs": {}
     }
@@ -1018,7 +1022,19 @@
         "ts": 1798019926524,
         "ms": 86708
       }
+    ],
+    "4782fd69": [
+      {
+        "ts": 1798020196025,
+        "ms": 261099
+      }
+    ],
+    "696e199b": [
+      {
+        "ts": 1798020262430,
+        "ms": 61698
+      }
     ]
   },
-  "clientUpdatedAt": 1798020184686
+  "clientUpdatedAt": 1798020365595
 }
