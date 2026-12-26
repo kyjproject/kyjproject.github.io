@@ -4052,7 +4052,7 @@
   // and README.md for what it is and how to deploy one). Leave empty to hide
   // that feature entirely — e.g. for the Claude Artifact build, which has
   // nowhere to commit to.
-  const CLOUD_SAVE_URL = 'https://script.google.com/macros/s/AKfycbwfebieykgAX7T7G9i-B_t5ErpVw0XlLhUANQdDuU0II-3tITwL9proYNODZEc1NpvG/exec';
+  const CLOUD_SAVE_URL = 'https://rbwistpgpvdjyrchzmht.supabase.co/functions/v1/cloud-api';
 
   // ---------- Progress persistence ----------
   // Per-question status: 'review' (flagged) | 'done' (complete) | absent (incomplete).
@@ -9851,7 +9851,6 @@
         </div>
         <div class="cloud-save-field">
           <label for="cloudPasswordInput">${cloudSaveMode === 'signup' ? 'Make up a new password' : 'Password'}</label>
-          ${cloudSaveMode === 'signup' ? `<p class="cloud-password-hint">Don't use one of your real passwords. A scrambled copy is stored where anyone can see it.</p>` : ''}
           <input type="password" id="cloudPasswordInput" name="password" autocomplete="${cloudSaveMode === 'signup' ? 'new-password' : 'current-password'}" />
           <div class="cloud-save-links" style="margin-top:4px;">
             <button type="button" class="cloud-save-link" id="cloudShowPasswordBtn">Show password</button>
@@ -9915,7 +9914,12 @@
         // skips the backend entirely instead of failing against it.
         const isTftDemoLogin = cloudSaveMode === 'login' && username.toLowerCase() === 'tft' && password === 'password';
         try {
-          if (!isTftDemoLogin) await cloudSaveRequest(cloudSaveMode, { username, password });
+          // login's response already includes this account's progress data
+          // (one round trip, one credential check) instead of a separate
+          // 'load' call afterward — a signup can't have remote data yet
+          // either way, so there's nothing to fetch there at all.
+          let authResult = null;
+          if (!isTftDemoLogin) authResult = await cloudSaveRequest(cloudSaveMode, { username, password });
           setCloudCredentials(username, password);
           prefetchJumpscareStatus();
           if (cloudSaveMode === 'signup' && (!state.profile.name || state.profile.name === DEFAULT_PROFILE_NAME)) {
@@ -9924,19 +9928,18 @@
           }
           leaderboardEntries = null;
           leaderboardError = null;
-          // Load and merge immediately rather than asking first — applyBackupPayload
+          // Apply immediately rather than asking first — applyBackupPayload
           // only ever merges additively (see its own comment above), so there's
           // nothing on this device a fresh login could actually lose by doing
           // this automatically instead of waiting on a "Load into this browser?"
           // click, the same way Facebook/etc. just have your stuff there already.
-          if (!isTftDemoLogin) {
+          if (!isTftDemoLogin && cloudSaveMode === 'login') {
             try {
-              const loadResult = await cloudSaveRequest('load', { username, password });
-              if (loadResult.data) {
-                applyBackupPayload(loadResult.data);
+              if (authResult && authResult.data) {
+                applyBackupPayload(authResult.data);
                 showSyncToast('Synced in your progress from KYJ-Cloud.', '☁️');
               }
-            } catch (e) { /* no cloud data yet, or the load failed — not fatal, login still succeeds */ }
+            } catch (e) { /* no cloud data yet, or applying it failed — not fatal, login still succeeds */ }
           }
           updateCloudSaveTriggerState();
           renderCloudSavePopover();

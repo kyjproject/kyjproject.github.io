@@ -1,0 +1,7 @@
+# Supabase Edge Functions check for a valid Supabase-issued JWT by default.
+# This API does its own username/password check per action (same as
+# Code.gs did before it) and is meant to be called with no Authorization
+# header at all, exactly like the old Apps Script /exec URL — so JWT
+# verification has to be turned off for this function specifically.
+[functions.cloud-api]
+verify_jwt = false
